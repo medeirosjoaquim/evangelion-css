@@ -18,6 +18,7 @@ tools/
   cssutil.py        CSS tokenizer used by the Python helpers
   wiring-test.js    drives every recipe of examples/wiring.html in a browser and reports pass/fail per check
   kitchen-sink-test.js  drives examples/kitchen-sink.html the same way: themes, every wired control, the canvases, the takeover
+  kitchen-sink-scan.js  layout scan of the same page in the three themes: horizontal overflow per section, empty stages, blank canvases
 ```
 
 `scripts/labels.mjs` is the English-only pass: upstream fills sub-label slots with Japanese;
