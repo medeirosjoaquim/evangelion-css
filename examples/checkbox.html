@@ -1,0 +1,50 @@
+<!--
+  EVA-UI · 12 Checkbox
+  Multi-select checklist switches.
+
+  Paste inside a themed shell:
+
+    <link rel="stylesheet" href="dist/fonts.css">
+    <link rel="stylesheet" href="dist/evangelion.css">
+    <div class="eu-shell" data-theme="amber"> … </div>
+
+  Or import only what this component needs (in this order):
+    css/reset.css
+    css/tokens.css
+    css/base.css
+    css/utilities.css
+    css/components/checkbox-radio.css
+    css/layouts/dashboard.css
+
+  Markup captured from the live docs (React-primitive internals removed; the primitives' popover="manual"
+  toggle is dropped too — show/hide is up to you, the CSS only reads the state attributes).
+  Canvas elements are left empty: the upstream React components draw them in JS.
+-->
+
+<!-- Default -->
+<div class="eu-stack-sm" style="width:100%;max-width:440px">
+  <div class="eu-check-group" aria-label="Launch sequence pre-flight checks" role="group">
+    <label class="eu-check-row">
+      <button class="eu-check-box" role="checkbox" type="button" aria-checked="true" tabindex="0" data-checked="" id="checkbox-hero-1">
+        <span class="eu-check-ind" data-checked="">■</span>
+      </button>
+      <span class="eu-check-label">LCL Pressurization (99.998%)</span>
+    </label>
+    <label class="eu-check-row">
+      <button class="eu-check-box" role="checkbox" type="button" aria-checked="true" tabindex="0" data-checked="" id="checkbox-hero-2">
+        <span class="eu-check-ind" data-checked="">■</span>
+      </button>
+      <span class="eu-check-label">A10 Nerve Synapse Bridge</span>
+    </label>
+    <label class="eu-check-row">
+      <button class="eu-check-box" role="checkbox" type="button" aria-checked="false" tabindex="0" id="checkbox-hero-3"></button>
+      <span class="eu-check-label">External Umbilical Cable Lock</span>
+    </label>
+    <label class="eu-check-row">
+      <button class="eu-check-box" role="checkbox" type="button" aria-checked="false" tabindex="0" id="checkbox-hero-4"></button>
+      <span class="eu-check-label">Release Shoulder Restraint Bolts</span>
+    </label>
+  </div>
+  <div class="eu-inline-meta">VERIFIED STAGES:
+    <strong>2 / 4</strong></div>
+</div>

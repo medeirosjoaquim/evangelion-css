@@ -1,0 +1,66 @@
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 17 · Select
+   Components: select. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* 17 · Select */
+.eu-select-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border: 1.5px solid var(--eu-accent);
+  background: var(--eu-surface);
+  color: var(--eu-ink);
+  font: 700 14px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+.eu-select-content {
+  z-index: 85;
+  /* at least as wide as its trigger */
+  min-width: max(230px, var(--anchor-width, 0px));
+  border: 2px solid var(--eu-accent);
+  background: var(--eu-surface);
+  box-shadow: var(--eu-glow);
+}
+.eu-select-list {
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.eu-select-item {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  color: var(--eu-ink);
+  font: 700 13px/1.1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.eu-select-item > * {
+  grid-column: 2;
+}
+.eu-select-item[data-selected] {
+  background: var(--eu-surface-2);
+  color: var(--eu-accent);
+}
+.eu-select-item[data-highlighted] {
+  background: var(--eu-accent);
+  color: var(--eu-accent-ink);
+}
+.eu-select-item > .eu-select-ind {
+  grid-column: 1;
+  font-size: 9px;
+}
+.eu-select-item > .eu-select-jp {
+  grid-column: 3;
+  font: 800 11px/1 var(--eva-mincho), serif;
+  opacity: 0.78;
+}

@@ -1,0 +1,66 @@
+<!--
+  EVA-UI · 10 Button
+  Action buttons.
+
+  Paste inside a themed shell:
+
+    <link rel="stylesheet" href="dist/fonts.css">
+    <link rel="stylesheet" href="dist/evangelion.css">
+    <div class="eu-shell" data-theme="amber"> … </div>
+
+  Or import only what this component needs (in this order):
+    css/reset.css
+    css/tokens.css
+    css/base.css
+    css/utilities.css
+    css/components/button.css
+
+  Markup captured from the live docs (React-primitive internals removed; the primitives' popover="manual"
+  toggle is dropped too — show/hide is up to you, the CSS only reads the state attributes).
+  Canvas elements are left empty: the upstream React components draw them in JS.
+-->
+
+<!-- Default -->
+<div class="eu-stack-md eu-center">
+  <div class="eu-wrap-row">
+    <button class="eu-btn" data-variant="primary" type="button">
+      EXECUTE DIRECTIVE
+    </button>
+    <button class="eu-btn" data-variant="secondary" type="button">
+      STANDBY MODE
+    </button>
+    <button class="eu-btn" data-variant="nominal" type="button">
+      INVERT A.T. FIELD
+    </button>
+    <button class="eu-btn" data-variant="emergency" type="button">
+      EMERGENCY OVERRIDE
+    </button>
+    <button class="eu-btn" data-variant="monolith" type="button">
+      EPISODE: 01
+    </button>
+    <button class="eu-btn" data-variant="secondary" type="button" disabled data-disabled="">
+      LOCKED
+    </button>
+  </div>
+  <div class="eu-inline-meta">ACTIVATIONS LOGGED:
+    <strong>000</strong></div>
+</div>
+
+<!-- Button variants — Set data-variant to pick one of five treatments, from primary to monolith. -->
+<div class="eu-wrap-row">
+  <button class="eu-btn" data-variant="primary" type="button">
+    PRIMARY
+  </button>
+  <button class="eu-btn" data-variant="secondary" type="button">
+    SECONDARY
+  </button>
+  <button class="eu-btn" data-variant="nominal" type="button">
+    NOMINAL
+  </button>
+  <button class="eu-btn" data-variant="emergency" type="button">
+    EMERGENCY
+  </button>
+  <button class="eu-btn" data-variant="monolith" type="button">
+    MONOLITH
+  </button>
+</div>

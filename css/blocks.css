@@ -1,0 +1,17 @@
+/*   ──────────────────────────────────────────────────────────────────────
+   EVA-UI · blocks only
+   Telemetry blocks. Requires css/core.css (or index.css minus blocks) to be loaded first.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+@import url("./blocks/alert-flash.css");
+@import url("./blocks/area-chart.css");
+@import url("./blocks/charts.css");
+@import url("./blocks/hex-field.css");
+@import url("./blocks/meter.css");
+@import url("./blocks/connectors.css");
+@import url("./blocks/emergency.css");
+@import url("./blocks/flow.css");
+@import url("./blocks/waveform.css");
+@import url("./blocks/sync.css");
+@import url("./blocks/system-map.css");

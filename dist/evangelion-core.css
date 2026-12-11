@@ -1,0 +1,2829 @@
+/*   ──────────────────────────────────────────────────────────────────────
+   EVA-UI · evangelion-core.css — tokens, controls, dashboard and themes, without the telemetry blocks
+   Single-file build of css/core.css. Add evangelion-blocks.css for the blocks.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* ═══ css/reset.css ═════════════════════════════════════════════════════════════ */
+/* the universal part */
+:where(.eu-shell),
+.eu-shell :where(*),
+.eu-shell :where(*)::before,
+.eu-shell :where(*)::after {
+  box-sizing: border-box;
+  border: 0 solid;
+  margin: 0;
+  padding: 0;
+}
+
+/* root-level text settings Tailwind puts on <html> */
+.eu-shell {
+  -webkit-text-size-adjust: 100%;
+  tab-size: 4;
+}
+
+/* elements */
+.eu-shell :where(abbr[title]) {
+  text-decoration: underline dotted;
+}
+
+.eu-shell :where(h1, h2, h3, h4, h5, h6) {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.eu-shell :where(a) {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+.eu-shell :where(b, strong) {
+  font-weight: bolder;
+}
+
+.eu-shell :where(code, kbd, samp, pre) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-feature-settings: inherit;
+  font-variation-settings: inherit;
+  font-size: 1em;
+}
+
+.eu-shell :where(small) {
+  font-size: 80%;
+}
+
+.eu-shell :where(sub, sup) {
+  vertical-align: baseline;
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+}
+
+.eu-shell :where(sub) {
+  bottom: -0.25em;
+}
+
+.eu-shell :where(sup) {
+  top: -0.5em;
+}
+
+.eu-shell :where(table) {
+  text-indent: 0;
+  border-color: inherit;
+  border-collapse: collapse;
+}
+
+.eu-shell :where(progress) {
+  vertical-align: baseline;
+}
+
+.eu-shell :where(summary) {
+  display: list-item;
+}
+
+.eu-shell :where(ol, ul, menu) {
+  list-style: none;
+}
+
+.eu-shell :where(img, svg, video, canvas, audio, iframe, embed, object) {
+  vertical-align: middle;
+  display: block;
+}
+
+.eu-shell :where(img, video) {
+  max-width: 100%;
+  height: auto;
+}
+
+/* form controls: inherit type, drop the platform chrome */
+.eu-shell :where(button, input, select, optgroup, textarea) {
+  font: inherit;
+  font-feature-settings: inherit;
+  font-variation-settings: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  opacity: 1;
+  background-color: transparent;
+  border-radius: 0;
+}
+
+.eu-shell :where(select:is([multiple], [size])) optgroup {
+  font-weight: bolder;
+}
+
+.eu-shell :where(select:is([multiple], [size])) optgroup option {
+  padding-inline-start: 20px;
+}
+
+.eu-shell :where(textarea) {
+  resize: vertical;
+}
+
+.eu-shell :where(button, input:where([type="button"], [type="reset"], [type="submit"])) {
+  appearance: button;
+}
+
+.eu-shell :where(:-moz-ui-invalid) {
+  box-shadow: none;
+}
+
+.eu-shell :where(input, textarea)::placeholder {
+  opacity: 1;
+  color: currentColor;
+}
+
+@supports (color: color-mix(in lab, red, red)) {
+  .eu-shell :where(input, textarea)::placeholder {
+    color: color-mix(in oklab, currentColor 50%, transparent);
+  }
+}
+
+/* a hidden element stays hidden even if a component sets display */
+.eu-shell :where([hidden]:not([hidden="until-found"])) {
+  display: none !important;
+}
+
+
+/* ═══ css/tokens.css ════════════════════════════════════════════════════════════ */
+/*   ──────────────────────────────────────────────────────────────────────
+   Tokens — the four original themes, the fonts and the motion clock
+   Every colour a component draws is one of these custom properties, all set on .eu-shell.
+   Switch theme with data-theme="amber" (default) · "red" · "episode-bw" · "sound-only";
+   the Modern and Mono looks are layered on top by themes.css via data-fui.
+   Set data-halation="off" on the shell to turn the glows off (--eu-glow, --eu-alert-glow).
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* ============================================================================
+   FOUR AUTHENTIC EVANGELION THEMES
+   1. amber      — MAGI Amber (#f08724 + #5ee39b + #e31c18 on #060405 void)
+   2. red        — Emergency Red (#ff2218 + #4a0700 lifted ink on #050203)
+   3. episode-bw — Episode Title Card B&W (Fonts In Use #28760 stark monochrome)
+   4. sound-only — Monolith Obsidian (outlined numerals + stark white rules)
+   ============================================================================ */
+.eu-shell {
+  --eu-bg: #060405;
+  --eu-surface: #0b0607;
+  --eu-surface-2: #12090a;
+  --eu-accent: #f08724;
+  --eu-accent-ink: #060405;
+  --eu-border: rgba(240, 135, 36, 0.5);
+  --eu-border-soft: rgba(240, 135, 36, 0.24);
+  --eu-ink: #f4e8dc;
+  --eu-muted: rgba(244, 232, 220, 0.62);
+  --eu-mint: #5ee39b;
+  --eu-alert: #e31c18;
+  --eu-alert-lift: #4a0700;
+  --eu-blue: #4c96ff;
+  --eu-glow: 0 0 12px rgba(240, 135, 36, 0.42);
+  --eu-alert-glow: 0 0 14px rgba(227, 28, 24, 0.55);
+}
+.eu-shell[data-theme="red"] {
+  --eu-bg: #050203;
+  --eu-surface: #0a0304;
+  --eu-surface-2: #160506;
+  --eu-accent: #ff2218;
+  --eu-accent-ink: #2c0402;
+  --eu-border: rgba(255, 34, 24, 0.65);
+  --eu-border-soft: rgba(255, 34, 24, 0.28);
+  --eu-ink: #ffe8e2;
+  --eu-muted: rgba(255, 220, 210, 0.62);
+  --eu-glow: 0 0 14px rgba(255, 34, 24, 0.55);
+}
+.eu-shell[data-theme="episode-bw"] {
+  --eu-bg: #050505;
+  --eu-surface: #0a0a0a;
+  --eu-surface-2: #141414;
+  --eu-accent: #f4f1ea;
+  --eu-accent-ink: #050505;
+  --eu-border: rgba(244, 241, 234, 0.72);
+  --eu-border-soft: rgba(244, 241, 234, 0.24);
+  --eu-ink: #f4f1ea;
+  --eu-muted: rgba(244, 241, 234, 0.62);
+  --eu-glow: 0 0 8px rgba(244, 241, 234, 0.28);
+}
+.eu-shell[data-theme="sound-only"] {
+  --eu-bg: #070709;
+  --eu-surface: #0d0d11;
+  --eu-surface-2: #15151b;
+  --eu-accent: #e6e4de;
+  --eu-accent-ink: #070709;
+  --eu-border: rgba(230, 228, 222, 0.42);
+  --eu-border-soft: rgba(230, 228, 222, 0.18);
+  --eu-ink: #e6e4de;
+  --eu-muted: rgba(230, 228, 222, 0.55);
+  --eu-glow: 0 0 10px rgba(227, 28, 24, 0.35);
+}
+.eu-shell[data-halation="off"] {
+  --eu-glow: none;
+  --eu-alert-glow: none;
+}
+/* Motion tokens: one ease-out for anything entering or responding to a press */
+.eu-shell {
+  --eu-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  /* the alarm beat: every blink, strobe and flash on the site runs at this beat (500 ms, 2 per second) or at two beats, so alarms shown together stay in step and never add up past three flashes a second */
+  --eu-beat: 500ms;
+}
+/* ── additions (not in the upstream file) ───────────────────────────────────
+   Upstream got these two things from its host app rather than from its CSS:
+   the font variables came from next/font (fonts.ts) and the base type context
+   came from Tailwind classes on the docs <body> (text-[0.875rem] leading-5
+   font-[460] tracking-[-0.00563rem]). Text inside a component that does not
+   set its own font inherits them, so they are part of the look. ──────────── */
+
+/* the nine faces. css/fonts.css declares them (self-hosted); a Google Fonts
+   <link> with the same family names works just as well. */
+:is(.eva-root, .eu-shell) {
+  --eva-mincho: "Shippori Mincho B1", "Shippori Mincho B1 Fallback", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --eva-telop: "Barlow Condensed", "Barlow Condensed Fallback", sans-serif;
+  --eva-display: "League Gothic", "League Gothic Fallback", sans-serif;
+  --eva-serif: "Newsreader", "Newsreader Fallback", Georgia, serif;
+  --eva-mono: "Share Tech Mono", "Share Tech Mono Fallback", monospace;
+  --eva-wide: "Archivo", "Archivo Fallback", sans-serif;
+  --eva-type: "Courier Prime", "Courier Prime Fallback", monospace;
+  --eva-geist: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
+  --eva-geist-mono: "Geist Mono", "Geist Mono Fallback", ui-monospace, monospace;
+}
+
+/* base type context: 14px / 20px Barlow Condensed, weight 460 (the static 500
+   face), a hair of negative tracking. Override on .eu-shell if you like. */
+.eu-shell {
+  font-family: var(--eva-telop), "Barlow Condensed", sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 460;
+  letter-spacing: -0.00563rem;
+  /* the docs <html> carries Tailwind's antialiased and preflight's transparent tap highlight;
+     both are inherited, so they belong to the look */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+/* ═══ css/base.css ══════════════════════════════════════════════════════════════ */
+/*   ──────────────────────────────────────────────────────────────────────
+   Base — the shell, full-page mode, selection, focus ring and micro-interactions
+   Load after css/reset.css and css/tokens.css, before any component.
+   The body:has(.eva-root) rules are full-page mode: they only apply if you opt in by wrapping
+   your page in <div class="eva-root">. For an embedded panel, use .eu-shell on its own.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+body:has(.eva-root) {
+  background-color: #060405;
+  color: #f4e8dc;
+  overflow-x: hidden;
+}
+body:has(.eva-root) ::selection {
+  background-color: #f08724;
+  color: #060405;
+  text-shadow: none;
+}
+.eu-shell ::selection {
+  background-color: var(--eu-accent);
+  color: var(--eu-accent-ink);
+  text-shadow: none;
+}
+.eva-root {
+  min-height: 100dvh;
+  width: 100%;
+  background: #060405;
+  color: #f4e8dc;
+  font-family: var(--eva-telop), "Barlow Condensed", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+/* ============================================================================
+   FOUR AUTHENTIC EVANGELION THEMES
+   1. amber      — MAGI Amber (#f08724 + #5ee39b + #e31c18 on #060405 void)
+   2. red        — Emergency Red (#ff2218 + #4a0700 lifted ink on #050203)
+   3. episode-bw — Episode Title Card B&W (Fonts In Use #28760 stark monochrome)
+   4. sound-only — Monolith Obsidian (outlined numerals + stark white rules)
+   ============================================================================ */
+.eu-shell {
+  min-height: 100dvh;
+  background: var(--eu-bg);
+  color: var(--eu-ink);
+  display: flex;
+  flex-direction: column;
+}
+.eu-shell button:focus-visible,
+.eu-shell a:focus-visible,
+.eu-shell input:focus-visible,
+.eu-shell textarea:focus-visible,
+.eu-shell [tabindex="0"]:focus-visible {
+  outline: 2px solid var(--eu-ink);
+  outline-offset: 2px;
+}
+/* ============================================================================
+   MICRO-INTERACTIONS
+   Anything pressable answers the press at once: a 120 ms colour ease on
+   hover and a slight scale on press (scale, not transform, so it composes
+   with any transform a control already has). Wide rows press less than
+   small controls. No 300 ms tap delay and no grey tap flash on phones.
+   ============================================================================ */
+.eu-shell :is(button, [role="button"], [role="tab"], [role="radio"], [role="switch"], [role="checkbox"], label) {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.eu-shell :is(.eu-seg-item, .eu-crumb-btn, .eu-cd-power-box, .eu-cd-lamp, .eu-tab, .eu-toggle, .eu-acc-trigger, .eu-select-trigger, .eu-check-box, .eu-switch) {
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease,
+    scale 120ms var(--eu-ease-out);
+}
+.eu-shell :is(.eu-seg-item, .eu-crumb-btn, .eu-cd-power-box, .eu-cd-lamp, .eu-tab, .eu-toggle, .eu-select-trigger, .eu-check-box, .eu-switch):not(:disabled, [data-disabled]):active {
+  scale: 0.97;
+}
+.eu-shell .eu-acc-trigger:not(:disabled, [data-disabled]):active {
+  scale: 0.99;
+}
+/* reduced motion keeps the colour fades and drops the press movement */
+@media (prefers-reduced-motion: reduce) {
+  .eu-shell :is(button, [role="button"], [role="tab"]):active {
+    scale: none;
+  }
+}
+/* ── addition (not in the upstream file) ─────────────────────────────────────
+   Upstream fills a few grid cells with a kanji sub-label (.eu-acc-jp, .eu-toast-jp). The slots
+   are optional: these rules keep the remaining cells in their columns when they are left out.
+   They match only the slot-less markup, so with the slot present nothing changes at all. */
+.eu-acc-trigger > .eu-acc-chevron:nth-child(3) {   /* number, title, chevron */
+  grid-column: 4;
+}
+.eu-toast > .eu-toast-msg:nth-child(1) {              /* message, dismiss */
+  grid-column: 2;
+}
+.eu-toast > .eu-toast-x:nth-child(2) {
+  grid-column: 3;
+}
+
+
+/* ═══ css/utilities.css ═════════════════════════════════════════════════════════ */
+/*   ──────────────────────────────────────────────────────────────────────
+   Utilities — stacks, rows, meta text and control rows
+   Small layout helpers the components and the docs demos are built with.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* ============================================================================
+   24 EVANGELION COMPONENT PRIMITIVES
+   ============================================================================ */
+.eu-stack-xs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.eu-stack-sm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.eu-stack-md {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.eu-center {
+  align-items: center;
+}
+.eu-wrap-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.eu-inline-meta {
+  font: 400 12px/1.3 var(--eva-mono), monospace;
+  color: var(--eu-muted);
+}
+.eu-inline-meta strong {
+  color: var(--eu-accent);
+  font-weight: 400;
+}
+.eu-txt-alert {
+  color: var(--eu-alert) !important;
+}
+.eu-txt-mint {
+  color: var(--eu-mint) !important;
+}
+/* 11 · Harmonics */
+.eu-harmonics-frame {
+  width: 100%;
+  height: 210px;
+  border: 2px solid var(--eu-border);
+  overflow: hidden;
+}
+.eu-ctrl-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+.eu-ctrl-lbl {
+  min-width: 72px;
+  font: 700 12px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.08em;
+  color: var(--eu-accent);
+}
+.eu-ctrl-val {
+  min-width: 40px;
+  text-align: right;
+  font: 400 12px/1 var(--eva-mono), monospace;
+  color: var(--eu-ink);
+  font-variant-numeric: tabular-nums;
+}
+/* ── addition (not in the upstream file) ─────────────────────────────────────
+   .eu-shell fills the viewport (min-height: 100dvh), as the upstream shell does, because
+   upstream is a full-page app. For a panel that should only be as tall as its content: */
+.eu-shell.eu-embed {
+  min-height: 0;
+}
+
+
+/* ═══ css/components/accordion.css ══════════════════════════════════════════════ */
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 01 · Accordion
+   Components: accordion. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* 01 · Accordion */
+.eu-accordion {
+  width: 100%;
+  max-width: 540px;
+  border: 2px solid var(--eu-border);
+  background: var(--eu-surface);
+}
+.eu-acc-item {
+  border-bottom: 1px solid var(--eu-border-soft);
+}
+.eu-acc-item:last-child {
+  border-bottom: 0;
+}
+.eu-acc-header {
+  margin: 0;
+}
+.eu-acc-trigger {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 28px 1fr auto 16px;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--eu-ink);
+  font: 700 16px/1.1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+}
+.eu-acc-num {
+  font: 400 12px/1 var(--eva-mono), monospace;
+  color: var(--eu-accent);
+}
+.eu-acc-jp {
+  font: 800 15px/1 var(--eva-mincho), serif;
+  color: var(--eu-accent);
+  transform: scaleX(0.78);
+  transform-origin: right center;
+}
+.eu-acc-chevron {
+  color: var(--eu-accent);
+  font-size: 13px;
+  transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.eu-acc-trigger[aria-expanded="true"] {
+  background: var(--eu-surface-2);
+  color: var(--eu-accent);
+}
+.eu-acc-trigger[aria-expanded="true"] .eu-acc-chevron {
+  transform: rotate(90deg);
+}
+.eu-acc-panel {
+  padding: 12px 14px 14px 52px;
+  font: 400 12.5px/1.55 var(--eva-mono), monospace;
+  color: var(--eu-muted);
+  border-top: 1px solid var(--eu-border-soft);
+}
+@media (prefers-reduced-motion: reduce) {
+  .eu-acc-chevron {
+    transition: none;
+  }
+}
+
+
+/* ═══ css/components/alert.css ══════════════════════════════════════════════════ */
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 02 · Alert
+   Components: alert. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* 02 · Alert */
+.eu-alert {
+  display: grid;
+  grid-template-columns: 10px 1fr;
+  border: 2px solid var(--eu-accent);
+  background: var(--eu-surface);
+}
+.eu-alert[data-variant="nominal"] {
+  border-color: var(--eu-mint);
+}
+.eu-alert[data-variant="emergency"] {
+  grid-template-columns: 22px 1fr;
+  border-color: var(--eu-alert);
+  box-shadow: var(--eu-alert-glow);
+}
+.eu-alert-rail {
+  background: var(--eu-accent);
+}
+.eu-alert[data-variant="nominal"] .eu-alert-rail {
+  background: var(--eu-mint);
+}
+.eu-alert-hazard {
+  background: repeating-linear-gradient(-45deg, var(--eu-alert) 0 8px, #060405 8px 16px);
+}
+.eu-alert-body {
+  padding: 11px 14px;
+}
+.eu-alert-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+.eu-alert-jp {
+  display: inline-block;
+  font: 800 18px/1 var(--eva-mincho), serif;
+  color: var(--eu-accent);
+  transform: scaleX(0.76);
+  transform-origin: left center;
+}
+.eu-alert[data-variant="nominal"] .eu-alert-jp,
+.eu-alert[data-variant="nominal"] .eu-alert-title {
+  color: var(--eu-mint);
+}
+.eu-alert[data-variant="emergency"] .eu-alert-jp,
+.eu-alert[data-variant="emergency"] .eu-alert-title {
+  color: var(--eu-alert);
+}
+.eu-alert-title {
+  font: 700 15px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.06em;
+  color: var(--eu-accent);
+}
+.eu-alert-desc {
+  margin: 0;
+  font: 400 12px/1.45 var(--eva-mono), monospace;
+  color: var(--eu-muted);
+}
+
+
+/* ═══ css/components/badge.css ══════════════════════════════════════════════════ */
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 04 · Badge
+   Components: badge. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* 04 · Badge */
+.eu-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border: 1.5px solid var(--eu-accent);
+  background: var(--eu-surface);
+  color: var(--eu-accent);
+  font: 700 12px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.eu-badge[data-variant="blue"] {
+  border-color: var(--eu-blue);
+  color: #7cc0ff;
+  background: rgba(58, 114, 216, 0.16);
+}
+.eu-badge[data-variant="mint"] {
+  border-color: var(--eu-mint);
+  color: var(--eu-mint);
+}
+.eu-badge[data-variant="emergency"] {
+  border-color: var(--eu-alert);
+  color: var(--eu-alert);
+  box-shadow: var(--eu-alert-glow);
+}
+.eu-badge[data-variant="red-plate"] {
+  border-color: var(--eu-alert);
+  background: var(--eu-alert);
+  color: var(--eu-alert-lift);
+}
+.eu-badge[data-variant="monolith"] {
+  border-color: #e6e4de;
+  background: #050505;
+  color: #e6e4de;
+}
+
+
+/* ═══ css/components/button.css ═════════════════════════════════════════════════ */
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 05 · Button
+   Components: button. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* 05 · Button */
+.eu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 2px solid var(--eu-accent);
+  background: var(--eu-surface);
+  color: var(--eu-accent);
+  font: 700 13px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 100ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.eu-btn[data-variant="primary"] {
+  background: var(--eu-accent);
+  color: var(--eu-accent-ink);
+  box-shadow: var(--eu-glow);
+}
+.eu-btn[data-variant="nominal"] {
+  border-color: var(--eu-mint);
+  color: var(--eu-mint);
+}
+.eu-btn[data-variant="emergency"] {
+  border-color: var(--eu-alert);
+  background: var(--eu-alert);
+  color: var(--eu-alert-lift);
+  box-shadow: var(--eu-alert-glow);
+}
+.eu-btn[data-variant="monolith"] {
+  border-color: #f4f1ea;
+  background: #050505;
+  color: #f4f1ea;
+  font-family: var(--eva-serif), Georgia, serif;
+}
+.eu-btn:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+.eu-btn:not(:disabled):active {
+  transform: scale(0.97);
+}
+/* Fine-pointer hover states + Focus visible */
+@media (hover: hover) and (pointer: fine) {
+  .eu-btn:not(:disabled):hover {
+    filter: brightness(1.12);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eu-btn {
+    transition: none;
+  }
+}
+
+
+/* ═══ css/components/card.css ═══════════════════════════════════════════════════ */
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 06 · Card — episode card, SOUND ONLY monolith, MAGI chamber
+   Components: card. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* 06 · Card (Episode Card + SOUND ONLY Monolith + Triad Chamber) */
+.eu-card-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.eu-episode-card {
+  padding: 20px 18px;
+  background: #050505;
+  border: 2px solid #f4f1ea;
+  color: #f4f1ea;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 196px;
+}
+.eu-ep-kicker {
+  font: 700 16px/1 var(--eva-serif), Georgia, serif;
+  transform: scaleX(0.84);
+  transform-origin: left center;
+}
+.eu-ep-jp {
+  display: flex;
+  flex-direction: column;
+  font: 800 40px/0.95 var(--eva-mincho), serif;
+  transform: scaleX(0.76);
+  transform-origin: left center;
+  margin: 10px 0;
+}
+.eu-ep-sub {
+  font: 700 11px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.1em;
+  color: rgba(244, 241, 234, 0.7);
+  border-top: 1px solid rgba(244, 241, 234, 0.35);
+  padding-top: 8px;
+}
+.eu-monolith-card {
+  padding: 20px 18px;
+  background: #060608;
+  border: 2px solid rgba(230, 228, 222, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 196px;
+}
+.eu-mono-top {
+  font: 400 11px/1 var(--eva-mono), monospace;
+  color: rgba(230, 228, 222, 0.6);
+  letter-spacing: 0.12em;
+}
+.eu-mono-num {
+  font: 400 84px/0.85 var(--eva-display), sans-serif;
+  color: transparent;
+  -webkit-text-stroke: 2px #f4f1ea;
+  letter-spacing: 0.04em;
+}
+.eu-mono-label {
+  width: 100%;
+  text-align: center;
+  padding-top: 8px;
+  border-top: 1.5px solid #e31c18;
+  font: 700 17px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.18em;
+  color: #f4f1ea;
+}
+.eu-chamber-card {
+  padding: 18px;
+  border: 2.5px solid #f08724;
+  background: #5ee993;
+  color: #060a08;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 196px;
+  clip-path: polygon(0 0, 100% 0, 100% 80%, 84% 100%, 16% 100%, 0 80%);
+  cursor: pointer;
+}
+.eu-chamber-card[data-vote="rejected"] {
+  background: #b8160c;
+  color: #2c0402;
+}
+.eu-chamber-card[data-vote="deliberating"] {
+  background: #7bb8f5;
+  color: #081426;
+}
+.eu-chamber-code {
+  font: 400 11px/1 var(--eva-mono), monospace;
+  opacity: 0.78;
+}
+.eu-chamber-name {
+  font: 700 32px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+.eu-chamber-verdict {
+  font: 700 13px/1 var(--eva-mono), monospace;
+  text-align: center;
+}
+@media (max-width: 1023px) {
+  .eu-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ═══ css/components/checkbox-radio.css ═════════════════════════════════════════ */
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 07 · Checkbox & 15 · Radio Group
+   Components: checkbox, radio. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* 07 · Checkbox & 15 · Radio */
+.eu-check-group,
+.eu-radio-group {
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.eu-check-row,
+.eu-radio-row {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--eu-border-soft);
+  background: var(--eu-surface);
+  cursor: pointer;
+}
+.eu-check-box,
+.eu-radio-btn {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--eu-accent);
+  background: var(--eu-bg);
+  color: var(--eu-mint);
+  cursor: pointer;
+}
+.eu-check-ind {
+  font-size: 11px;
+  line-height: 1;
+}
+.eu-radio-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--eu-accent);
+}
+.eu-check-label {
+  font: 700 14px/1.1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.04em;
+  color: var(--eu-ink);
+}
+.eu-check-jp {
+  font: 800 13px/1 var(--eva-mincho), serif;
+  color: var(--eu-muted);
+  transform: scaleX(0.8);
+  transform-origin: right center;
+}
+
+
+/* ═══ css/components/collapsible.css ════════════════════════════════════════════ */
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 08 · Collapsible
+   Components: collapsible. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* 08 · Collapsible */
+.eu-collapsible {
+  width: 100%;
+  max-width: 460px;
+  border: 2px solid var(--eu-border);
+  background: var(--eu-surface);
+}
+.eu-coll-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+}
+.eu-coll-jp {
+  font: 800 12px/1 var(--eva-mincho), serif;
+  color: var(--eu-accent);
+}
+.eu-coll-title {
+  margin-top: 3px;
+  font: 700 17px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.06em;
+}
+.eu-coll-panel {
+  border-top: 1px solid var(--eu-border-soft);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.eu-kv-row {
+  display: flex;
+  justify-content: space-between;
+  font: 400 12px/1.3 var(--eva-mono), monospace;
+  color: var(--eu-muted);
+}
+.eu-kv-row strong {
+  color: var(--eu-ink);
+  font-weight: 400;
+}
+
+
+/* ═══ css/components/countdown.css ══════════════════════════════════════════════ */
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 09 · Countdown chassis, lamps, power boxes and 7-segment digits
+   Components: countdown. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* 09 · Countdown Component */
+.eu-countdown-chassis {
+  --cd-col: #ff2218;
+  --cd-dim: #4c1412;
+  --cd-beam: linear-gradient(90deg, #ff281e, #e81912);
+  width: 100%;
+  max-width: 680px;
+  border: 2px solid var(--cd-col);
+  background: #030203;
+}
+.eu-countdown-chassis[data-power="external"] {
+  --cd-col: #f8ee18;
+  --cd-dim: #4c420c;
+  --cd-beam: linear-gradient(90deg, #ff7a14 0%, #f8ee18 50%, #38f078 100%);
+}
+.eu-cd-beam-top {
+  height: 12px;
+  background: var(--cd-beam);
+}
+.eu-cd-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 10px;
+  padding: 12px;
+}
+.eu-cd-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.eu-cd-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--cd-col);
+}
+.eu-cd-jp {
+  font: 800 18px/1 var(--eva-mincho), serif;
+  transform: scaleX(0.75);
+  transform-origin: left;
+}
+.eu-cd-en {
+  font: 500 13px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.08em;
+}
+.eu-cd-svg {
+  width: 100%;
+  height: 108px;
+}
+.eu-7seg-on {
+  fill: var(--cd-col, #ff2218);
+}
+.eu-7seg-off {
+  fill: #150909;
+}
+.eu-cd-lamps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  padding: 5px;
+  background: var(--cd-beam);
+}
+.eu-cd-lamp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 2px;
+  border: 0;
+  background: #060203;
+  color: #7c1c18;
+  font: 700 10px/1 var(--eva-telop), sans-serif;
+  cursor: pointer;
+}
+.eu-cd-lamp-bar {
+  width: 100%;
+  height: 6px;
+  background: #1a0808;
+}
+.eu-cd-lamp[data-selected],
+.eu-cd-lamp[aria-checked="true"] {
+  color: #ff2218;
+}
+.eu-cd-lamp[data-selected] .eu-cd-lamp-bar,
+.eu-cd-lamp[aria-checked="true"] .eu-cd-lamp-bar {
+  background: #ff2218;
+}
+.eu-cd-right {
+  display: grid;
+  grid-template-rows: auto auto auto;
+  align-content: center;
+  gap: 6px;
+}
+.eu-cd-power-box {
+  display: grid;
+  grid-template-columns: 1fr 34%;
+  padding: 0;
+  border: 1.5px solid var(--cd-dim);
+  background: #050203;
+  color: var(--cd-dim);
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+}
+.eu-cd-power-box > span {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 10px;
+}
+.eu-cd-power-box strong {
+  font: 800 32px/0.9 var(--eva-mincho), serif;
+}
+.eu-cd-power-box small {
+  font: 500 13px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.12em;
+}
+.eu-cd-stripes {
+  opacity: 0;
+  background: repeating-linear-gradient(-48deg, #ff2218 0 10px, #050203 10px 20px);
+}
+.eu-cd-power-box[data-lit="true"] {
+  border-color: var(--cd-col);
+  color: var(--cd-col);
+}
+.eu-cd-power-box[data-lit="true"] .eu-cd-stripes {
+  opacity: 1;
+}
+.eu-cd-mid-plate {
+  display: flex;
+  flex-direction: column;
+  padding: 5px 8px;
+  border: 1px solid var(--cd-col);
+  color: var(--cd-col);
+}
+.eu-cd-mid-plate strong {
+  font: 800 14px/1 var(--eva-mincho), serif;
+}
+.eu-cd-mid-plate small {
+  font: 500 9px/1.2 var(--eva-telop), sans-serif;
+  letter-spacing: 0.08em;
+}
+@media (max-width: 1023px) {
+  .eu-cd-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ═══ css/components/input.css ══════════════════════════════════════════════════ */
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 12 · Input & Textarea
+   Components: input. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* 12 · Input & Textarea */
+.eu-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+.eu-field-label {
+  font: 700 12px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.08em;
+  color: var(--eu-accent);
+  text-transform: uppercase;
+}
+.eu-input-group {
+  display: flex;
+  align-items: stretch;
+  border: 1.5px solid var(--eu-border);
+  background: var(--eu-bg);
+}
+.eu-input-group .eu-input {
+  border: 0;
+}
+.eu-input,
+.eu-textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1.5px solid var(--eu-border);
+  background: var(--eu-bg);
+  color: var(--eu-ink);
+  font: 400 13px/1.4 var(--eva-mono), monospace;
+}
+.eu-input-clear {
+  padding: 0 10px;
+  border: 0;
+  border-left: 1px solid var(--eu-border-soft);
+  background: var(--eu-surface);
+  color: var(--eu-accent);
+  font: 400 11px/1 var(--eva-mono), monospace;
+  cursor: pointer;
+}
+
+
+/* ═══ css/components/life-columns.css ═══════════════════════════════════════════ */
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 13 · LIFE columns (the segmented meter cells Progress, Meter and Level Bars draw)
+   Components: meter, level-bars, progress. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* 13 · Meter & Progress + LIFE Columns */
+.eu-life-box {
+  padding: 14px;
+  border: 1.5px solid var(--eu-border);
+  background: var(--eu-surface);
+}
+.eu-life-head {
+  display: flex;
+  justify-content: space-between;
+  font: 700 12px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.08em;
+  color: var(--eu-accent);
+  margin-bottom: 12px;
+}
+.eu-life-cols {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+.eu-safety-line {
+  position: absolute;
+  inset-inline: -4px;
+  top: 44%;
+  height: 2px;
+  background: var(--eu-alert);
+  box-shadow: var(--eu-alert-glow);
+}
+.eu-life-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.eu-life-segs {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+}
+.eu-life-seg {
+  height: 10px;
+  background: #160a0a;
+}
+.eu-life-seg[data-lit="true"] {
+  background: var(--eu-mint);
+}
+.eu-life-seg[data-lit="true"][data-bad="true"] {
+  background: var(--eu-alert);
+}
+.eu-life-lbl {
+  font: 700 11px/1 var(--eva-telop), sans-serif;
+  color: var(--eu-muted);
+}
+.eu-life-lbl[data-bad="true"] {
+  color: var(--eu-alert);
+}
+
+
+/* ═══ css/components/progress.css ═══════════════════════════════════════════════ */
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 13 · Progress track
+   Components: progress. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+.eu-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+.eu-prog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.eu-prog-track {
+  position: relative;
+  width: 100%;
+  height: 12px;
+  border: 1.5px solid var(--eu-border);
+  background: var(--eu-bg);
+  overflow: hidden;
+}
+.eu-prog-fill {
+  height: 100%;
+  transition: width 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.eu-prog-mint {
+  background: var(--eu-mint);
+}
+.eu-prog-alert {
+  background: var(--eu-alert);
+}
+@media (prefers-reduced-motion: reduce) {
+  .eu-prog-fill {
+    transition: none;
+  }
+}
+
+
+/* ═══ css/components/popover-tooltip.css ════════════════════════════════════════ */
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 14 · Popover & 24 · Tooltip
+   Components: popover, tooltip. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* 14 · Popover & 24 · Tooltip */
+.eu-popover,
+.eu-tooltip {
+  z-index: 80;
+  max-width: 280px;
+  padding: 12px 14px;
+  border: 2px solid var(--eu-accent);
+  background: var(--eu-surface);
+  color: var(--eu-ink);
+  box-shadow: var(--eu-glow);
+  transform-origin: var(--transform-origin, center);
+  transition: transform 130ms cubic-bezier(0.23, 1, 0.32, 1), opacity 130ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.eu-popover[data-starting-style],
+.eu-popover[data-ending-style],
+.eu-tooltip[data-starting-style],
+.eu-tooltip[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.95);
+}
+.eu-tooltip {
+  padding: 7px 10px;
+  font: 400 11.5px/1.4 var(--eva-mono), monospace;
+}
+.eu-pop-jp {
+  font: 800 18px/1 var(--eva-mincho), serif;
+  color: var(--eu-alert);
+  transform: scaleX(0.78);
+  transform-origin: left;
+  margin-bottom: 4px;
+}
+.eu-pop-title {
+  margin: 0 0 6px;
+  font: 700 15px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.06em;
+  color: var(--eu-accent);
+}
+.eu-pop-desc {
+  margin: 0;
+  font: 400 12px/1.45 var(--eva-mono), monospace;
+  color: var(--eu-muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .eu-popover,
+  .eu-tooltip {
+    transition: none;
+  }
+}
+
+
+/* ═══ css/components/segmented-control.css ══════════════════════════════════════ */
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 16 · Segmented Control
+   Components: segmented-control. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* 16 · Segmented Control */
+.eu-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1.5px solid var(--eu-accent);
+  background: var(--eu-bg);
+}
+.eu-seg-item {
+  padding: 6px 12px;
+  border: 0;
+  border-right: 1px solid var(--eu-border-soft);
+  background: transparent;
+  color: var(--eu-accent);
+  font: 700 12px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+.eu-seg-item:last-child {
+  border-right: 0;
+}
+.eu-seg-item[data-selected],
+.eu-seg-item[aria-checked="true"] {
+  background: var(--eu-accent);
+  color: var(--eu-accent-ink);
+}
+.eu-seg-item[data-tone="mint"][data-selected],
+.eu-seg-item[data-tone="mint"][aria-checked="true"] {
+  background: var(--eu-mint);
+  color: #050a07;
+}
+.eu-seg-item[data-tone="alert"][data-selected],
+.eu-seg-item[data-tone="alert"][aria-checked="true"] {
+  background: var(--eu-alert);
+  color: var(--eu-alert-lift);
+}
+
+
+/* ═══ css/components/select.css ═════════════════════════════════════════════════ */
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 17 · Select
+   Components: select. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* 17 · Select */
+.eu-select-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border: 1.5px solid var(--eu-accent);
+  background: var(--eu-surface);
+  color: var(--eu-ink);
+  font: 700 14px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+.eu-select-content {
+  z-index: 85;
+  /* at least as wide as its trigger */
+  min-width: max(230px, var(--anchor-width, 0px));
+  border: 2px solid var(--eu-accent);
+  background: var(--eu-surface);
+  box-shadow: var(--eu-glow);
+}
+.eu-select-list {
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.eu-select-item {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  color: var(--eu-ink);
+  font: 700 13px/1.1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.eu-select-item > * {
+  grid-column: 2;
+}
+.eu-select-item[data-selected] {
+  background: var(--eu-surface-2);
+  color: var(--eu-accent);
+}
+.eu-select-item[data-highlighted] {
+  background: var(--eu-accent);
+  color: var(--eu-accent-ink);
+}
+.eu-select-item > .eu-select-ind {
+  grid-column: 1;
+  font-size: 9px;
+}
+.eu-select-item > .eu-select-jp {
+  grid-column: 3;
+  font: 800 11px/1 var(--eva-mincho), serif;
+  opacity: 0.78;
+}
+
+
+/* ═══ css/components/slider.css ═════════════════════════════════════════════════ */
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 18 · Slider
+   Components: slider. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* 18 · Slider */
+.eu-slider {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+}
+.eu-slider-ctrl {
+  width: 100%;
+  padding: 8px 0;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.eu-slider-track {
+  position: relative;
+  width: 100%;
+  height: 5px;
+  background: var(--eu-border-soft);
+}
+.eu-slider-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--eu-accent);
+  box-shadow: var(--eu-glow);
+}
+.eu-slider-thumb {
+  position: absolute;
+  top: 50%;
+  width: 11px;
+  height: 18px;
+  transform: translate(-50%, -50%);
+  background: var(--eu-ink);
+  border: 2px solid var(--eu-accent);
+  cursor: ew-resize;
+}
+
+
+/* ═══ css/components/switch.css ═════════════════════════════════════════════════ */
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 19 · Switch
+   Components: switch. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* 19 · Switch */
+.eu-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--eu-border-soft);
+  background: var(--eu-surface);
+  cursor: pointer;
+}
+.eu-switch {
+  position: relative;
+  width: 44px;
+  height: 22px;
+  padding: 2px;
+  border: 1.5px solid var(--eu-accent);
+  background: var(--eu-bg);
+  cursor: pointer;
+}
+.eu-switch[data-checked],
+.eu-switch[aria-checked="true"] {
+  border-color: var(--eu-mint);
+  background: rgba(94, 227, 155, 0.22);
+}
+.eu-switch-thumb {
+  display: block;
+  width: 16px;
+  height: 16px;
+  background: var(--eu-accent);
+  transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.eu-switch[data-checked] .eu-switch-thumb,
+.eu-switch[aria-checked="true"] .eu-switch-thumb {
+  transform: translateX(21px);
+  background: var(--eu-mint);
+}
+@media (prefers-reduced-motion: reduce) {
+  .eu-switch-thumb {
+    transition: none;
+  }
+}
+
+
+/* ═══ css/components/tabs.css ═══════════════════════════════════════════════════ */
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 20 · Tabs
+   Components: tabs. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* 20 · Tabs */
+.eu-tabs {
+  border: 1.5px solid var(--eu-border);
+  background: var(--eu-surface);
+}
+.eu-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 1.5px solid var(--eu-border);
+  background: var(--eu-surface-2);
+}
+.eu-tab {
+  padding: 8px 12px;
+  border: 0;
+  border-right: 1px solid var(--eu-border-soft);
+  background: transparent;
+  color: var(--eu-muted);
+  font: 700 13px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+.eu-tab[data-selected],
+.eu-tab[aria-selected="true"] {
+  background: var(--eu-accent);
+  color: var(--eu-accent-ink);
+}
+.eu-tabpanel {
+  padding: 16px;
+  font: 400 12.5px/1.6 var(--eva-mono), monospace;
+  color: var(--eu-ink);
+}
+
+
+/* ═══ css/components/table.css ══════════════════════════════════════════════════ */
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 21 · Table
+   Components: table. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* 21 · Table */
+.eu-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1.5px solid var(--eu-border);
+}
+.eu-table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 400 12.5px/1.4 var(--eva-mono), monospace;
+}
+.eu-table th {
+  padding: 9px 12px;
+  text-align: left;
+  background: var(--eu-surface-2);
+  border-bottom: 1.5px solid var(--eu-border);
+  font: 700 12px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.08em;
+  color: var(--eu-accent);
+}
+.eu-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--eu-border-soft);
+}
+.eu-table tr:last-child td {
+  border-bottom: 0;
+}
+.eu-td-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ═══ css/components/toast.css ══════════════════════════════════════════════════ */
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 22 · Toast
+   Components: toast. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* 22 · Toast */
+.eu-toast-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.eu-toast {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 2px solid var(--eu-accent);
+  background: var(--eu-surface);
+  /* a new telop slides down into the top of the stack */
+  transition: opacity 200ms var(--eu-ease-out), transform 200ms var(--eu-ease-out);
+  @starting-style {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eu-toast {
+    transition: opacity 200ms ease;
+    @starting-style {
+      transform: none;
+    }
+  }
+}
+.eu-toast[data-variant="mint"] {
+  border-color: var(--eu-mint);
+}
+.eu-toast[data-variant="emergency"] {
+  border-color: var(--eu-alert);
+  box-shadow: var(--eu-alert-glow);
+}
+.eu-toast-jp {
+  font: 800 18px/1 var(--eva-mincho), serif;
+  color: var(--eu-accent);
+  transform: scaleX(0.76);
+  transform-origin: left;
+}
+.eu-toast[data-variant="mint"] .eu-toast-jp {
+  color: var(--eu-mint);
+}
+.eu-toast[data-variant="emergency"] .eu-toast-jp {
+  color: var(--eu-alert);
+}
+.eu-toast-msg {
+  font: 400 12px/1.3 var(--eva-mono), monospace;
+  color: var(--eu-ink);
+}
+.eu-toast-x {
+  min-width: 28px;
+  min-height: 28px;
+  padding: 2px 6px;
+  border: 1px solid var(--eu-border-soft);
+  background: transparent;
+  color: var(--eu-muted);
+  cursor: pointer;
+}
+
+
+/* ═══ css/components/toggle-group.css ═══════════════════════════════════════════ */
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 23 · Toggle & Toggle Group
+   Components: toggle-group. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* 23 · Toggle & Toggle Group */
+.eu-toggle-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+.eu-toggle {
+  padding: 7px 11px;
+  border: 1.5px solid var(--eu-border);
+  background: var(--eu-surface);
+  color: var(--eu-accent);
+  font: 700 12px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+.eu-toggle[data-pressed],
+.eu-toggle[aria-pressed="true"] {
+  border-color: var(--eu-mint);
+  background: var(--eu-mint);
+  color: #050a07;
+}
+
+
+/* ═══ css/components/dialog.css ═════════════════════════════════════════════════ */
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · Dialogs
+   Components: dialog, alert-dialog. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* Dialogs & Search Modal */
+.eu-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(4, 2, 3, 0.84);
+}
+.eu-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 100;
+  width: min(480px, calc(100vw - 32px));
+  transform: translate(-50%, -50%);
+  border: 2.5px solid var(--eu-accent);
+  background: var(--eu-surface);
+  color: var(--eu-ink);
+  box-shadow: var(--eu-glow);
+  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), opacity 140ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.eu-dialog[data-variant="emergency"] {
+  border-color: var(--eu-alert);
+  box-shadow: var(--eu-alert-glow);
+}
+.eu-dialog[data-starting-style],
+.eu-dialog[data-ending-style] {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.96);
+}
+.eu-dialog-hazard {
+  height: 14px;
+  background: repeating-linear-gradient(-45deg, var(--eu-alert) 0 12px, #060405 12px 24px);
+}
+.eu-dialog-inner {
+  padding: 20px 22px;
+}
+.eu-dialog-jp {
+  display: inline-block;
+  font: 800 28px/1 var(--eva-mincho), serif;
+  color: var(--eu-alert);
+  transform: scaleX(0.76);
+  transform-origin: left;
+  margin-bottom: 8px;
+}
+.eu-dialog-title {
+  margin: 0 0 8px;
+  font: 700 22px/1.1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.05em;
+  color: var(--eu-accent);
+}
+.eu-dialog-desc {
+  margin: 0 0 18px;
+  font: 400 12.5px/1.55 var(--eva-mono), monospace;
+  color: var(--eu-muted);
+}
+.eu-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .eu-dialog {
+    transition: none;
+  }
+}
+
+
+/* ═══ css/layouts/dashboard.css ═════════════════════════════════════════════════ */
+/*   ──────────────────────────────────────────────────────────────────────
+   Layout · Dashboard composites — 12-column board, KPI tiles, cards, panels, console frames
+   These classes build the showcase dashboard out of the components:
+     .eu-dash         12-column grid board; children span all 12 unless data-span="6"
+     .eu-dash-bar     title bar  ·  .eu-dash-jp  ·  .eu-dash-unit
+     .eu-kpi-grid / .eu-kpi-card / .eu-kpi-top / .eu-kpi-jp / .eu-kpi-val[data-tone] / .eu-kpi-sub
+     .eu-dash-card / .eu-dash-card-head / .eu-dash-card-title / .eu-dash-card-body / .eu-dash-controls
+     .eu-panel / .eu-panel-head      head strip panels
+     .eu-showcase-frame / .eu-showcase-chrome  a framed console with a status bar
+     .eu-triad-mini  the small MAGI verdict plate  ·  .eu-kbd  ·  .eu-copy-btn  ·  .eu-crumb-btn (card-header action button)
+   They were only ever shipped inside the docs site (not in the shadcn registry); they are
+   rescued here from the published stylesheet. Optional: nothing in css/components needs them.
+   Load after css/components/* and before css/themes.css (themes.css restyles them).
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+.eu-kbd {
+  border: 1px solid var(--eu-border);
+  color: var(--eu-accent);
+  font: 400 11px/1 var(--eva-mono), monospace;
+  padding: 2px 5px;
+}
+.eu-showcase-frame {
+  border: 2px solid var(--eu-accent);
+  background: var(--eu-bg);
+  box-shadow: var(--eu-glow);
+}
+.eu-showcase-chrome {
+  background: var(--eu-surface-2);
+  border-bottom: 1.5px solid var(--eu-border);
+  font: 700 12px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.1em;
+  color: var(--eu-accent);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 9px 16px;
+  display: flex;
+}
+.eu-showcase-chrome-left {
+  align-items: center;
+  gap: 8px;
+  display: inline-flex;
+}
+.eu-showcase-dot {
+  background: var(--eu-mint);
+  width: 8px;
+  height: 8px;
+  box-shadow: 0 0 8px #5ee39bbf;
+}
+.eu-showcase-chrome-right {
+  font: 400 11px/1 var(--eva-mono), monospace;
+  color: var(--eu-muted);
+}
+.eu-dash {
+  --dash-gap: 14px;
+  gap: var(--dash-gap);
+  background: var(--eu-bg);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: stretch;
+  padding: 16px;
+  display: grid;
+}
+.eu-dash > * {
+  grid-column: 1/-1;
+  min-width: 0;
+}
+.eu-dash > [data-span="6"] {
+  grid-column: span 6;
+}
+.eu-dash-chart {
+  flex-direction: column;
+  display: flex;
+}
+.eu-dash-chart > * {
+  flex: 1;
+}
+.eu-dash-bar {
+  background: var(--eu-surface);
+  border: 1.5px solid var(--eu-border);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 10px 14px;
+  display: flex;
+}
+.eu-dash-bar-left, .eu-dash-bar-right {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  display: flex;
+}
+.eu-dash-jp {
+  font: 800 22px/1 var(--eva-mincho), serif;
+  color: var(--eu-accent);
+  transform-origin: 0;
+  margin-right: -8px;
+  display: inline-block;
+  transform: scaleX(0.76);
+}
+.eu-dash > .eu-dash-cd {
+  flex-direction: column;
+  max-width: none;
+  height: 100%;
+  display: flex;
+}
+.eu-dash-cd .eu-cd-grid {
+  flex: auto;
+  grid-template-columns: minmax(0, 1fr) minmax(156px, 0.3fr);
+  align-items: center;
+}
+.eu-dash-cd .eu-cd-svg {
+  aspect-ratio: 338/104;
+  height: auto;
+  max-height: 170px;
+}
+.eu-kpi-grid {
+  grid-template-columns: subgrid;
+  gap: var(--dash-gap);
+  display: grid;
+}
+.eu-kpi-grid > .eu-kpi-card {
+  grid-column: span 3;
+}
+.eu-kpi-card {
+  background: var(--eu-surface);
+  border: 1.5px solid var(--eu-border);
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px;
+  display: flex;
+}
+.eu-kpi-top {
+  font: 700 12px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.08em;
+  color: var(--eu-muted);
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  display: flex;
+}
+.eu-kpi-jp {
+  font: 800 13px/1 var(--eva-mincho), serif;
+  color: var(--eu-accent);
+  transform-origin: 100%;
+  transform: scaleX(0.78);
+}
+.eu-kpi-val {
+  font: 700 38px/.95 var(--eva-telop), sans-serif;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--eu-ink);
+}
+.eu-kpi-val[data-tone=mint] {
+  color: var(--eu-mint);
+}
+.eu-kpi-val[data-tone=amber] {
+  color: var(--eu-accent);
+  text-shadow: var(--eu-glow);
+}
+.eu-kpi-val[data-tone=alert] {
+  color: var(--eu-alert);
+  text-shadow: var(--eu-alert-glow);
+}
+.eu-kpi-val[data-tone=blue] {
+  color: #7cc0ff;
+}
+.eu-kpi-sub {
+  font: 400 11px/1.2 var(--eva-mono), monospace;
+  color: var(--eu-muted);
+  font-variant-numeric: tabular-nums;
+}
+.eu-dash-atf-wrap {
+  flex: auto;
+  padding: 12px;
+  display: flex;
+}
+.eu-dash-atf-wrap .eu-atf {
+  flex: auto;
+}
+.eu-dash-atf-wrap .eu-atf-stage {
+  aspect-ratio: auto;
+  min-height: 300px;
+}
+.eu-dash-card {
+  background: var(--eu-surface);
+  border: 1.5px solid var(--eu-border);
+  flex-direction: column;
+  min-width: 0;
+  display: flex;
+}
+.eu-dash-card-head {
+  background: var(--eu-surface-2);
+  border-bottom: 1.5px solid var(--eu-border);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  display: flex;
+}
+.eu-dash-card-title {
+  font: 700 12px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.1em;
+  color: var(--eu-accent);
+}
+.eu-dash-card-body {
+  padding: 14px;
+}
+.eu-dash-card-body .eu-check-group {
+  max-width: none;
+}
+.eu-dash-harmonics {
+  border-bottom: 1.5px solid var(--eu-border-soft);
+  width: 100%;
+  height: 232px;
+  overflow: hidden;
+}
+.eu-dash > .eu-dash-stack {
+  gap: var(--dash-gap);
+}
+.eu-dash > .eu-dash-stack > .eu-dash-card:last-child {
+  flex: auto;
+}
+.eu-dash-controls {
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  display: flex;
+}
+.eu-dash-switch-bar {
+  border-top: 1px solid var(--eu-border-soft);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 4px;
+  padding-top: 12px;
+  display: flex;
+}
+.eu-panel {
+  background: var(--eu-surface);
+  border: 1.5px solid var(--eu-border);
+}
+.eu-panel-head {
+  background: var(--eu-surface-2);
+  border-bottom: 1.5px solid var(--eu-border);
+  font: 700 12px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.1em;
+  color: var(--eu-accent);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  display: flex;
+}
+.eu-crumb-btn {
+  color: var(--eu-accent);
+  font: inherit;
+  cursor: pointer;
+  background: 0 0;
+  border: 0;
+  padding: 0;
+}
+.eu-copy-btn {
+  border: 1.5px solid var(--eu-border);
+  background: var(--eu-surface);
+  color: var(--eu-accent);
+  font: 400 11px/1 var(--eva-mono), monospace;
+  cursor: pointer;
+  padding: 5px 10px;
+}
+@media (max-width:1120px) {
+  .eu-dash > [data-span] {
+    grid-column: 1/-1;
+  }
+}
+.eu-shell[data-fui] :is(.eu-triad-mini,.eu-chamber-card):before {
+  content: "";
+  z-index: -1;
+  background: var(--fx-ink);
+  clip-path: polygon(0 0, 100% 0, 100% 78%, 84% 100%, 16% 100%, 0 78%);
+  position: absolute;
+  inset: -1px;
+}
+.eu-shell[data-fui] :is(.eu-triad-mini,.eu-chamber-card)[data-vote=rejected]:before {
+  background: color-mix(in srgb, var(--fx-red-fill) 30%, var(--fx-ink));
+}
+.eu-shell[data-fui] .eu-dash-unit {
+  font: 600 10px/1 var(--eva-wide), sans-serif;
+  letter-spacing: 0.03em;
+  color: var(--fx-white);
+}
+
+
+/* ═══ css/themes.css ════════════════════════════════════════════════════════════ */
+/*   ──────────────────────────────────────────────────────────────────────
+   Themes — Modern (data-fui) and Mono (data-theme="mono") overrides
+   css/tokens.css + css/components/* are the Original theme. This file only overrides them.
+   Everything is scoped to .eu-shell[data-fui], which the shell carries for the two modern looks:
+     data-theme="modern" + data-fui  → Geist on zinc, amber live values, red alarm, blue second series
+     data-theme="mono"   + data-fui  → the same in pure greys, no hue, no glow
+   A theme only restyles: markup, geometry and drawings never change.
+   Load AFTER css/components/* and css/layouts/*, and BEFORE css/blocks/* (each block file
+   carries its own theme overrides inline).
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* ============================================================================
+   1 · PALETTE
+   ============================================================================ */
+/* Modern takes its surfaces, neutrals, radius and type from the shadcn
+   preset beXRUM4I (style Sera, base Zinc, Geist, radius none), dark. The
+   preset is all zinc, so the data colours are EVA-UI's own, laid on top:
+   amber for live values, vermilion for alarm, blue for the second series. */
+.eu-shell[data-fui] {
+  --fx-ink: #09090b;
+  /* background  oklch(0.141 0.005 285.823) */
+  --fx-white: #fafafa;
+  /* foreground  oklch(0.985 0 0) */
+  --fx-grey: #9f9fa9;
+  /* muted-foreground oklch(0.705 0.015 286.067) */
+  --fx-grey-mid: #71717b;
+  /* ring oklch(0.552 0.016 285.938) */
+  --fx-grey-dim: #27272a;
+  --fx-off: #1f1f23;
+  --fx-plate: #09090b;
+  /* data */
+  --fx-yellow: #d5b465;
+  --fx-yellow-mid: #8a733f;
+  --fx-yellow-dim: #372d17;
+  --fx-red: #e0361c;
+  --fx-red-fill: #7e1f10;
+  --fx-frame: #e8441f;
+  --fx-frame-mid: #8c2810;
+  --fx-frame-dim: #331007;
+  --fx-blue: #5a69c4;
+  --fx-blue-lit: #8f9bdc;
+  --eu-bg: var(--fx-ink);
+  --eu-surface: #0f0f12;
+  --eu-surface-2: #18181b;
+  --eu-accent: var(--fx-yellow);
+  --eu-accent-ink: var(--fx-ink);
+  /* surfaces: card and popover oklch(0.21 0.006 285.885), muted/secondary/ accent oklch(0.274 0.006 286.033), border white 10%, input white 15%. Sera cards carry no border, no radius and no shadow. */
+  --fx-card: #18181b;
+  --fx-card-2: #27272a;
+  --fx-card-border: transparent;
+  --fx-card-blur: none;
+  --fx-line: rgba(255, 255, 255, 0.1);
+  --fx-line-2: rgba(255, 255, 255, 0.15);
+  --fx-overlay: #18181b;
+  --fx-radius: 0px;
+  --fx-radius-card: 0px;
+  --fx-shadow: none;
+  /* one family: Geist for everything, Geist Mono where the original is mono */
+  --eva-wide: var(--eva-geist), ui-sans-serif, system-ui;
+  --eva-telop: var(--eva-geist), ui-sans-serif, system-ui;
+  --eva-display: var(--eva-geist), ui-sans-serif, system-ui;
+  --eva-serif: var(--eva-geist), ui-sans-serif, system-ui;
+  --eva-mono: var(--eva-geist-mono), ui-monospace;
+  --eva-type: var(--eva-geist-mono), ui-monospace;
+  font-family: var(--eva-geist), ui-sans-serif, system-ui, sans-serif;
+  --eu-border: var(--fx-line-2);
+  --eu-border-soft: var(--fx-line);
+  --eu-ink: var(--fx-white);
+  --eu-muted: #9f9fa9;
+  --eu-mint: var(--fx-grey);
+  --eu-alert: var(--fx-red);
+  --eu-alert-lift: var(--fx-ink);
+  --eu-blue: var(--fx-blue);
+  --eu-glow: none;
+  --eu-alert-glow: none;
+}
+.eu-shell[data-theme="mono"] {
+  --fx-ink: #0a0a0a;
+  --fx-frame: #6a6a6a;
+  --fx-frame-mid: #444444;
+  --fx-frame-dim: #232323;
+  --fx-yellow: #e9e9e9;
+  --fx-yellow-mid: #8a8a8a;
+  --fx-yellow-dim: #333333;
+  --fx-grey: #9c9c9c;
+  --fx-grey-mid: #5f5f5f;
+  --fx-grey-dim: #262626;
+  --fx-white: #ffffff;
+  --fx-red: #ffffff;
+  --fx-red-fill: #8c8c8c;
+  --fx-blue: #7a7a7a;
+  --fx-blue-lit: #b4b4b4;
+  --fx-off: #1a1a1a;
+  --fx-plate: #0a0a0a;
+  --fx-card: #171717;
+  --fx-card-2: #212121;
+  --fx-line: rgba(255, 255, 255, 0.1);
+  --fx-line-2: rgba(255, 255, 255, 0.16);
+  --fx-overlay: #171717;
+  --eu-surface: #0e0e0e;
+  --eu-surface-2: #171717;
+  --eu-muted: #a1a1a1;
+}
+body:has(.eu-shell[data-fui]) {
+  background-color: #09090b;
+}
+body:has(.eu-shell[data-theme="mono"]) {
+  background-color: #0a0a0a;
+}
+body:has(.eu-shell[data-fui]) ::selection {
+  background-color: var(--fx-yellow, #d5b465);
+  color: #09090b;
+}
+/* ============================================================================
+   2 · TYPE
+   Geist throughout, set the way the Sera style sets it: uppercase tracked
+   labels, buttons and card titles, 14px names, semibold readouts. Kanji stays
+   in Mincho, since Geist has no kanji.
+   ============================================================================ */
+.eu-shell[data-fui][data-fui] :where(
+  .eu-showcase-chrome, .eu-kpi-top, .eu-dash-card-title, .eu-panel-head, .eu-alert-title,
+  .eu-badge, .eu-btn, .eu-ep-sub, .eu-cd-en, .eu-cd-lamp, .eu-cd-power-box small,
+  .eu-cd-mid-plate small, .eu-ctrl-lbl, .eu-field-label, .eu-life-head, .eu-life-lbl,
+  .eu-seg-item, .eu-tab, .eu-table th, .eu-toggle, .eu-atf-headline, .eu-atf-subline,
+  .eu-pop-title, .eu-mono-label, .eu-toast-msg, .eu-chamber-verdict
+) {
+  font-family: var(--eva-geist), ui-sans-serif, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  font-stretch: normal;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.eu-shell[data-fui][data-fui][data-fui] :is(.eu-btn, .eu-seg-item, .eu-tab, .eu-toggle) {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+.eu-shell[data-fui][data-fui][data-fui] .eu-btn {
+  letter-spacing: 0.1em;
+}
+.eu-shell[data-fui][data-fui][data-fui] .eu-badge {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+.eu-shell[data-fui][data-fui][data-fui] :is(.eu-cd-lamp, .eu-cd-mid-plate small) {
+  font-size: 8px;
+}
+.eu-shell[data-fui][data-fui] :where(
+  .eu-acc-trigger, .eu-check-label, .eu-coll-title, .eu-select-trigger, .eu-select-item,
+  .eu-dialog-title, .eu-chamber-name
+) {
+  font-family: var(--eva-geist), ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  font-stretch: normal;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.eu-shell[data-fui][data-fui][data-fui] :is(.eu-dialog-title, .eu-chamber-name) {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+/* readouts: semibold, tight, tabular */
+.eu-shell[data-fui][data-fui][data-fui] :is(.eu-kpi-val, .eu-atf-unit) {
+  font-family: var(--eva-geist), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  font-stretch: normal;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  text-shadow: none;
+}
+.eu-shell[data-fui][data-fui][data-fui] .eu-kpi-val {
+  font-size: 30px;
+}
+.eu-shell[data-fui][data-fui][data-fui] .eu-brand-name {
+  font: 600 14px/1 var(--eva-geist), sans-serif;
+  letter-spacing: 0.05em;
+  text-shadow: none;
+}
+.eu-shell[data-fui][data-fui][data-fui] .eu-brand-jp {
+  font-size: 16px;
+}
+.eu-shell[data-fui][data-fui][data-fui] :is(.eu-dash-jp, .eu-kpi-jp) {
+  color: var(--eu-muted);
+  text-shadow: none;
+}
+/* ============================================================================
+   3 · CARDS
+   Sera cards: a solid surface one step up from the page, square, with no
+   border and no shadow. Instruments inside a card sit straight on it.
+   ============================================================================ */
+.eu-shell[data-fui] {
+  background: var(--fx-plate);
+}
+/* on a phone the sidebar is a drawer over the page: it needs a surface */
+.eu-shell[data-fui] :is(
+  .eu-dash-bar, .eu-kpi-card, .eu-dash-card, .eu-panel, .eu-accordion, .eu-collapsible,
+  .eu-tabs, .eu-countdown-chassis, .eu-life-box, .eu-harmonics-frame, .eu-table-wrap
+) {
+  border: 1px solid var(--fx-card-border);
+  border-radius: var(--fx-radius-card);
+  background: var(--fx-card);
+  box-shadow: var(--fx-shadow);
+  -webkit-backdrop-filter: var(--fx-card-blur);
+  backdrop-filter: var(--fx-card-blur);
+}
+/* a card inside a card is one step lighter, never a second frame */
+.eu-shell[data-fui] :is(.eu-panel, .eu-dash-card) :is(.eu-accordion, .eu-collapsible, .eu-tabs) {
+  border-radius: max(0px, calc(var(--fx-radius-card) - 4px));
+  background: var(--fx-card-2);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+/* the dashboard has no frame, and an instrument inside a card carries no box of its own */
+.eu-shell[data-fui] :is(.eu-showcase-frame, .eu-dash),
+.eu-shell[data-fui] .eu-dash-card :is(.eu-harmonics-frame, .eu-life-box, .eu-table-wrap) {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+/* head strips: no slab and no rule, just a tracked title */
+.eu-shell[data-fui] :is(.eu-showcase-chrome, .eu-dash-card-head, .eu-panel-head, .eu-tablist) {
+  background: transparent;
+  border-bottom: 1px solid transparent;
+}
+.eu-shell[data-fui] .eu-tablist {
+  border-bottom-color: var(--fx-line);
+}
+.eu-shell[data-fui] :is(.eu-showcase-chrome, .eu-dash-card-head, .eu-panel-head) {
+  color: var(--fx-white);
+}
+.eu-shell[data-fui][data-fui][data-fui] :is(.eu-dash-card-title, .eu-panel-head) {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: 0.05em;
+  color: var(--fx-white);
+}
+.eu-shell[data-fui] .eu-showcase-chrome-right {
+  color: var(--eu-muted);
+}
+.eu-shell[data-fui] .eu-showcase-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--fx-yellow);
+  box-shadow: none;
+}
+.eu-shell[data-fui] .eu-dash-harmonics {
+  border-bottom-width: 1px;
+}
+/* ============================================================================
+   4 · CONTROLS
+   Nothing is a solid slab. The live state is yellow type over a hairline;
+   danger is a red outline on dark red glass.
+   ============================================================================ */
+.eu-shell[data-fui] :is(
+  .eu-copy-btn, .eu-alert, .eu-badge, .eu-btn, .eu-check-row, .eu-radio-row, .eu-check-box,
+  .eu-radio-btn, .eu-cd-power-box, .eu-input-group, .eu-input, .eu-textarea, .eu-prog-track,
+  .eu-popover, .eu-tooltip, .eu-seg, .eu-select-trigger, .eu-select-content, .eu-switch-row,
+  .eu-switch, .eu-toast, .eu-toggle, .eu-dialog, .eu-kbd, .eu-episode-card, .eu-monolith-card
+) {
+  border-width: 1px;
+  border-color: var(--fx-line-2);
+  border-radius: var(--fx-radius);
+  box-shadow: none;
+}
+.eu-shell[data-fui] :is(.eu-popover, .eu-tooltip, .eu-select-content, .eu-dialog, .eu-toast) {
+  border-color: var(--fx-line);
+  border-radius: max(0px, calc(var(--fx-radius-card) - 4px));
+  background: var(--fx-overlay);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.75);
+}
+.eu-shell[data-fui] .eu-dialog[data-variant="emergency"],
+.eu-shell[data-fui] .eu-toast[data-variant="emergency"],
+.eu-shell[data-fui] .eu-alert[data-variant="emergency"] {
+  border-color: color-mix(in srgb, var(--fx-red) 32%, transparent);
+  background: color-mix(in srgb, var(--fx-red-fill) 16%, var(--fx-overlay));
+}
+.eu-shell[data-fui] .eu-alert {
+  border-color: transparent;
+  background: var(--fx-card);
+}
+.eu-shell[data-fui] .eu-alert-rail {
+  width: 2px;
+}
+/* buttons: Sera's 40px uppercase blocks. Default is secondary, primary is
+   the light block, nominal is the outline, emergency is destructive. */
+.eu-shell[data-fui] .eu-btn {
+  min-height: 40px;
+  padding: 0 24px;
+  border-color: transparent;
+  background: var(--fx-card-2);
+  color: var(--fx-white);
+}
+.eu-shell[data-fui] .eu-btn[data-variant="primary"] {
+  border-color: transparent;
+  background: var(--fx-yellow);
+  color: var(--fx-card);
+  box-shadow: none;
+}
+.eu-shell[data-fui] .eu-btn[data-variant="nominal"] {
+  border-color: var(--fx-line-2);
+  background: transparent;
+  color: var(--fx-white);
+}
+.eu-shell[data-fui] .eu-btn[data-variant="emergency"] {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--fx-red) 20%, transparent);
+  color: var(--fx-red);
+  box-shadow: none;
+}
+.eu-shell[data-fui] .eu-btn[data-variant="monolith"] {
+  border-color: var(--fx-line-2);
+  background: transparent;
+  color: var(--fx-white);
+  font-family: var(--eva-wide), sans-serif;
+}
+/* badges: Sera's are bare uppercase text, coloured by state */
+.eu-shell[data-fui] .eu-badge {
+  border-color: transparent;
+  background: transparent;
+  color: var(--fx-yellow);
+  padding: 0;
+}
+.eu-shell[data-fui] .eu-badge[data-variant="blue"] {
+  color: var(--fx-blue-lit);
+}
+.eu-shell[data-fui] .eu-badge[data-variant="mint"] {
+  color: var(--eu-muted);
+}
+.eu-shell[data-fui] .eu-badge[data-variant="emergency"],
+.eu-shell[data-fui] .eu-badge[data-variant="red-plate"] {
+  color: var(--fx-red);
+}
+.eu-shell[data-fui] .eu-badge[data-variant="monolith"] {
+  color: var(--fx-white);
+}
+/* segmented control, tabs, toggles: the selected item is type over a hairline */
+.eu-shell[data-fui] .eu-seg {
+  padding: 3px;
+  border-color: transparent;
+  background: var(--fx-card-2);
+}
+.eu-shell[data-fui] .eu-seg-item {
+  border: 1px solid transparent;
+}
+.eu-shell[data-fui] :is(.eu-seg-item, .eu-tab) {
+  color: var(--eu-muted);
+}
+.eu-shell[data-fui] .eu-seg-item[data-selected],
+.eu-shell[data-fui] .eu-seg-item[aria-checked="true"],
+.eu-shell[data-fui] .eu-tab[data-selected],
+.eu-shell[data-fui] .eu-tab[aria-selected="true"] {
+  border-color: var(--fx-line-2);
+  background: color-mix(in srgb, var(--fx-white) 4.5%, transparent);
+  color: var(--fx-white);
+  box-shadow: none;
+}
+.eu-shell[data-fui] .eu-seg-item[data-tone="mint"][data-selected],
+.eu-shell[data-fui] .eu-seg-item[data-tone="mint"][aria-checked="true"] {
+  background: color-mix(in srgb, var(--fx-grey) 8%, transparent);
+  color: var(--fx-white);
+  box-shadow: inset 0 -1px 0 var(--fx-grey);
+}
+.eu-shell[data-fui] .eu-seg-item[data-tone="alert"][data-selected],
+.eu-shell[data-fui] .eu-seg-item[data-tone="alert"][aria-checked="true"] {
+  background: color-mix(in srgb, var(--fx-red-fill) 26%, transparent);
+  color: var(--fx-red);
+  box-shadow: inset 0 -1px 0 var(--fx-red);
+}
+.eu-shell[data-fui] .eu-toggle {
+  background: transparent;
+  color: var(--fx-yellow-mid);
+}
+.eu-shell[data-fui] .eu-toggle[data-pressed],
+.eu-shell[data-fui] .eu-toggle[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--fx-yellow) 38%, transparent);
+  background: color-mix(in srgb, var(--fx-yellow) 8%, transparent);
+  color: var(--fx-yellow);
+}
+/* select */
+.eu-shell[data-fui] .eu-select-trigger {
+  background: transparent;
+  color: var(--fx-white);
+}
+.eu-shell[data-fui] .eu-select-item[data-selected] {
+  background: transparent;
+  color: var(--fx-yellow);
+}
+.eu-shell[data-fui] .eu-select-item[data-highlighted] {
+  background: color-mix(in srgb, var(--fx-yellow) 10%, transparent);
+  color: var(--fx-yellow);
+}
+/* check, radio, switch */
+.eu-shell[data-fui] :is(.eu-check-row, .eu-radio-row, .eu-switch-row) {
+  background: var(--fx-card-2);
+  border-color: transparent;
+}
+.eu-shell[data-fui] :is(.eu-check-box, .eu-radio-btn) {
+  border-color: var(--fx-line-2);
+  background: transparent;
+  color: var(--fx-yellow);
+}
+.eu-shell[data-fui] .eu-radio-dot {
+  background: var(--fx-yellow);
+}
+.eu-shell[data-fui] .eu-check-jp {
+  color: var(--fx-yellow-mid);
+}
+.eu-shell[data-fui] .eu-switch {
+  border-color: var(--fx-line-2);
+  background: transparent;
+}
+.eu-shell[data-fui] .eu-switch-thumb {
+  background: var(--fx-grey-mid);
+}
+.eu-shell[data-fui] .eu-switch[data-checked],
+.eu-shell[data-fui] .eu-switch[aria-checked="true"] {
+  border-color: var(--fx-yellow);
+  background: var(--fx-yellow);
+}
+.eu-shell[data-fui] .eu-switch[data-checked] .eu-switch-thumb,
+.eu-shell[data-fui] .eu-switch[aria-checked="true"] .eu-switch-thumb {
+  background: var(--fx-card);
+}
+/* slider: a hairline, a yellow run, and the same thumb in outline */
+.eu-shell[data-fui] .eu-slider-track {
+  height: 1px;
+  background: var(--fx-yellow-dim);
+}
+.eu-shell[data-fui] .eu-slider-fill {
+  top: -1px;
+  bottom: -1px;
+  background: var(--fx-yellow);
+  box-shadow: none;
+}
+/* a solid tab with a dark core line: an outlined box at this size read as
+   a missing-glyph box */
+.eu-shell[data-fui] .eu-slider-thumb {
+  width: 6px;
+  height: 18px;
+  border: 0;
+  background: var(--fx-yellow);
+  box-shadow: 0 0 0 2px var(--fx-ink);
+}
+/* inputs */
+.eu-shell[data-fui] :is(.eu-input, .eu-textarea, .eu-input-group) {
+  background: transparent;
+}
+/* Sera fields are a single underline */
+.eu-shell[data-fui] :is(.eu-input, .eu-textarea, .eu-input-group, .eu-select-trigger) {
+  border-color: transparent;
+  border-bottom-color: var(--fx-line-2);
+}
+.eu-shell[data-fui] .eu-input-clear {
+  background: transparent;
+}
+/* hazard bands keep their diagonal stripes, drawn as a thin hatch */
+.eu-shell[data-fui] :is(.eu-alert-hazard, .eu-dialog-hazard) {
+  background: repeating-linear-gradient(-45deg, var(--fx-red) 0 1px, transparent 1px 7px);
+  opacity: 0.85;
+}
+.eu-shell[data-fui] .eu-dialog-hazard {
+  border-bottom: 1px solid var(--fx-line);
+}
+/* table */
+.eu-shell[data-fui] .eu-table th {
+  background: transparent;
+  border-bottom: 1px solid var(--fx-line);
+  color: var(--fx-yellow-mid);
+}
+.eu-shell[data-fui] .eu-table td {
+  border-bottom-color: var(--fx-line);
+}
+/* accordion */
+.eu-shell[data-fui] .eu-acc-trigger[aria-expanded="true"] {
+  background: transparent;
+  color: var(--fx-yellow);
+  box-shadow: inset 2px 0 0 var(--fx-yellow);
+}
+/* show-specific cards keep their composition, drawn thin */
+.eu-shell[data-fui] :is(.eu-episode-card, .eu-monolith-card) {
+  background: var(--fx-ink);
+  color: var(--fx-white);
+}
+.eu-shell[data-fui] .eu-mono-label {
+  border-top: 1px solid var(--fx-red);
+  color: var(--fx-white);
+}
+/* ============================================================================
+   5 · INSTRUMENTS
+   ============================================================================ */
+/* ---- countdown: black glass, the numerals, hairline lamps ------------------ */
+.eu-shell[data-fui] .eu-countdown-chassis {
+  --cd-col: var(--fx-red);
+  --cd-dim: var(--fx-grey-dim);
+  --cd-beam: linear-gradient(90deg, var(--fx-red), transparent);
+}
+.eu-shell[data-fui] .eu-countdown-chassis[data-power="external"] {
+  --cd-col: var(--fx-yellow);
+  --cd-beam: linear-gradient(90deg, var(--fx-yellow), transparent);
+}
+.eu-shell[data-fui] .eu-cd-beam-top {
+  height: 1px;
+  opacity: 0.7;
+}
+.eu-shell[data-fui] .eu-7seg-off {
+  fill: var(--fx-off);
+}
+.eu-shell[data-fui] .eu-7seg-on {
+  fill: var(--cd-col, var(--fx-red));
+}
+.eu-shell[data-fui] .eu-cd-lamps {
+  padding: 6px 0 0;
+  background: none;
+  border-top: 1px solid var(--fx-line);
+}
+.eu-shell[data-fui] .eu-cd-lamp {
+  background: transparent;
+  color: var(--fx-yellow-mid);
+}
+.eu-shell[data-fui] .eu-cd-lamp-bar {
+  height: 2px;
+  background: var(--fx-grey-dim);
+}
+.eu-shell[data-fui] .eu-cd-lamp[data-selected],
+.eu-shell[data-fui] .eu-cd-lamp[aria-checked="true"] {
+  color: var(--cd-col);
+}
+.eu-shell[data-fui] .eu-cd-lamp[data-selected] .eu-cd-lamp-bar,
+.eu-shell[data-fui] .eu-cd-lamp[aria-checked="true"] .eu-cd-lamp-bar {
+  background: var(--cd-col);
+}
+.eu-shell[data-fui] .eu-cd-power-box {
+  background: transparent;
+  border-color: var(--fx-grey-dim);
+  color: var(--fx-grey-mid);
+}
+.eu-shell[data-fui] .eu-cd-power-box strong {
+  font-size: 22px;
+}
+.eu-shell[data-fui] .eu-cd-power-box[data-lit="true"] {
+  border-color: var(--cd-col);
+  color: var(--cd-col);
+}
+.eu-shell[data-fui] .eu-cd-stripes,
+.eu-shell[data-fui] .eu-cd-power-box[data-lit="true"] .eu-cd-stripes {
+  background: repeating-linear-gradient(-48deg, var(--cd-col) 0 1px, transparent 1px 7px);
+  opacity: 0;
+}
+.eu-shell[data-fui] .eu-cd-power-box[data-lit="true"] .eu-cd-stripes {
+  opacity: 0.6;
+}
+.eu-shell[data-fui] .eu-cd-mid-plate {
+  border-color: var(--fx-line);
+  color: var(--fx-yellow-mid);
+}
+/* ---- meters: the same cells in outline, and hairline bars ------------------ */
+.eu-shell[data-fui] .eu-life-seg {
+  border: 1px solid var(--fx-grey-dim);
+  background: transparent;
+}
+.eu-shell[data-fui] .eu-life-seg[data-lit="true"] {
+  border-color: var(--fx-blue);
+  background: color-mix(in srgb, var(--fx-blue) 42%, transparent);
+}
+.eu-shell[data-fui] .eu-life-seg[data-lit="true"]:nth-child(odd) {
+  border-color: var(--fx-blue-lit);
+  background: color-mix(in srgb, var(--fx-blue-lit) 38%, transparent);
+}
+.eu-shell[data-fui] .eu-life-seg[data-lit="true"][data-bad="true"] {
+  border-color: var(--fx-red);
+  background: linear-gradient(var(--fx-yellow), var(--fx-yellow)) center / 60% 1px no-repeat, var(--fx-red-fill);
+}
+.eu-shell[data-fui] .eu-safety-line {
+  height: 0;
+  background: none;
+  border-top: 1px dashed var(--fx-white);
+  box-shadow: none;
+  opacity: 0.7;
+}
+.eu-shell[data-fui] .eu-prog-track {
+  height: 5px;
+  border: 0;
+  background:
+    repeating-linear-gradient(90deg, var(--fx-yellow-dim) 0 1px, transparent 1px 10px) bottom / 100% 2px no-repeat;
+  overflow: visible;
+}
+.eu-shell[data-fui] .eu-prog-fill {
+  height: 3px;
+}
+.eu-shell[data-fui] .eu-prog-mint {
+  background: var(--fx-yellow);
+}
+.eu-shell[data-fui] .eu-prog-alert {
+  background: var(--fx-red);
+}
+/* ---- triad: the same notched plate as dark glass, outlined in the vote's colour.
+   A clipped element can't carry a border round its notches, so the plate is
+   filled with the line colour and an inset copy of the shape is the glass. */
+.eu-shell[data-fui] :is(.eu-triad-mini, .eu-chamber-card) {
+  position: relative;
+  isolation: isolate;
+  border-color: transparent;
+  background: color-mix(in srgb, var(--fx-yellow) 34%, var(--fx-ink));
+  color: var(--fx-yellow);
+}
+.eu-shell[data-fui] :is(.eu-triad-mini, .eu-chamber-card)::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: var(--fx-ink);
+  clip-path: polygon(0 0, 100% 0, 100% 78%, 84% 100%, 16% 100%, 0 78%);
+}
+.eu-shell[data-fui] .eu-chamber-card::before {
+  inset: -1.5px;
+  clip-path: polygon(0 0, 100% 0, 100% 80%, 84% 100%, 16% 100%, 0 80%);
+}
+.eu-shell[data-fui] :is(.eu-triad-mini, .eu-chamber-card)[data-vote="rejected"] {
+  background: color-mix(in srgb, var(--fx-red) 50%, var(--fx-ink));
+  color: var(--fx-red);
+}
+.eu-shell[data-fui] :is(.eu-triad-mini, .eu-chamber-card)[data-vote="rejected"]::before {
+  background: color-mix(in srgb, var(--fx-red-fill) 30%, var(--fx-ink));
+}
+.eu-shell[data-fui] :is(.eu-triad-mini, .eu-chamber-card)[data-vote="deliberating"] {
+  background: color-mix(in srgb, var(--fx-blue) 50%, var(--fx-ink));
+  color: var(--fx-blue-lit);
+}
+/* ============================================================================
+   6 · FIT AND FINISH
+   ============================================================================ */
+/* Geist needs more room than the condensed face it replaces */
+.eu-shell[data-fui] .eu-cd-power-box > span {
+  gap: 7px;
+}
+.eu-shell[data-fui] .eu-cd-power-box strong {
+  line-height: 1;
+}
+.eu-shell[data-fui] .eu-cd-mid-plate {
+  gap: 5px;
+  padding: 7px 8px;
+}
+.eu-shell[data-fui] .eu-cd-mid-plate strong {
+  font-size: 12px;
+}
+.eu-shell[data-fui] .eu-kpi-top > span:first-child {
+  white-space: nowrap;
+}
+.eu-shell[data-fui] .eu-kpi-top .eu-badge {
+  letter-spacing: 0.03em;
+  padding-inline: 6px;
+}
+.eu-shell[data-fui] .eu-crumb-btn {
+  font: 600 9px/1 var(--eva-wide), sans-serif;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--fx-yellow-mid);
+}
+.eu-shell[data-fui] .eu-crumb-btn:hover {
+  color: var(--fx-yellow);
+}
+/* mono carries no hue at all: the second series and the alarm are told apart by weight */
+.eu-shell[data-theme="mono"] {
+  --eu-blue: #b4b4b4;
+  --eu-glow: none;
+  --eu-alert-glow: none;
+}
+.eu-shell[data-fui] .eu-kpi-val[data-tone="blue"] {
+  color: var(--fx-blue-lit);
+}
+.eu-shell[data-fui] :is(button, a, input, textarea):focus-visible {
+  outline: 1px solid var(--fx-yellow);
+  outline-offset: 2px;
+}
+/* ============================================================================
+   7 · BREATH
+   The original packs its panels edge to edge. These themes open the gaps and
+   the padding so each card stands alone on the black.
+   ============================================================================ */
+.eu-shell[data-fui] .eu-showcase-chrome {
+  padding: 0 4px 22px;
+}
+.eu-shell[data-fui] .eu-dash {
+  --dash-gap: 24px;
+  padding: 0;
+}
+.eu-shell[data-fui] .eu-dash-card-body.eu-stack-md {
+  gap: 28px;
+}
+.eu-shell[data-fui] .eu-kpi-card {
+  gap: 14px;
+  padding: 28px 32px;
+}
+.eu-shell[data-fui] .eu-dash-bar {
+  padding: 20px 32px;
+}
+.eu-shell[data-fui] :is(.eu-dash-card-head, .eu-panel-head) {
+  padding: 32px 32px 6px;
+}
+.eu-shell[data-fui] :is(.eu-dash-card-body, .eu-dash-controls, .eu-dash-atf-wrap) {
+  padding: 20px 32px 32px;
+}
+.eu-shell[data-fui] .eu-dash-controls {
+  gap: 18px;
+}
+.eu-shell[data-fui] .eu-dash-card .eu-life-box {
+  padding: 20px 32px 32px;
+}
+.eu-shell[data-fui] .eu-dash-card .eu-table :is(th, td):first-child {
+  padding-left: 32px;
+}
+.eu-shell[data-fui] .eu-dash-card .eu-table :is(th, td):last-child {
+  padding-right: 32px;
+}
+.eu-shell[data-fui] .eu-cd-grid {
+  gap: 20px;
+  padding: 28px 32px;
+}
+/* selected and lit states: an outline at half strength, never a full-strength frame */
+.eu-shell[data-fui] .eu-cd-power-box[data-lit="true"] {
+  border-color: color-mix(in srgb, var(--cd-col) 45%, transparent);
+}
+.eu-shell[data-fui] .eu-cd-beam-top {
+  opacity: 0.5;
+}
+.eu-shell[data-fui] :is(.eu-triad-mini, .eu-chamber-card)::before {
+  background: var(--fx-overlay);
+}
+/* ---- vgpu post layer (components/evangelion/post): Modern and Mono only ----
+   The layer spans the whole shell and clips; its two canvases cover the
+   viewport plus a margin and are moved to the scroll position each frame.
+   No z-index on the layer itself, so the screen blend reaches the page. */
+/* mono: the card's warm paper whites go neutral */
+.eu-shell[data-theme="mono"] .eu-ep-sub {
+  color: rgba(242, 242, 242, 0.7);
+  border-top-color: rgba(242, 242, 242, 0.35);
+}
+.eu-shell[data-theme="mono"] .eu-mono-top {
+  color: rgba(228, 228, 228, 0.6);
+}
+/* phones: the generous desktop padding would leave a 250 px column, so it
+   tightens to the same 16-18 px gutter everywhere. It sits last so it
+   beats the desktop spacing rules above at equal specificity. */
+@media (max-width: 600px) {
+  .eu-shell[data-fui] :is(.eu-cd-grid, .eu-kpi-card) {
+    padding: 20px 18px;
+  }
+  .eu-shell[data-fui] .eu-dash-bar {
+    padding: 16px 18px;
+  }
+  .eu-shell[data-fui] :is(.eu-dash-card-head, .eu-panel-head) {
+    padding: 20px 18px 4px;
+  }
+  .eu-shell[data-fui] :is(
+    .eu-dash-card-body, .eu-dash-controls, .eu-dash-atf-wrap, .eu-dash-card .eu-life-box
+  ) {
+    padding: 16px 18px 20px;
+  }
+  .eu-shell[data-fui] .eu-dash-card .eu-table :is(th, td):first-child {
+    padding-left: 18px;
+  }
+  .eu-shell[data-fui] .eu-dash-card .eu-table :is(th, td):last-child {
+    padding-right: 18px;
+  }
+}

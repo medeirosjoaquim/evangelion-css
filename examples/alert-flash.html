@@ -1,0 +1,168 @@
+<!--
+  EVA-UI · 04 Alert Flash
+  A full-screen alarm card: a huge word scrolls through a band while chevron tapes, kanji plates and tags blink. Three looks: emergency, danger and alert.
+
+  Paste inside a themed shell:
+
+    <link rel="stylesheet" href="dist/fonts.css">
+    <link rel="stylesheet" href="dist/evangelion.css">
+    <div class="eu-shell" data-theme="amber"> … </div>
+
+  Or import only what this component needs (in this order):
+    css/reset.css
+    css/tokens.css
+    css/base.css
+    css/utilities.css
+    css/components/button.css
+    css/components/segmented-control.css
+    css/blocks/alert-flash.css
+    css/blocks/connectors.css
+
+  Markup captured from the live docs (React-primitive internals removed; the primitives' popover="manual"
+  toggle is dropped too — show/hide is up to you, the CSS only reads the state attributes).
+  Canvas elements are left empty: the upstream React components draw them in JS.
+-->
+
+<!-- Default -->
+<div class="eu-stack-md" style="width:100%">
+  <div class="eu-wrap-row" style="justify-content:space-between;gap:10px">
+    <div aria-label="Alert flash look" class="eu-seg" role="radiogroup" aria-orientation="horizontal">
+      <button class="eu-seg-item" data-tone="alert" role="radio" type="button" aria-checked="true" tabindex="0" data-checked="">EMERGENCY</button>
+      <button class="eu-seg-item" data-tone="alert" role="radio" type="button" aria-checked="false" tabindex="-1">DANGER</button>
+      <button class="eu-seg-item" role="radio" type="button" aria-checked="false" tabindex="-1">ALERT</button>
+    </div>
+    <div aria-label="Word layout" class="eu-seg" role="radiogroup" aria-orientation="horizontal">
+      <button class="eu-seg-item" role="radio" type="button" aria-checked="true" tabindex="0" data-checked="">CENTER</button>
+      <button class="eu-seg-item" role="radio" type="button" aria-checked="false" tabindex="-1">MARQUEE</button>
+    </div>
+    <button class="eu-btn" data-variant="emergency" type="button">
+      FIRE FULL SCREEN · 3 S
+    </button>
+  </div>
+  <div class="eu-af-stage">
+    <div class="eu-af" data-variant="emergency" data-contained="" data-still="" data-align="center" role="alert" aria-label="EMERGENCY" style="--af-blink:0.500s;--af-scroll:1.818s">
+      <div class="eu-af-row eu-af-row-top">
+        <div class="eu-af-chev eu-af-blinker" data-dir="up"></div>
+        <div class="eu-af-plates eu-af-drift-r">
+          <span class="eu-af-plate">ALARM</span>
+          <span class="eu-af-plate">ALARM</span>
+          <span class="eu-af-plate">ALARM</span>
+          <span class="eu-af-plate">ALARM</span>
+          <span class="eu-af-plate">ALARM</span>
+          <span class="eu-af-plate">ALARM</span>
+          <span class="eu-af-plate">ALARM</span>
+          <span class="eu-af-plate">ALARM</span>
+        </div>
+      </div>
+      <div class="eu-af-band">
+        <div class="eu-af-track">
+          <span class="eu-af-word">EMERGENCY</span>
+        </div>
+      </div>
+      <div class="eu-af-row eu-af-row-bot">
+        <div class="eu-af-chev eu-af-blinker" data-dir="down"></div>
+        <div class="eu-af-plates eu-af-drift-r">
+          <span class="eu-af-plate">ALARM</span>
+          <span class="eu-af-plate">ALARM</span>
+          <span class="eu-af-plate">ALARM</span>
+          <span class="eu-af-plate">ALARM</span>
+          <span class="eu-af-plate">ALARM</span>
+          <span class="eu-af-plate">ALARM</span>
+          <span class="eu-af-plate">ALARM</span>
+          <span class="eu-af-plate">ALARM</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Danger with a tag — The danger variant takes a custom word, kanji and corner tag, drawn inside its parent. -->
+<div style="position:relative;width:100%;height:220px;overflow:hidden">
+  <div class="eu-af" data-variant="danger" data-contained="" role="alert" aria-label="OVERHEAT" style="--af-blink:0.500s;--af-scroll:5.556s">
+    <span class="eu-af-tag eu-af-blinker" data-corner="tl">CORE</span>
+    <div class="eu-af-plates eu-af-plates-solo">
+      <span class="eu-af-plate">OVERHEAT</span>
+    </div>
+    <div class="eu-af-band">
+      <div class="eu-af-blinker">
+        <div class="eu-af-track">
+          <span class="eu-af-word">OVERHEAT</span>
+          <span class="eu-af-word">OVERHEAT</span>
+          <span class="eu-af-word">OVERHEAT</span>
+          <span class="eu-af-word">OVERHEAT</span>
+          <span class="eu-af-word">OVERHEAT</span>
+          <span class="eu-af-word">OVERHEAT</span>
+        </div>
+      </div>
+    </div>
+    <div class="eu-af-plates eu-af-plates-solo">
+      <span class="eu-af-plate">OVERHEAT</span>
+    </div>
+    <span class="eu-af-tag eu-af-blinker" data-corner="br">CORE</span>
+  </div>
+</div>
+
+<!-- Alert, slow and centred — The alert variant with align="center" sets the word once, with a slow blink rate. -->
+<div style="position:relative;width:100%;height:220px;overflow:hidden">
+  <div class="eu-af" data-variant="alert" data-contained="" data-still="" data-align="center" role="alert" aria-label="LOCKDOWN" style="--af-blink:1.000s;--af-scroll:3.333s">
+    <div class="eu-af-tape" data-dir="in">
+      <span class="eu-af-diamond"></span>
+    </div>
+    <div class="eu-af-band">
+      <div class="eu-af-fader">
+        <div class="eu-af-track">
+          <span class="eu-af-word">LOCKDOWN</span>
+        </div>
+      </div>
+      <div class="eu-af-caution" aria-hidden="true">
+        <span class="eu-af-caution-bar"></span>
+        <span class="eu-af-caution-tag">SECTOR 7</span>
+      </div>
+    </div>
+    <div class="eu-af-tape" data-dir="in">
+      <span class="eu-af-diamond"></span>
+    </div>
+  </div>
+</div>
+
+<!-- Emergency marquee — The default emergency variant scrolls its word across the band, here at a slower speed. -->
+<div style="position:relative;width:100%;height:220px;overflow:hidden">
+  <div class="eu-af" data-variant="emergency" data-contained="" role="alert" aria-label="KESTREL-04" style="--af-blink:0.500s;--af-scroll:3.333s">
+    <div class="eu-af-row eu-af-row-top">
+      <div class="eu-af-chev eu-af-blinker" data-dir="up"></div>
+      <div class="eu-af-plates eu-af-drift-r">
+        <span class="eu-af-plate">ALARM</span>
+        <span class="eu-af-plate">ALARM</span>
+        <span class="eu-af-plate">ALARM</span>
+        <span class="eu-af-plate">ALARM</span>
+        <span class="eu-af-plate">ALARM</span>
+        <span class="eu-af-plate">ALARM</span>
+        <span class="eu-af-plate">ALARM</span>
+        <span class="eu-af-plate">ALARM</span>
+      </div>
+    </div>
+    <div class="eu-af-band">
+      <div class="eu-af-track">
+        <span class="eu-af-word">KESTREL-04</span>
+        <span class="eu-af-word">KESTREL-04</span>
+        <span class="eu-af-word">KESTREL-04</span>
+        <span class="eu-af-word">KESTREL-04</span>
+        <span class="eu-af-word">KESTREL-04</span>
+        <span class="eu-af-word">KESTREL-04</span>
+      </div>
+    </div>
+    <div class="eu-af-row eu-af-row-bot">
+      <div class="eu-af-chev eu-af-blinker" data-dir="down"></div>
+      <div class="eu-af-plates eu-af-drift-r">
+        <span class="eu-af-plate">ALARM</span>
+        <span class="eu-af-plate">ALARM</span>
+        <span class="eu-af-plate">ALARM</span>
+        <span class="eu-af-plate">ALARM</span>
+        <span class="eu-af-plate">ALARM</span>
+        <span class="eu-af-plate">ALARM</span>
+        <span class="eu-af-plate">ALARM</span>
+        <span class="eu-af-plate">ALARM</span>
+      </div>
+    </div>
+  </div>
+</div>

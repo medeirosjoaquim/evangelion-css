@@ -1,0 +1,28 @@
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 23 · Toggle & Toggle Group
+   Components: toggle-group. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* 23 · Toggle & Toggle Group */
+.eu-toggle-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+.eu-toggle {
+  padding: 7px 11px;
+  border: 1.5px solid var(--eu-border);
+  background: var(--eu-surface);
+  color: var(--eu-accent);
+  font: 700 12px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+.eu-toggle[data-pressed],
+.eu-toggle[aria-pressed="true"] {
+  border-color: var(--eu-mint);
+  background: var(--eu-mint);
+  color: #050a07;
+}

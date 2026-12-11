@@ -1,0 +1,48 @@
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 19 · Switch
+   Components: switch. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* 19 · Switch */
+.eu-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--eu-border-soft);
+  background: var(--eu-surface);
+  cursor: pointer;
+}
+.eu-switch {
+  position: relative;
+  width: 44px;
+  height: 22px;
+  padding: 2px;
+  border: 1.5px solid var(--eu-accent);
+  background: var(--eu-bg);
+  cursor: pointer;
+}
+.eu-switch[data-checked],
+.eu-switch[aria-checked="true"] {
+  border-color: var(--eu-mint);
+  background: rgba(94, 227, 155, 0.22);
+}
+.eu-switch-thumb {
+  display: block;
+  width: 16px;
+  height: 16px;
+  background: var(--eu-accent);
+  transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.eu-switch[data-checked] .eu-switch-thumb,
+.eu-switch[aria-checked="true"] .eu-switch-thumb {
+  transform: translateX(21px);
+  background: var(--eu-mint);
+}
+@media (prefers-reduced-motion: reduce) {
+  .eu-switch-thumb {
+    transition: none;
+  }
+}

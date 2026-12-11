@@ -1,0 +1,58 @@
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 07 · Checkbox & 15 · Radio Group
+   Components: checkbox, radio. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* 07 · Checkbox & 15 · Radio */
+.eu-check-group,
+.eu-radio-group {
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.eu-check-row,
+.eu-radio-row {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--eu-border-soft);
+  background: var(--eu-surface);
+  cursor: pointer;
+}
+.eu-check-box,
+.eu-radio-btn {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--eu-accent);
+  background: var(--eu-bg);
+  color: var(--eu-mint);
+  cursor: pointer;
+}
+.eu-check-ind {
+  font-size: 11px;
+  line-height: 1;
+}
+.eu-radio-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--eu-accent);
+}
+.eu-check-label {
+  font: 700 14px/1.1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.04em;
+  color: var(--eu-ink);
+}
+.eu-check-jp {
+  font: 800 13px/1 var(--eva-mincho), serif;
+  color: var(--eu-muted);
+  transform: scaleX(0.8);
+  transform-origin: right center;
+}

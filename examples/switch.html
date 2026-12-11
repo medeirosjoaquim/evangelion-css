@@ -1,0 +1,50 @@
+<!--
+  EVA-UI · 30 Switch
+  Binary toggle switch.
+
+  Paste inside a themed shell:
+
+    <link rel="stylesheet" href="dist/fonts.css">
+    <link rel="stylesheet" href="dist/evangelion.css">
+    <div class="eu-shell" data-theme="amber"> … </div>
+
+  Or import only what this component needs (in this order):
+    css/reset.css
+    css/tokens.css
+    css/base.css
+    css/utilities.css
+    css/components/checkbox-radio.css
+    css/components/switch.css
+
+  Markup captured from the live docs (React-primitive internals removed; the primitives' popover="manual"
+  toggle is dropped too — show/hide is up to you, the CSS only reads the state attributes).
+  Canvas elements are left empty: the upstream React components draw them in JS.
+-->
+
+<!-- Default -->
+<div class="eu-stack-sm" style="width:100%;max-width:440px">
+  <label class="eu-switch-row">
+    <div>
+      <div class="eu-check-label">DUMMY PLUG OVERRIDE</div>
+    </div>
+    <button class="eu-switch" role="switch" type="button" aria-checked="false" tabindex="0">
+      <span class="eu-switch-thumb"></span>
+    </button>
+  </label>
+  <label class="eu-switch-row">
+    <div>
+      <div class="eu-check-label">RESTRAINT PYLON LOCKS</div>
+    </div>
+    <button class="eu-switch" role="switch" type="button" aria-checked="true" tabindex="0" data-checked="">
+      <span class="eu-switch-thumb" data-checked=""></span>
+    </button>
+  </label>
+  <label class="eu-switch-row">
+    <div>
+      <div class="eu-check-label">TERMINAL BULKHEAD SEAL</div>
+    </div>
+    <button class="eu-switch" role="switch" type="button" aria-checked="true" tabindex="0" data-checked="">
+      <span class="eu-switch-thumb" data-checked=""></span>
+    </button>
+  </label>
+</div>

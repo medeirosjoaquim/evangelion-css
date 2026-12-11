@@ -1,0 +1,54 @@
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 14 · Popover & 24 · Tooltip
+   Components: popover, tooltip. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* 14 · Popover & 24 · Tooltip */
+.eu-popover,
+.eu-tooltip {
+  z-index: 80;
+  max-width: 280px;
+  padding: 12px 14px;
+  border: 2px solid var(--eu-accent);
+  background: var(--eu-surface);
+  color: var(--eu-ink);
+  box-shadow: var(--eu-glow);
+  transform-origin: var(--transform-origin, center);
+  transition: transform 130ms cubic-bezier(0.23, 1, 0.32, 1), opacity 130ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.eu-popover[data-starting-style],
+.eu-popover[data-ending-style],
+.eu-tooltip[data-starting-style],
+.eu-tooltip[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.95);
+}
+.eu-tooltip {
+  padding: 7px 10px;
+  font: 400 11.5px/1.4 var(--eva-mono), monospace;
+}
+.eu-pop-jp {
+  font: 800 18px/1 var(--eva-mincho), serif;
+  color: var(--eu-alert);
+  transform: scaleX(0.78);
+  transform-origin: left;
+  margin-bottom: 4px;
+}
+.eu-pop-title {
+  margin: 0 0 6px;
+  font: 700 15px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.06em;
+  color: var(--eu-accent);
+}
+.eu-pop-desc {
+  margin: 0;
+  font: 400 12px/1.45 var(--eva-mono), monospace;
+  color: var(--eu-muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .eu-popover,
+  .eu-tooltip {
+    transition: none;
+  }
+}

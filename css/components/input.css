@@ -1,0 +1,46 @@
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 12 · Input & Textarea
+   Components: input. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* 12 · Input & Textarea */
+.eu-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+.eu-field-label {
+  font: 700 12px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.08em;
+  color: var(--eu-accent);
+  text-transform: uppercase;
+}
+.eu-input-group {
+  display: flex;
+  align-items: stretch;
+  border: 1.5px solid var(--eu-border);
+  background: var(--eu-bg);
+}
+.eu-input-group .eu-input {
+  border: 0;
+}
+.eu-input,
+.eu-textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1.5px solid var(--eu-border);
+  background: var(--eu-bg);
+  color: var(--eu-ink);
+  font: 400 13px/1.4 var(--eva-mono), monospace;
+}
+.eu-input-clear {
+  padding: 0 10px;
+  border: 0;
+  border-left: 1px solid var(--eu-border-soft);
+  background: var(--eu-surface);
+  color: var(--eu-accent);
+  font: 400 11px/1 var(--eva-mono), monospace;
+  cursor: pointer;
+}

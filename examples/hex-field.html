@@ -1,0 +1,159 @@
+<!--
+  EVA-UI · 08 Hex Field
+  A live hexagonal field for anything that holds, breaks or spreads: a shield or quota holding, a zone breached, an incident spreading across a fleet. Every piece of chrome is optional.
+
+  Paste inside a themed shell:
+
+    <link rel="stylesheet" href="dist/fonts.css">
+    <link rel="stylesheet" href="dist/evangelion.css">
+    <div class="eu-shell" data-theme="amber"> … </div>
+
+  Or import only what this component needs (in this order):
+    css/reset.css
+    css/tokens.css
+    css/base.css
+    css/utilities.css
+    css/components/segmented-control.css
+    css/components/slider.css
+    css/components/toggle-group.css
+    css/layouts/dashboard.css
+    css/blocks/connectors.css
+    css/blocks/hex-field.css
+
+  Markup captured from the live docs (React-primitive internals removed; the primitives' popover="manual"
+  toggle is dropped too — show/hide is up to you, the CSS only reads the state attributes).
+  Canvas elements are left empty: the upstream React components draw them in JS.
+-->
+
+<!-- Default -->
+<div class="eu-stack-md" style="width:100%;max-width:448px">
+  <div class="eu-atf">
+    <div class="eu-atf-band eu-atf-band-top">
+      <div class="eu-atf-nameplate">
+        <span>A.T. FIELD</span>
+      </div>
+    </div>
+    <div class="eu-atf-stage">
+      <!-- canvas: draw with your own code — the upstream React component does this in JS -->
+<canvas class="eu-atf-canvas" role="img" aria-label="Hex field, operation, 74%" width="890" height="738"></canvas>
+      <div class="eu-atf-plate-outer" aria-live="polite">
+        <div class="eu-atf-plate-inner">
+          <div class="eu-atf-unit">KESTREL-04</div>
+          <div class="eu-atf-headline">SHIELD HOLDING</div>
+          <div class="eu-atf-rule" aria-hidden="true"></div>
+          <div class="eu-atf-subline">LOAD AT 74% OF LIMIT</div>
+        </div>
+      </div>
+    </div>
+    <div class="eu-atf-band eu-atf-band-bot" aria-hidden="true"></div>
+  </div>
+  <div class="eu-ctrl-row">
+    <div aria-label="Field mode" class="eu-seg" role="radiogroup" aria-orientation="horizontal">
+      <button class="eu-seg-item" role="radio" type="button" aria-checked="true" tabindex="0" data-checked="">OPERATION</button>
+      <button class="eu-seg-item" data-tone="alert" role="radio" type="button" aria-checked="false" tabindex="-1">BREACH</button>
+      <button class="eu-seg-item" data-tone="alert" role="radio" type="button" aria-checked="false" tabindex="-1">SPREAD</button>
+    </div>
+    <div aria-label="Field intensity" class="eu-slider" role="group">
+      <div class="eu-slider-ctrl" style="touch-action:none">
+        <div class="eu-slider-track" style="position:relative">
+          <div class="eu-slider-fill" style="position:absolute;inset-inline-start:0%;width:67.5%;top:0;bottom:0"></div>
+          <div class="eu-slider-thumb" style="position:absolute;inset-inline:calc(67.5% - 50%) calc(50% - 67.5%);margin-inline:auto;justify-self:center;top:50%;translate:0 -50%"></div>
+        </div>
+      </div>
+    </div>
+    <span class="eu-ctrl-val">74%</span>
+    <button class="eu-toggle" type="button" aria-pressed="true" data-pressed="">LABEL</button>
+    <button class="eu-toggle" type="button" aria-pressed="true" data-pressed="">BANDS</button>
+  </div>
+</div>
+
+<!-- Bare — Turn off the label, bands, frame and pointer to get only the hex pattern. -->
+<div style="width:100%;max-width:320px">
+  <div class="eu-atf" data-frame="none">
+    <div class="eu-atf-stage">
+      <!-- canvas: draw with your own code — the upstream React component does this in JS -->
+<canvas class="eu-atf-canvas" role="img" aria-label="Hex field, operation, 74%" width="640" height="560"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- Title only, plain bands — A title and an intensity give a labelled field between the default caution bands. -->
+<div style="width:100%;max-width:320px">
+  <div class="eu-atf">
+    <div class="eu-atf-band eu-atf-band-top" aria-hidden="true"></div>
+    <div class="eu-atf-stage">
+      <!-- canvas: draw with your own code — the upstream React component does this in JS -->
+<canvas class="eu-atf-canvas" role="img" aria-label="Hex field, operation, 58%" width="634" height="560"></canvas>
+      <div class="eu-atf-plate-outer" aria-live="polite">
+        <div class="eu-atf-plate-inner">
+          <div class="eu-atf-headline">QUOTA HOLDING</div>
+        </div>
+      </div>
+    </div>
+    <div class="eu-atf-band eu-atf-band-bot" aria-hidden="true"></div>
+  </div>
+</div>
+
+<!-- Breach, fully labelled — Breach mode at high intensity, with an eyebrow, title, subtitle and nameplate. -->
+<div style="width:100%;max-width:320px">
+  <div class="eu-atf">
+    <div class="eu-atf-band eu-atf-band-top">
+      <div class="eu-atf-nameplate">
+        <span>A.T. FIELD</span>
+      </div>
+    </div>
+    <div class="eu-atf-stage">
+      <!-- canvas: draw with your own code — the upstream React component does this in JS -->
+<canvas class="eu-atf-canvas" role="img" aria-label="Hex field, breach, 86%" width="634" height="560"></canvas>
+      <div class="eu-atf-plate-outer" aria-live="polite">
+        <div class="eu-atf-plate-inner">
+          <div class="eu-atf-unit">KESTREL-04</div>
+          <div class="eu-atf-headline">SHIELD BREACHED</div>
+          <div class="eu-atf-rule" aria-hidden="true"></div>
+          <div class="eu-atf-subline">ISOLATE THE ZONE</div>
+        </div>
+      </div>
+    </div>
+    <div class="eu-atf-band eu-atf-band-bot" aria-hidden="true"></div>
+  </div>
+</div>
+
+<!-- Spread, exponential — The front starts slowly from the seed and runs away across the field over 6 seconds, then starts again. No plate, a tag and an alarm. -->
+<div style="width:100%;max-width:320px">
+  <div class="eu-atf">
+    <div class="eu-atf-stage">
+      <!-- canvas: draw with your own code — the upstream React component does this in JS -->
+<canvas class="eu-atf-canvas" role="img" aria-label="Hex field, spread, 74%" width="634" height="560"></canvas>
+      <div class="eu-atf-spread" aria-hidden="true">
+        <div class="eu-atf-tags">
+          <div class="eu-atf-tag">
+            <span class="eu-atf-tag-code">ZONE A-17</span>
+            <span class="eu-atf-tag-label">EDGE CACHE</span>
+          </div>
+        </div>
+        <div class="eu-atf-alarm">
+          <span class="eu-atf-alarm-line">AFFECTED AREA</span>
+          <span class="eu-atf-alarm-word">ALERT</span>
+        </div>
+      </div>
+    </div>
+    <div class="eu-atf-band eu-atf-band-bot" aria-hidden="true"></div>
+  </div>
+</div>
+
+<!-- Spread from real progress — Pass spreadProgress to tie the front to your own data, such as the share of hosts affected. Here it is fixed at 40%. -->
+<div style="width:100%;max-width:320px">
+  <div class="eu-atf">
+    <div class="eu-atf-band eu-atf-band-top" aria-hidden="true"></div>
+    <div class="eu-atf-stage">
+      <!-- canvas: draw with your own code — the upstream React component does this in JS -->
+<canvas class="eu-atf-canvas" role="img" aria-label="Hex field, spread, 74%" width="634" height="560"></canvas>
+      <div class="eu-atf-plate-outer" aria-live="polite">
+        <div class="eu-atf-plate-inner">
+          <div class="eu-atf-headline">40% OF HOSTS</div>
+        </div>
+      </div>
+    </div>
+    <div class="eu-atf-band eu-atf-band-bot" aria-hidden="true"></div>
+  </div>
+</div>

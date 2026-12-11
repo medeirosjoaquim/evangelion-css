@@ -1,0 +1,36 @@
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 21 · Table
+   Components: table. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* 21 · Table */
+.eu-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1.5px solid var(--eu-border);
+}
+.eu-table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 400 12.5px/1.4 var(--eva-mono), monospace;
+}
+.eu-table th {
+  padding: 9px 12px;
+  text-align: left;
+  background: var(--eu-surface-2);
+  border-bottom: 1.5px solid var(--eu-border);
+  font: 700 12px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.08em;
+  color: var(--eu-accent);
+}
+.eu-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--eu-border-soft);
+}
+.eu-table tr:last-child td {
+  border-bottom: 0;
+}
+.eu-td-mono {
+  font-variant-numeric: tabular-nums;
+}

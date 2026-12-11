@@ -1,0 +1,41 @@
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 16 · Segmented Control
+   Components: segmented-control. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* 16 · Segmented Control */
+.eu-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1.5px solid var(--eu-accent);
+  background: var(--eu-bg);
+}
+.eu-seg-item {
+  padding: 6px 12px;
+  border: 0;
+  border-right: 1px solid var(--eu-border-soft);
+  background: transparent;
+  color: var(--eu-accent);
+  font: 700 12px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+.eu-seg-item:last-child {
+  border-right: 0;
+}
+.eu-seg-item[data-selected],
+.eu-seg-item[aria-checked="true"] {
+  background: var(--eu-accent);
+  color: var(--eu-accent-ink);
+}
+.eu-seg-item[data-tone="mint"][data-selected],
+.eu-seg-item[data-tone="mint"][aria-checked="true"] {
+  background: var(--eu-mint);
+  color: #050a07;
+}
+.eu-seg-item[data-tone="alert"][data-selected],
+.eu-seg-item[data-tone="alert"][aria-checked="true"] {
+  background: var(--eu-alert);
+  color: var(--eu-alert-lift);
+}

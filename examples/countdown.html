@@ -1,0 +1,92 @@
+<!--
+  EVA-UI · 15 Countdown
+  7-segment timer with power and tempo controls.
+
+  Paste inside a themed shell:
+
+    <link rel="stylesheet" href="dist/fonts.css">
+    <link rel="stylesheet" href="dist/evangelion.css">
+    <div class="eu-shell" data-theme="amber"> … </div>
+
+  Or import only what this component needs (in this order):
+    css/reset.css
+    css/tokens.css
+    css/base.css
+    css/utilities.css
+    css/components/countdown.css
+    css/layouts/dashboard.css
+
+  Markup captured from the live docs (React-primitive internals removed; the primitives' popover="manual"
+  toggle is dropped too — show/hide is up to you, the CSS only reads the state attributes).
+  Canvas elements are left empty: the upstream React components draw them in JS.
+-->
+
+<!-- Default -->
+<div class="eu-countdown-chassis" data-power="internal">
+  <div class="eu-cd-beam-top" aria-hidden="true"></div>
+  <div class="eu-cd-grid">
+    <div class="eu-cd-left">
+      <div class="eu-cd-head">
+        <span class="eu-cd-en">ACTIVE TIME REMAINING</span>
+      </div>
+      <svg viewBox="0 0 338 104" class="eu-cd-svg" aria-label="4:53.59" role="img" preserveAspectRatio="xMidYMid meet"><g transform="translate(8, 2) skewX(-5)"><g transform="translate(6, 0) scale(1)"><polygon points="8,2 48,2 40,14 16,14" class="eu-7seg-off" /><polygon points="51,5 54,10 54,46 47,49 41,42 42,16" class="eu-7seg-on" /><polygon points="47,51 54,54 54,90 51,95 42,84 41,58" class="eu-7seg-on" /><polygon points="16,86 40,86 48,98 8,98" class="eu-7seg-off" /><polygon points="9,51 15,58 14,84 5,95 2,90 2,54" class="eu-7seg-off" /><polygon points="5,5 14,16 15,42 9,49 2,46 2,10" class="eu-7seg-on" /><polygon points="11,50 18,43 38,43 45,50 38,57 18,57" class="eu-7seg-on" /></g><g transform="translate(66, 0) scale(1)"><circle cx="9" cy="31" r="5.2" class="eu-7seg-on" /><circle cx="9" cy="69" r="5.2" class="eu-7seg-on" /></g><g transform="translate(86, 0) scale(1)"><polygon points="8,2 48,2 40,14 16,14" class="eu-7seg-on" /><polygon points="51,5 54,10 54,46 47,49 41,42 42,16" class="eu-7seg-off" /><polygon points="47,51 54,54 54,90 51,95 42,84 41,58" class="eu-7seg-on" /><polygon points="16,86 40,86 48,98 8,98" class="eu-7seg-on" /><polygon points="9,51 15,58 14,84 5,95 2,90 2,54" class="eu-7seg-off" /><polygon points="5,5 14,16 15,42 9,49 2,46 2,10" class="eu-7seg-on" /><polygon points="11,50 18,43 38,43 45,50 38,57 18,57" class="eu-7seg-on" /></g><g transform="translate(150, 0) scale(1)"><polygon points="8,2 48,2 40,14 16,14" class="eu-7seg-on" /><polygon points="51,5 54,10 54,46 47,49 41,42 42,16" class="eu-7seg-on" /><polygon points="47,51 54,54 54,90 51,95 42,84 41,58" class="eu-7seg-on" /><polygon points="16,86 40,86 48,98 8,98" class="eu-7seg-on" /><polygon points="9,51 15,58 14,84 5,95 2,90 2,54" class="eu-7seg-off" /><polygon points="5,5 14,16 15,42 9,49 2,46 2,10" class="eu-7seg-off" /><polygon points="11,50 18,43 38,43 45,50 38,57 18,57" class="eu-7seg-on" /></g><g transform="translate(212, 22) scale(0.78)"><circle cx="9" cy="31" r="5.2" class="eu-7seg-on" /><circle cx="9" cy="69" r="5.2" class="eu-7seg-on" /></g><g transform="translate(230, 22) scale(0.78)"><polygon points="8,2 48,2 40,14 16,14" class="eu-7seg-on" /><polygon points="51,5 54,10 54,46 47,49 41,42 42,16" class="eu-7seg-off" /><polygon points="47,51 54,54 54,90 51,95 42,84 41,58" class="eu-7seg-on" /><polygon points="16,86 40,86 48,98 8,98" class="eu-7seg-on" /><polygon points="9,51 15,58 14,84 5,95 2,90 2,54" class="eu-7seg-off" /><polygon points="5,5 14,16 15,42 9,49 2,46 2,10" class="eu-7seg-on" /><polygon points="11,50 18,43 38,43 45,50 38,57 18,57" class="eu-7seg-on" /></g><g transform="translate(280, 22) scale(0.78)"><polygon points="8,2 48,2 40,14 16,14" class="eu-7seg-on" /><polygon points="51,5 54,10 54,46 47,49 41,42 42,16" class="eu-7seg-on" /><polygon points="47,51 54,54 54,90 51,95 42,84 41,58" class="eu-7seg-on" /><polygon points="16,86 40,86 48,98 8,98" class="eu-7seg-on" /><polygon points="9,51 15,58 14,84 5,95 2,90 2,54" class="eu-7seg-off" /><polygon points="5,5 14,16 15,42 9,49 2,46 2,10" class="eu-7seg-on" /><polygon points="11,50 18,43 38,43 45,50 38,57 18,57" class="eu-7seg-on" /></g></g></svg>
+      <div aria-label="Countdown drain tempo" class="eu-cd-lamps" role="radiogroup" aria-orientation="horizontal">
+        <button class="eu-cd-lamp" role="radio" type="button" aria-checked="false" tabindex="-1">
+          <span>STOP</span>
+          <i class="eu-cd-lamp-bar" aria-hidden="true"></i>
+        </button>
+        <button class="eu-cd-lamp" role="radio" type="button" aria-checked="false" tabindex="-1">
+          <span>SLOW</span>
+          <i class="eu-cd-lamp-bar" aria-hidden="true"></i>
+        </button>
+        <button class="eu-cd-lamp" role="radio" type="button" aria-checked="false" tabindex="-1">
+          <span>NORMAL</span>
+          <i class="eu-cd-lamp-bar" aria-hidden="true"></i>
+        </button>
+        <button class="eu-cd-lamp" role="radio" type="button" aria-checked="true" tabindex="0" data-checked="">
+          <span>RACING</span>
+          <i class="eu-cd-lamp-bar" aria-hidden="true"></i>
+        </button>
+        <button class="eu-cd-lamp" role="radio" type="button" aria-checked="false" tabindex="-1">
+          <span>DANGER</span>
+          <i class="eu-cd-lamp-bar" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+    <div class="eu-cd-right">
+      <button type="button" class="eu-cd-power-box" data-lit="true">
+        <span>
+          <strong>INTERNAL</strong>
+          <small>POWER</small>
+        </span>
+        <i class="eu-cd-stripes" aria-hidden="true"></i>
+      </button>
+      <div class="eu-cd-mid-plate">
+        <strong>MAIN POWER SUPPLY</strong>
+        <small>MAIN ENERGY SUPPLY SYSTEM</small>
+      </div>
+      <button type="button" class="eu-cd-power-box" data-lit="false">
+        <span>
+          <strong>EXTERNAL</strong>
+          <small>POWER</small>
+        </span>
+        <i class="eu-cd-stripes" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Internal reserve — Pass mins, secs and centis as strings; the internal chassis is crimson. -->
+<div class="eu-countdown-chassis" data-power="internal" style="width:100%;max-width:420px">
+  <svg viewBox="0 0 338 104" class="eu-cd-svg" aria-label="4:54.08" role="img" preserveAspectRatio="xMidYMid meet"><g transform="translate(8, 2) skewX(-5)"><g transform="translate(6, 0) scale(1)"><polygon points="8,2 48,2 40,14 16,14" class="eu-7seg-off" /><polygon points="51,5 54,10 54,46 47,49 41,42 42,16" class="eu-7seg-on" /><polygon points="47,51 54,54 54,90 51,95 42,84 41,58" class="eu-7seg-on" /><polygon points="16,86 40,86 48,98 8,98" class="eu-7seg-off" /><polygon points="9,51 15,58 14,84 5,95 2,90 2,54" class="eu-7seg-off" /><polygon points="5,5 14,16 15,42 9,49 2,46 2,10" class="eu-7seg-on" /><polygon points="11,50 18,43 38,43 45,50 38,57 18,57" class="eu-7seg-on" /></g><g transform="translate(66, 0) scale(1)"><circle cx="9" cy="31" r="5.2" class="eu-7seg-on" /><circle cx="9" cy="69" r="5.2" class="eu-7seg-on" /></g><g transform="translate(86, 0) scale(1)"><polygon points="8,2 48,2 40,14 16,14" class="eu-7seg-on" /><polygon points="51,5 54,10 54,46 47,49 41,42 42,16" class="eu-7seg-off" /><polygon points="47,51 54,54 54,90 51,95 42,84 41,58" class="eu-7seg-on" /><polygon points="16,86 40,86 48,98 8,98" class="eu-7seg-on" /><polygon points="9,51 15,58 14,84 5,95 2,90 2,54" class="eu-7seg-off" /><polygon points="5,5 14,16 15,42 9,49 2,46 2,10" class="eu-7seg-on" /><polygon points="11,50 18,43 38,43 45,50 38,57 18,57" class="eu-7seg-on" /></g><g transform="translate(150, 0) scale(1)"><polygon points="8,2 48,2 40,14 16,14" class="eu-7seg-off" /><polygon points="51,5 54,10 54,46 47,49 41,42 42,16" class="eu-7seg-on" /><polygon points="47,51 54,54 54,90 51,95 42,84 41,58" class="eu-7seg-on" /><polygon points="16,86 40,86 48,98 8,98" class="eu-7seg-off" /><polygon points="9,51 15,58 14,84 5,95 2,90 2,54" class="eu-7seg-off" /><polygon points="5,5 14,16 15,42 9,49 2,46 2,10" class="eu-7seg-on" /><polygon points="11,50 18,43 38,43 45,50 38,57 18,57" class="eu-7seg-on" /></g><g transform="translate(212, 22) scale(0.78)"><circle cx="9" cy="31" r="5.2" class="eu-7seg-on" /><circle cx="9" cy="69" r="5.2" class="eu-7seg-on" /></g><g transform="translate(230, 22) scale(0.78)"><polygon points="8,2 48,2 40,14 16,14" class="eu-7seg-on" /><polygon points="51,5 54,10 54,46 47,49 41,42 42,16" class="eu-7seg-on" /><polygon points="47,51 54,54 54,90 51,95 42,84 41,58" class="eu-7seg-on" /><polygon points="16,86 40,86 48,98 8,98" class="eu-7seg-on" /><polygon points="9,51 15,58 14,84 5,95 2,90 2,54" class="eu-7seg-on" /><polygon points="5,5 14,16 15,42 9,49 2,46 2,10" class="eu-7seg-on" /><polygon points="11,50 18,43 38,43 45,50 38,57 18,57" class="eu-7seg-off" /></g><g transform="translate(280, 22) scale(0.78)"><polygon points="8,2 48,2 40,14 16,14" class="eu-7seg-on" /><polygon points="51,5 54,10 54,46 47,49 41,42 42,16" class="eu-7seg-on" /><polygon points="47,51 54,54 54,90 51,95 42,84 41,58" class="eu-7seg-on" /><polygon points="16,86 40,86 48,98 8,98" class="eu-7seg-on" /><polygon points="9,51 15,58 14,84 5,95 2,90 2,54" class="eu-7seg-on" /><polygon points="5,5 14,16 15,42 9,49 2,46 2,10" class="eu-7seg-on" /><polygon points="11,50 18,43 38,43 45,50 38,57 18,57" class="eu-7seg-on" /></g></g></svg>
+</div>
+
+<!-- External power — Setting data-power to external shifts the chassis to acid yellow and green. -->
+<div class="eu-countdown-chassis" data-power="external" style="width:100%;max-width:420px">
+  <svg viewBox="0 0 338 104" class="eu-cd-svg" aria-label="4:54.08" role="img" preserveAspectRatio="xMidYMid meet"><g transform="translate(8, 2) skewX(-5)"><g transform="translate(6, 0) scale(1)"><polygon points="8,2 48,2 40,14 16,14" class="eu-7seg-off" /><polygon points="51,5 54,10 54,46 47,49 41,42 42,16" class="eu-7seg-on" /><polygon points="47,51 54,54 54,90 51,95 42,84 41,58" class="eu-7seg-on" /><polygon points="16,86 40,86 48,98 8,98" class="eu-7seg-off" /><polygon points="9,51 15,58 14,84 5,95 2,90 2,54" class="eu-7seg-off" /><polygon points="5,5 14,16 15,42 9,49 2,46 2,10" class="eu-7seg-on" /><polygon points="11,50 18,43 38,43 45,50 38,57 18,57" class="eu-7seg-on" /></g><g transform="translate(66, 0) scale(1)"><circle cx="9" cy="31" r="5.2" class="eu-7seg-on" /><circle cx="9" cy="69" r="5.2" class="eu-7seg-on" /></g><g transform="translate(86, 0) scale(1)"><polygon points="8,2 48,2 40,14 16,14" class="eu-7seg-on" /><polygon points="51,5 54,10 54,46 47,49 41,42 42,16" class="eu-7seg-off" /><polygon points="47,51 54,54 54,90 51,95 42,84 41,58" class="eu-7seg-on" /><polygon points="16,86 40,86 48,98 8,98" class="eu-7seg-on" /><polygon points="9,51 15,58 14,84 5,95 2,90 2,54" class="eu-7seg-off" /><polygon points="5,5 14,16 15,42 9,49 2,46 2,10" class="eu-7seg-on" /><polygon points="11,50 18,43 38,43 45,50 38,57 18,57" class="eu-7seg-on" /></g><g transform="translate(150, 0) scale(1)"><polygon points="8,2 48,2 40,14 16,14" class="eu-7seg-off" /><polygon points="51,5 54,10 54,46 47,49 41,42 42,16" class="eu-7seg-on" /><polygon points="47,51 54,54 54,90 51,95 42,84 41,58" class="eu-7seg-on" /><polygon points="16,86 40,86 48,98 8,98" class="eu-7seg-off" /><polygon points="9,51 15,58 14,84 5,95 2,90 2,54" class="eu-7seg-off" /><polygon points="5,5 14,16 15,42 9,49 2,46 2,10" class="eu-7seg-on" /><polygon points="11,50 18,43 38,43 45,50 38,57 18,57" class="eu-7seg-on" /></g><g transform="translate(212, 22) scale(0.78)"><circle cx="9" cy="31" r="5.2" class="eu-7seg-on" /><circle cx="9" cy="69" r="5.2" class="eu-7seg-on" /></g><g transform="translate(230, 22) scale(0.78)"><polygon points="8,2 48,2 40,14 16,14" class="eu-7seg-on" /><polygon points="51,5 54,10 54,46 47,49 41,42 42,16" class="eu-7seg-on" /><polygon points="47,51 54,54 54,90 51,95 42,84 41,58" class="eu-7seg-on" /><polygon points="16,86 40,86 48,98 8,98" class="eu-7seg-on" /><polygon points="9,51 15,58 14,84 5,95 2,90 2,54" class="eu-7seg-on" /><polygon points="5,5 14,16 15,42 9,49 2,46 2,10" class="eu-7seg-on" /><polygon points="11,50 18,43 38,43 45,50 38,57 18,57" class="eu-7seg-off" /></g><g transform="translate(280, 22) scale(0.78)"><polygon points="8,2 48,2 40,14 16,14" class="eu-7seg-on" /><polygon points="51,5 54,10 54,46 47,49 41,42 42,16" class="eu-7seg-on" /><polygon points="47,51 54,54 54,90 51,95 42,84 41,58" class="eu-7seg-on" /><polygon points="16,86 40,86 48,98 8,98" class="eu-7seg-on" /><polygon points="9,51 15,58 14,84 5,95 2,90 2,54" class="eu-7seg-on" /><polygon points="5,5 14,16 15,42 9,49 2,46 2,10" class="eu-7seg-on" /><polygon points="11,50 18,43 38,43 45,50 38,57 18,57" class="eu-7seg-on" /></g></g></svg>
+</div>
+
+<!-- Final seconds — With minutes at 0 and seconds low, the digits show the last stretch before zero. -->
+<div class="eu-countdown-chassis" data-power="internal" style="width:100%;max-width:420px">
+  <svg viewBox="0 0 338 104" class="eu-cd-svg" aria-label="0:09.87" role="img" preserveAspectRatio="xMidYMid meet"><g transform="translate(8, 2) skewX(-5)"><g transform="translate(6, 0) scale(1)"><polygon points="8,2 48,2 40,14 16,14" class="eu-7seg-on" /><polygon points="51,5 54,10 54,46 47,49 41,42 42,16" class="eu-7seg-on" /><polygon points="47,51 54,54 54,90 51,95 42,84 41,58" class="eu-7seg-on" /><polygon points="16,86 40,86 48,98 8,98" class="eu-7seg-on" /><polygon points="9,51 15,58 14,84 5,95 2,90 2,54" class="eu-7seg-on" /><polygon points="5,5 14,16 15,42 9,49 2,46 2,10" class="eu-7seg-on" /><polygon points="11,50 18,43 38,43 45,50 38,57 18,57" class="eu-7seg-off" /></g><g transform="translate(66, 0) scale(1)"><circle cx="9" cy="31" r="5.2" class="eu-7seg-on" /><circle cx="9" cy="69" r="5.2" class="eu-7seg-on" /></g><g transform="translate(86, 0) scale(1)"><polygon points="8,2 48,2 40,14 16,14" class="eu-7seg-on" /><polygon points="51,5 54,10 54,46 47,49 41,42 42,16" class="eu-7seg-on" /><polygon points="47,51 54,54 54,90 51,95 42,84 41,58" class="eu-7seg-on" /><polygon points="16,86 40,86 48,98 8,98" class="eu-7seg-on" /><polygon points="9,51 15,58 14,84 5,95 2,90 2,54" class="eu-7seg-on" /><polygon points="5,5 14,16 15,42 9,49 2,46 2,10" class="eu-7seg-on" /><polygon points="11,50 18,43 38,43 45,50 38,57 18,57" class="eu-7seg-off" /></g><g transform="translate(150, 0) scale(1)"><polygon points="8,2 48,2 40,14 16,14" class="eu-7seg-on" /><polygon points="51,5 54,10 54,46 47,49 41,42 42,16" class="eu-7seg-on" /><polygon points="47,51 54,54 54,90 51,95 42,84 41,58" class="eu-7seg-on" /><polygon points="16,86 40,86 48,98 8,98" class="eu-7seg-on" /><polygon points="9,51 15,58 14,84 5,95 2,90 2,54" class="eu-7seg-off" /><polygon points="5,5 14,16 15,42 9,49 2,46 2,10" class="eu-7seg-on" /><polygon points="11,50 18,43 38,43 45,50 38,57 18,57" class="eu-7seg-on" /></g><g transform="translate(212, 22) scale(0.78)"><circle cx="9" cy="31" r="5.2" class="eu-7seg-on" /><circle cx="9" cy="69" r="5.2" class="eu-7seg-on" /></g><g transform="translate(230, 22) scale(0.78)"><polygon points="8,2 48,2 40,14 16,14" class="eu-7seg-on" /><polygon points="51,5 54,10 54,46 47,49 41,42 42,16" class="eu-7seg-on" /><polygon points="47,51 54,54 54,90 51,95 42,84 41,58" class="eu-7seg-on" /><polygon points="16,86 40,86 48,98 8,98" class="eu-7seg-on" /><polygon points="9,51 15,58 14,84 5,95 2,90 2,54" class="eu-7seg-on" /><polygon points="5,5 14,16 15,42 9,49 2,46 2,10" class="eu-7seg-on" /><polygon points="11,50 18,43 38,43 45,50 38,57 18,57" class="eu-7seg-on" /></g><g transform="translate(280, 22) scale(0.78)"><polygon points="8,2 48,2 40,14 16,14" class="eu-7seg-on" /><polygon points="51,5 54,10 54,46 47,49 41,42 42,16" class="eu-7seg-on" /><polygon points="47,51 54,54 54,90 51,95 42,84 41,58" class="eu-7seg-on" /><polygon points="16,86 40,86 48,98 8,98" class="eu-7seg-off" /><polygon points="9,51 15,58 14,84 5,95 2,90 2,54" class="eu-7seg-off" /><polygon points="5,5 14,16 15,42 9,49 2,46 2,10" class="eu-7seg-off" /><polygon points="11,50 18,43 38,43 45,50 38,57 18,57" class="eu-7seg-off" /></g></g></svg>
+</div>

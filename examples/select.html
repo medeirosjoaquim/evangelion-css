@@ -1,0 +1,49 @@
+<!--
+  EVA-UI · 28 Select
+  Dropdown option selector.
+
+  Paste inside a themed shell:
+
+    <link rel="stylesheet" href="dist/fonts.css">
+    <link rel="stylesheet" href="dist/evangelion.css">
+    <div class="eu-shell" data-theme="amber"> … </div>
+
+  Or import only what this component needs (in this order):
+    css/reset.css
+    css/tokens.css
+    css/base.css
+    css/utilities.css
+    css/components/select.css
+
+  Markup captured from the live docs (React-primitive internals removed; the primitives' popover="manual"
+  toggle is dropped too — show/hide is up to you, the CSS only reads the state attributes).
+  Canvas elements are left empty: the upstream React components draw them in JS.
+-->
+
+<!-- Default -->
+<div style="width:100%;max-width:340px">
+  <button class="eu-select-trigger" aria-label="Assigned unit" role="combobox" id="select-hero-1" type="button" aria-haspopup="listbox" aria-expanded="false" data-closed="">
+    <span id="select-hero-2">UNIT KESTREL-04 · ACTIVE</span>
+    <span aria-hidden="true">▾</span>
+  </button>
+  <textarea id="select-hero-3" aria-hidden="true" tabindex="-1" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;opacity:0;pointer-events:none">kestrel-04</textarea>
+</div>
+
+<!-- Open states (portals rendered in place, as upstream does — keep them inside .eu-shell) -->
+<div class="eu-select-content" id="select-open-1-1" tabindex="-1" data-open="" data-side="bottom" data-align="start">
+  <div class="eu-select-list" role="listbox" id="select-open-1-2" aria-label="Assigned unit">
+    <div class="eu-select-item" role="option" id="select-open-1-3" tabindex="-1" aria-selected="true" data-selected="" data-highlighted="">
+      <span class="eu-select-ind" aria-hidden="true" data-selected="">▶</span>
+      <span class="eu-select-text">UNIT KESTREL-04 · ACTIVE</span>
+    </div>
+    <div class="eu-select-item" role="option" id="select-open-1-4" tabindex="-1" aria-selected="false">
+      <span class="eu-select-text">UNIT OSPREY-02 · STANDBY</span>
+    </div>
+    <div class="eu-select-item" role="option" id="select-open-1-5" tabindex="-1" aria-selected="false">
+      <span class="eu-select-text">UNIT HARRIER-00 · PROTOTYPE</span>
+    </div>
+    <div class="eu-select-item" role="option" id="select-open-1-6" tabindex="-1" aria-selected="false">
+      <span class="eu-select-text">DUMMY SYSTEM · SYNTHETIC</span>
+    </div>
+  </div>
+</div>

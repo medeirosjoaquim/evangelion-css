@@ -1,0 +1,39 @@
+<!--
+  EVA-UI · 26 Radio Group
+  Single-choice option list.
+
+  Paste inside a themed shell:
+
+    <link rel="stylesheet" href="dist/fonts.css">
+    <link rel="stylesheet" href="dist/evangelion.css">
+    <div class="eu-shell" data-theme="amber"> … </div>
+
+  Or import only what this component needs (in this order):
+    css/reset.css
+    css/tokens.css
+    css/base.css
+    css/utilities.css
+    css/components/checkbox-radio.css
+
+  Markup captured from the live docs (React-primitive internals removed; the primitives' popover="manual"
+  toggle is dropped too — show/hide is up to you, the CSS only reads the state attributes).
+  Canvas elements are left empty: the upstream React components draw them in JS.
+-->
+
+<!-- Default -->
+<div class="eu-radio-group" aria-label="Main energy supply mode" role="radiogroup">
+  <label class="eu-radio-row">
+    <button class="eu-radio-btn" role="radio" type="button" aria-checked="false" tabindex="-1"></button>
+    <span class="eu-check-label">External Umbilical Cable · Unlimited</span>
+  </label>
+  <label class="eu-radio-row">
+    <button class="eu-radio-btn" role="radio" type="button" aria-checked="true" tabindex="0" data-checked="">
+      <span class="eu-radio-dot" data-checked=""></span>
+    </button>
+    <span class="eu-check-label">Internal Battery · 05:00 Standard Output</span>
+  </label>
+  <label class="eu-radio-row">
+    <button class="eu-radio-btn" role="radio" type="button" aria-checked="false" tabindex="-1"></button>
+    <span class="eu-check-label">Internal Battery · 01:00 Maximum Combat Draw</span>
+  </label>
+</div>

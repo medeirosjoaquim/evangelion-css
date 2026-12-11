@@ -1,0 +1,49 @@
+<!--
+  EVA-UI · 13 Collapsible
+  Toggleable content panel.
+
+  Paste inside a themed shell:
+
+    <link rel="stylesheet" href="dist/fonts.css">
+    <link rel="stylesheet" href="dist/evangelion.css">
+    <div class="eu-shell" data-theme="amber"> … </div>
+
+  Or import only what this component needs (in this order):
+    css/reset.css
+    css/tokens.css
+    css/base.css
+    css/utilities.css
+    css/components/button.css
+    css/components/collapsible.css
+
+  Markup captured from the live docs (React-primitive internals removed; the primitives' popover="manual"
+  toggle is dropped too — show/hide is up to you, the CSS only reads the state attributes).
+  Canvas elements are left empty: the upstream React components draw them in JS.
+-->
+
+<!-- Default -->
+<div class="eu-collapsible" data-open="">
+  <div class="eu-coll-head">
+    <div>
+      <div class="eu-coll-jp">CLASSIFIED · FILE 4088</div>
+      <div class="eu-coll-title">ENTRY PLUG BIO-METRICS</div>
+    </div>
+    <button class="eu-btn" data-variant="secondary" id="collapsible-hero-1" type="button" aria-expanded="true" aria-controls="collapsible-hero-2" data-open="">
+      CONCEAL
+    </button>
+  </div>
+  <div class="eu-coll-panel" id="collapsible-hero-2" data-open="">
+    <div class="eu-kv-row">
+      <span>PLUG DEPTH</span>
+      <strong class="eu-txt-alert">−14.6 (NEGATIVE)</strong>
+    </div>
+    <div class="eu-kv-row">
+      <span>LCL OXYGENATION</span>
+      <strong class="eu-txt-mint">99.9984%</strong>
+    </div>
+    <div class="eu-kv-row">
+      <span>EGO BOUNDARY</span>
+      <strong>STABLE · MONITOR A10</strong>
+    </div>
+  </div>
+</div>

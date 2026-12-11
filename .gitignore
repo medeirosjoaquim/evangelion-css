@@ -1,0 +1,13 @@
+# dependencies
+node_modules/
+
+# verification scratch (galleries, computed-style snapshots, canvas frames) — regenerated
+# by tools/gallery.mjs + tools/snapshot.js from tools/crawl/
+tools/verify/
+__pycache__/
+*.pyc
+
+# tools/crawl/ is the recorded reference (about 60 MB: markup + computed-style snapshots
+# of every docs preview in three themes). Keep it to be able to re-run the verification
+# offline; ignore it if the repository size matters — it can be recorded again with
+# tools/crawl.js and tools/overview.js (see tools/README.md).

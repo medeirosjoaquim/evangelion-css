@@ -1,0 +1,36 @@
+<!--
+  EVA-UI · 21 Input & Textarea
+  Text input with clear button and textarea.
+
+  Paste inside a themed shell:
+
+    <link rel="stylesheet" href="dist/fonts.css">
+    <link rel="stylesheet" href="dist/evangelion.css">
+    <div class="eu-shell" data-theme="amber"> … </div>
+
+  Or import only what this component needs (in this order):
+    css/reset.css
+    css/tokens.css
+    css/base.css
+    css/utilities.css
+    css/components/input.css
+
+  Markup captured from the live docs (React-primitive internals removed; the primitives' popover="manual"
+  toggle is dropped too — show/hide is up to you, the CSS only reads the state attributes).
+  Canvas elements are left empty: the upstream React components draw them in JS.
+-->
+
+<!-- Default -->
+<div class="eu-stack-md" style="width:100%;max-width:440px">
+  <div class="eu-field">
+    <label class="eu-field-label" for="eva-code-in">DIRECTIVE ACCESS CODE</label>
+    <div class="eu-input-group">
+      <input id="eva-code-in" placeholder="ENTER CODE..." class="eu-input" value="CODE: 418-AAA">
+      <button class="eu-input-clear" type="button">CLR</button>
+    </div>
+  </div>
+  <div class="eu-field">
+    <label class="eu-field-label" for="eva-report-ta">BRIDGE OPERATOR LOG</label>
+    <textarea id="eva-report-ta" rows="3" class="eu-textarea">Pattern Blue detected at 380m. Counter-field standing by.</textarea>
+  </div>
+</div>

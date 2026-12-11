@@ -1,0 +1,281 @@
+<!--
+  EVA-UI · 36 System Map
+  Nodes, links and groups as slabs and bars, from the triad decision screen to a whole cluster or fleet.
+
+  Paste inside a themed shell:
+
+    <link rel="stylesheet" href="dist/fonts.css">
+    <link rel="stylesheet" href="dist/evangelion.css">
+    <div class="eu-shell" data-theme="amber"> … </div>
+
+  Or import only what this component needs (in this order):
+    css/reset.css
+    css/tokens.css
+    css/base.css
+    css/utilities.css
+    css/components/button.css
+    css/components/segmented-control.css
+    css/blocks/connectors.css
+    css/blocks/system-map.css
+
+  Markup captured from the live docs (React-primitive internals removed; the primitives' popover="manual"
+  toggle is dropped too — show/hide is up to you, the CSS only reads the state attributes).
+  Canvas elements are left empty: the upstream React components draw them in JS.
+-->
+
+<!-- Default -->
+<div class="eu-sysmap-demo">
+  <div class="eu-wrap-row" style="justify-content:space-between;gap:10px">
+    <div aria-label="Sample system" class="eu-seg" role="radiogroup" aria-orientation="horizontal">
+      <button class="eu-seg-item" role="radio" type="button" aria-checked="true" tabindex="0" data-checked="">TRIAD</button>
+      <button class="eu-seg-item" role="radio" type="button" aria-checked="false" tabindex="-1">CLUSTER</button>
+      <button class="eu-seg-item" role="radio" type="button" aria-checked="false" tabindex="-1">FLEET</button>
+    </div>
+    <div class="eu-wrap-row" style="gap:10px;align-items:center">
+      <span class="eu-sysmap-demo-meta">FAILED
+        <strong>00</strong></span>
+      <button class="eu-btn" data-variant="emergency" type="button">
+        FAIL MEDULLA·3
+      </button>
+    </div>
+  </div>
+  <div class="eu-sysmap" data-layout="triad">
+    <svg class="eu-sysmap-svg" viewBox="0 0 720 400" role="group" aria-label="System map" style="min-width:446px"><polygon class="eu-sm-bar" data-state="ok" points="576.7,292.2 364.3,214.2 355.7,237.8 568.1,315.8" /><polygon class="eu-sm-bar" data-state="ok" points="347.4,98 347.4,226 372.6,226 372.6,98" /><polygon class="eu-sm-bar" data-state="ok" points="151.9,315.8 364.3,237.8 355.7,214.2 143.3,292.2" /><rect class="eu-sm-packet" data-state="ok" x="452.7" y="255.7" width="13.9" height="13.9" /><rect class="eu-sm-packet" data-state="ok" x="353.1" y="189.6" width="13.9" height="13.9" /><g class="eu-sm-slab" data-status="ok" data-kind="chamber" role="button" tabindex="0" aria-pressed="false" aria-label="THALAMUS·1, nominal, approve, LOAD 48%"><polygon class="eu-sm-slab-shape" points="471.6,293.1 528.7,236 673.2,236 673.2,372 471.6,372" />
+        <text class="eu-sm-slab-label" x="572.4" y="314.7" text-anchor="middle" style="--fs:24">THALAMUS·1</text>
+        <text class="eu-sm-slab-value" x="572.4" y="330.9" text-anchor="middle" style="--fs:12">LOAD 48%</text>
+        <g class="eu-sm-verdict" data-verdict="approve" aria-hidden="true"><rect x="681.2" y="236" width="30" height="66" /><text x="696.2" y="263.7" text-anchor="middle" style="--fs:10">PASS</text></g></g><g class="eu-sm-slab" data-status="ok" data-kind="chamber" role="button" tabindex="0" aria-pressed="false" aria-label="CORTEX·2, nominal, approve, LOAD 41%"><polygon class="eu-sm-slab-shape" points="241.2,24 478.8,24 478.8,109.8 416.6,172 303.4,172 241.2,109.8" />
+        <text class="eu-sm-slab-label" x="360" y="95.1" text-anchor="middle" style="--fs:24">CORTEX·2</text>
+        <text class="eu-sm-slab-value" x="360" y="111.3" text-anchor="middle" style="--fs:12">LOAD 41%</text>
+        <g class="eu-sm-verdict" data-verdict="approve" aria-hidden="true"><rect x="486.8" y="24" width="30" height="66" /><text x="501.8" y="51.7" text-anchor="middle" style="--fs:10">PASS</text></g></g><g class="eu-sm-slab" data-status="ok" data-kind="chamber" role="button" tabindex="0" aria-pressed="false" aria-label="MEDULLA·3, nominal, approve, LOAD 57%"><polygon class="eu-sm-slab-shape" points="46.8,236 191.3,236 248.4,293.1 248.4,372 46.8,372" />
+        <text class="eu-sm-slab-label" x="147.6" y="314.7" text-anchor="middle" style="--fs:24">MEDULLA·3</text>
+        <text class="eu-sm-slab-value" x="147.6" y="330.9" text-anchor="middle" style="--fs:12">LOAD 57%</text>
+        <g class="eu-sm-verdict" data-verdict="approve" aria-hidden="true"><rect x="8.8" y="236" width="30" height="66" /><text x="23.8" y="263.7" text-anchor="middle" style="--fs:10">PASS</text></g></g><g class="eu-sm-core" data-status="ok" role="button" tabindex="0" aria-pressed="false" aria-label="TRIAD, nominal"><rect class="eu-sm-core-shape" x="298.8" y="207" width="122.4" height="38" />
+        <text class="eu-sm-core-label" x="360" y="233.6" text-anchor="middle" style="--fs:21">TRIAD</text>
+      </g><g class="eu-sm-file">
+        <text x="14" y="24" data-strong="" style="--fs:16.675">CODE : 204</text>
+        <text x="14" y="43.8" style="--fs:11.5">FILE : TRIAD_SYS</text>
+        <text x="14" y="57.8" style="--fs:11.5">EXTENSION : 4004</text>
+        <text x="14" y="71.8" style="--fs:11.5">EX_MODE : OFF</text>
+        <text x="14" y="85.9" style="--fs:11.5">PRIORITY : AAA</text>
+      </g><g class="eu-sm-title">
+        <text class="eu-sm-title-jp" x="706" y="50" text-anchor="end" style="--fs:42">DECISION</text>
+        <g class="eu-sm-result" data-tone="ok"><rect x="629.2" y="66" width="76.8" height="24.7" />
+          <text x="667.6" y="82.8" text-anchor="middle" style="--fs:13">PASSED 3/3</text>
+        </g></g></svg>
+  </div>
+</div>
+
+<!-- Triad, berserk: the third chamber rejects — The triad preset at berserk fails the third node, and its verdict plate flips to reject. -->
+<div style="width:100%;max-width:720px">
+  <div class="eu-sysmap" data-layout="triad">
+    <svg class="eu-sysmap-svg" viewBox="0 0 720 400" role="group" aria-label="System map" style="min-width:446px"><polygon class="eu-sm-bar" data-state="ok" points="576.7,292.2 364.3,214.2 355.7,237.8 568.1,315.8" /><polygon class="eu-sm-bar" data-state="ok" points="347.4,98 347.4,226 372.6,226 372.6,98" /><g class="eu-sm-bar" data-state="severed"><polygon points="151.9,315.8 252.3,279 260.2,249.2 143.3,292.2" /><polygon points="314,259.5 365.4,240.6 356.7,217 288.8,241.9" /></g><g class="eu-sm-slab" data-status="ok" data-kind="chamber" role="button" tabindex="0" aria-pressed="false" aria-label="THALAMUS·1, nominal, approve, LOAD 94%"><polygon class="eu-sm-slab-shape" points="471.6,293.1 528.7,236 673.2,236 673.2,372 471.6,372" />
+        <text class="eu-sm-slab-label" x="572.4" y="314.7" text-anchor="middle" style="--fs:24">THALAMUS·1</text>
+        <text class="eu-sm-slab-value" x="572.4" y="330.9" text-anchor="middle" style="--fs:12">LOAD 94%</text>
+        <g class="eu-sm-verdict" data-verdict="approve" aria-hidden="true"><rect x="681.2" y="236" width="30" height="66" /><text x="696.2" y="263.7" text-anchor="middle" style="--fs:10">PASS</text></g></g><g class="eu-sm-slab" data-status="ok" data-kind="chamber" role="button" tabindex="0" aria-pressed="false" aria-label="CORTEX·2, nominal, approve, LOAD 97%"><polygon class="eu-sm-slab-shape" points="241.2,24 478.8,24 478.8,109.8 416.6,172 303.4,172 241.2,109.8" />
+        <text class="eu-sm-slab-label" x="360" y="95.1" text-anchor="middle" style="--fs:24">CORTEX·2</text>
+        <text class="eu-sm-slab-value" x="360" y="111.3" text-anchor="middle" style="--fs:12">LOAD 97%</text>
+        <g class="eu-sm-verdict" data-verdict="approve" aria-hidden="true"><rect x="486.8" y="24" width="30" height="66" /><text x="501.8" y="51.7" text-anchor="middle" style="--fs:10">PASS</text></g></g><g class="eu-sm-slab" data-status="fail" data-kind="chamber" role="button" tabindex="0" aria-pressed="false" aria-label="MEDULLA·3, failed, reject, NO CARRIER"><polygon class="eu-sm-slab-shape" points="46.8,236 191.3,236 248.4,293.1 248.4,372 46.8,372" /><g class="eu-sm-breach" aria-hidden="true"><rect x="204.5" y="255.8" width="9" height="7" /><rect x="50.5" y="350.5" width="27" height="7" /><rect x="87.1" y="258.7" width="21" height="7" /><rect x="126.3" y="353.1" width="15" height="7" /><rect x="167.8" y="261.5" width="9" height="7" /><rect x="191.7" y="355.7" width="27" height="7" /><rect x="52.8" y="264.4" width="21" height="7" /><rect x="90.7" y="358.3" width="15" height="7" /><rect x="85.3" y="244.3" width="9" height="7" /></g>
+        <text class="eu-sm-slab-label" x="147.6" y="314.7" text-anchor="middle" style="--fs:24">MEDULLA·3</text>
+        <text class="eu-sm-slab-value" x="147.6" y="330.9" text-anchor="middle" style="--fs:12">NO CARRIER</text>
+        <g class="eu-sm-verdict" data-verdict="reject" aria-hidden="true"><rect x="8.8" y="236" width="30" height="66" /><text x="23.8" y="263.7" text-anchor="middle" style="--fs:10">FAIL</text></g></g><g class="eu-sm-core" data-status="ok" role="button" tabindex="0" aria-pressed="false" aria-label="TRIAD, nominal"><rect class="eu-sm-core-shape" x="298.8" y="207" width="122.4" height="38" />
+        <text class="eu-sm-core-label" x="360" y="233.6" text-anchor="middle" style="--fs:21">TRIAD</text>
+      </g><g class="eu-sm-file">
+        <text x="14" y="24" data-strong="" style="--fs:16.675">CODE : 204</text>
+        <text x="14" y="43.8" style="--fs:11.5">FILE : TRIAD_SYS</text>
+        <text x="14" y="57.8" style="--fs:11.5">EXTENSION : 4004</text>
+        <text x="14" y="71.8" style="--fs:11.5">EX_MODE : ON</text>
+        <text x="14" y="85.9" style="--fs:11.5">PRIORITY : AAA</text>
+      </g><g class="eu-sm-title">
+        <text class="eu-sm-title-jp" x="706" y="50" text-anchor="end" style="--fs:42">DECISION</text>
+        <g class="eu-sm-result" data-tone="fail"><rect x="629.2" y="66" width="76.8" height="24.7" />
+          <text x="667.6" y="82.8" text-anchor="middle" style="--fs:13">REJECTED 1/3</text>
+        </g></g></svg>
+  </div>
+</div>
+
+<!-- Kubernetes: a worker node down — Passing a failed node id severs that worker's bars and takes its pods offline. -->
+<div style="width:100%">
+  <div class="eu-sysmap" data-layout="clusters">
+    <svg class="eu-sysmap-svg" viewBox="-454 -410.3 908 699.7" role="group" aria-label="System map" style="min-width:563px"><g class="eu-sm-group"><polygon class="eu-sm-group-frame" points="70.1,-267.9 420.1,-267.9 430.1,-257.9 430.1,-66 80.1,-66 70.1,-76" />
+        <text class="eu-sm-group-label" x="428.1" y="-272.9" text-anchor="end">NODE-A · ZONE A</text>
+      </g><g class="eu-sm-group"><polygon class="eu-sm-group-frame" points="122.3,96.2 426,96.2 436,106.2 436,271.3 132.3,271.3 122.3,261.3" />
+        <text class="eu-sm-group-label" x="434" y="91.2" text-anchor="end">NODE-B · ZONE B</text>
+      </g><g class="eu-sm-group"><polygon class="eu-sm-group-frame" points="-436,96.2 -132.3,96.2 -122.3,106.2 -122.3,271.3 -426,271.3 -436,261.3" />
+        <text class="eu-sm-group-label" x="-434" y="91.2" text-anchor="start">NODE-C · ZONE C</text>
+      </g><g class="eu-sm-group"><polygon class="eu-sm-group-frame" points="-436,-271.3 -132.3,-271.3 -122.3,-261.3 -122.3,-96.2 -426,-96.2 -436,-106.2" />
+        <text class="eu-sm-group-label" x="-434" y="-276.3" text-anchor="start">NODE-D · ZONE D</text>
+      </g><polygon class="eu-sm-bar" data-state="ok" points="3.7,5.4 204.7,-133.2 197.2,-144 -3.7,-5.4" /><polygon class="eu-sm-bar" data-state="ok" points="202.6,-140 123.8,-233.2 120.4,-230.4 199.3,-137.2" /><polygon class="eu-sm-bar" data-state="ok" points="203.1,-138 232.6,-240.3 228.4,-241.5 198.8,-139.2" /><polygon class="eu-sm-bar" data-state="ok" points="202.1,-136.7 329,-210 326.8,-213.9 199.9,-140.5" /><polygon class="eu-sm-bar" data-state="ok" points="201.2,-136.4 378.3,-153.5 377.8,-157.9 200.7,-140.8" /><polygon class="eu-sm-bar" data-state="ok" points="200.4,-136.5 361.7,-90.9 362.9,-95.2 201.6,-140.7" /><polygon class="eu-sm-bar" data-state="ok" points="-3.7,5.4 197.2,144 204.7,133.2 3.7,-5.4" /><polygon class="eu-sm-bar" data-state="ok" points="201.1,140.8 384.2,125.4 383.8,121 200.8,136.4" /><polygon class="eu-sm-bar" data-state="ok" points="200.3,140.7 364.8,189.6 366,185.4 201.6,136.5" /><polygon class="eu-sm-bar" data-state="ok" points="199.3,140.1 284,235.1 287.3,232.1 202.6,137.1" /><polygon class="eu-sm-bar" data-state="ok" points="198.8,138.1 172.2,243.8 176.4,244.9 203.1,139.1" /><g class="eu-sm-bar" data-state="severed"><polygon points="-3.7,-5.4 -76.8,45 -76.9,61.1 3.7,5.4" /><polygon points="-135.5,81.8 -206.4,130.7 -198.9,141.6 -120.4,87.4" /></g><g class="eu-sm-bar" data-state="severed"><polygon points="-203.1,139.1 -192.7,180.5 -187.6,182.4 -198.8,138.1" /><polygon points="-187.1,207.2 -177.5,245.1 -173.2,244.1 -183.5,203.2" /></g><g class="eu-sm-bar" data-state="severed"><polygon points="-202.6,137.1 -236.8,175.5 -235.5,180.7 -199.3,140.1" /><polygon points="-257,196.6 -288.1,231.4 -284.8,234.3 -251.7,197.2" /></g><g class="eu-sm-bar" data-state="severed"><polygon points="-201.6,136.5 -274.6,158.2 -276.3,163.3 -200.3,140.7" /><polygon points="-302.3,165.3 -366.3,184.3 -365.1,188.6 -298.1,168.6" /></g><g class="eu-sm-bar" data-state="severed"><polygon points="-200.8,136.4 -280.2,129.7 -283.7,133.8 -201.1,140.8" /><polygon points="-313.3,125.8 -383.7,119.9 -384.1,124.3 -310.6,130.5" /></g><polygon class="eu-sm-bar" data-state="ok" points="3.7,-5.4 -197.2,-144 -204.7,-133.2 -3.7,5.4" /><polygon class="eu-sm-bar" data-state="ok" points="-201.1,-140.8 -384.2,-125.4 -383.8,-121 -200.8,-136.4" /><polygon class="eu-sm-bar" data-state="ok" points="-200.3,-140.7 -364.8,-189.6 -366,-185.4 -201.6,-136.5" /><polygon class="eu-sm-bar" data-state="ok" points="-199.3,-140.1 -284,-235.1 -287.3,-232.1 -202.6,-137.1" /><polygon class="eu-sm-bar" data-state="ok" points="-198.8,-138.1 -172.2,-243.8 -176.4,-244.9 -203.1,-139.1" /><line class="eu-sm-trace" x1="-184" y1="227.3" x2="-374.3" y2="-106.2" /><rect class="eu-sm-packet" data-state="ok" x="158.8" y="-188.2" width="2.4" height="2.4" /><rect class="eu-sm-packet" data-state="ok" x="216.9" y="-199.2" width="2.4" height="2.4" /><rect class="eu-sm-packet" data-state="ok" x="284.9" y="-189" width="2.4" height="2.4" /><rect class="eu-sm-packet" data-state="ok" x="318" y="-151.2" width="2.4" height="2.4" /><rect class="eu-sm-packet" data-state="ok" x="305.4" y="-110" width="2.4" height="2.4" /><rect class="eu-sm-packet" data-state="ok" x="223.1" y="163.6" width="2.4" height="2.4" /><rect class="eu-sm-packet" data-state="ok" x="-91.3" y="-64.1" width="7.3" height="7.3" /><rect class="eu-sm-packet" data-state="ok" x="-289.2" y="-132.5" width="2.4" height="2.4" /><rect class="eu-sm-packet" data-state="ok" x="-303.2" y="-169.8" width="2.4" height="2.4" /><rect class="eu-sm-packet" data-state="ok" x="-195.3" y="-167.1" width="2.4" height="2.4" /><g class="eu-sm-link-label" data-state="offline"><rect x="-294.3" y="53.6" width="30.3" height="14" />
+        <text x="-279.1" y="63.8" text-anchor="middle" style="--fs:9">REPL</text>
+      </g><g class="eu-sm-slab" data-status="ok" data-kind="node" role="button" tabindex="0" aria-pressed="false" aria-label="NODE-A, nominal, 5 PODS"><polygon class="eu-sm-slab-shape" points="150,-159.1 252,-159.1 252,-118.1 166.4,-118.1 150,-134.5" />
+        <text class="eu-sm-slab-label" x="201" y="-140.2" text-anchor="middle" style="--fs:13">NODE-A</text>
+        <text class="eu-sm-slab-value" x="201" y="-127.2" text-anchor="middle" style="--fs:9.62">5 PODS</text>
+      </g><g class="eu-sm-slab" data-status="ok" data-kind="pod" role="button" tabindex="0" aria-pressed="false" aria-label="API·7F9C, nominal, CPU 41%"><polygon class="eu-sm-slab-shape" points="80.1,-248.8 164.1,-248.8 164.1,-228.4 150.5,-214.8 80.1,-214.8" />
+        <text class="eu-sm-slab-label" x="122.1" y="-233.2" text-anchor="middle" style="--fs:12">API·7F9C</text>
+        <text class="eu-sm-slab-value" x="122.1" y="-221.2" text-anchor="middle" style="--fs:8.879999999999999">CPU 41%</text>
+      </g><g class="eu-sm-slab" data-status="ok" data-kind="pod" role="button" tabindex="0" aria-pressed="false" aria-label="API·2B1D, nominal, CPU 38%"><polygon class="eu-sm-slab-shape" points="188.5,-257.9 272.5,-257.9 272.5,-237.5 258.9,-223.9 202.1,-223.9 188.5,-237.5" />
+        <text class="eu-sm-slab-label" x="230.5" y="-242.4" text-anchor="middle" style="--fs:12">API·2B1D</text>
+        <text class="eu-sm-slab-value" x="230.5" y="-230.4" text-anchor="middle" style="--fs:8.879999999999999">CPU 38%</text>
+      </g><g class="eu-sm-slab" data-status="ok" data-kind="pod" role="button" tabindex="0" aria-pressed="false" aria-label="WEB·C4E0, nominal, CPU 12%"><polygon class="eu-sm-slab-shape" points="285.9,-228.9 369.9,-228.9 369.9,-194.9 299.5,-194.9 285.9,-208.5" />
+        <text class="eu-sm-slab-label" x="327.9" y="-213.4" text-anchor="middle" style="--fs:12">WEB·C4E0</text>
+        <text class="eu-sm-slab-value" x="327.9" y="-201.4" text-anchor="middle" style="--fs:8.879999999999999">CPU 12%</text>
+      </g><g class="eu-sm-slab" data-status="ok" data-kind="pod" role="button" tabindex="0" aria-pressed="false" aria-label="AUTH·91AA, nominal, CPU 9%"><polygon class="eu-sm-slab-shape" points="336.1,-159.1 349.7,-172.7 420.1,-172.7 420.1,-138.7 349.7,-138.7 336.1,-152.3" />
+        <text class="eu-sm-slab-label" x="378.1" y="-157.1" text-anchor="middle" style="--fs:12">AUTH·91AA</text>
+        <text class="eu-sm-slab-value" x="378.1" y="-145.1" text-anchor="middle" style="--fs:8.879999999999999">CPU 9%</text>
+      </g><g class="eu-sm-slab" data-status="ok" data-kind="pod" role="button" tabindex="0" aria-pressed="false" aria-label="DNS·0D3E, nominal, CPU 3%"><polygon class="eu-sm-slab-shape" points="320.3,-96.4 333.9,-110 404.3,-110 404.3,-76 333.9,-76 320.3,-89.6" />
+        <text class="eu-sm-slab-label" x="362.3" y="-94.5" text-anchor="middle" style="--fs:12">DNS·0D3E</text>
+        <text class="eu-sm-slab-value" x="362.3" y="-82.5" text-anchor="middle" style="--fs:8.879999999999999">CPU 3%</text>
+      </g><g class="eu-sm-slab" data-status="ok" data-kind="node" role="button" tabindex="0" aria-pressed="false" aria-label="NODE-B, nominal, 4 PODS"><polygon class="eu-sm-slab-shape" points="150,134.5 166.4,118.1 252,118.1 252,159.1 150,159.1" />
+        <text class="eu-sm-slab-label" x="201" y="137" text-anchor="middle" style="--fs:13">NODE-B</text>
+        <text class="eu-sm-slab-value" x="201" y="150" text-anchor="middle" style="--fs:9.62">4 PODS</text>
+      </g><g class="eu-sm-slab" data-status="ok" data-kind="pod" role="button" tabindex="0" aria-pressed="false" aria-label="API·5E72, nominal, CPU 44%"><polygon class="eu-sm-slab-shape" points="342,119.8 355.6,106.2 426,106.2 426,140.2 355.6,140.2 342,126.6" />
+        <text class="eu-sm-slab-label" x="384" y="121.8" text-anchor="middle" style="--fs:12">API·5E72</text>
+        <text class="eu-sm-slab-value" x="384" y="133.7" text-anchor="middle" style="--fs:8.879999999999999">CPU 44%</text>
+      </g><g class="eu-sm-slab" data-status="warn" data-kind="pod" role="button" tabindex="0" aria-pressed="false" aria-label="WORKER·A13F, degraded, RESTART 6"><polygon class="eu-sm-slab-shape" points="323.4,184.1 337,170.5 407.4,170.5 407.4,204.5 337,204.5 323.4,190.9" />
+        <text class="eu-sm-slab-label" x="365.4" y="186.1" text-anchor="middle" style="--fs:12">WORKER·A13F</text>
+        <text class="eu-sm-slab-value" x="365.4" y="198" text-anchor="middle" style="--fs:8.879999999999999">RESTART 6</text>
+      </g><g class="eu-sm-slab" data-status="ok" data-kind="pod" role="button" tabindex="0" aria-pressed="false" aria-label="WORKER·D920, nominal, CPU 61%"><polygon class="eu-sm-slab-shape" points="243.6,230.2 257.2,216.6 327.6,216.6 327.6,250.6 243.6,250.6" />
+        <text class="eu-sm-slab-label" x="285.6" y="232.2" text-anchor="middle" style="--fs:12">WORKER·D920</text>
+        <text class="eu-sm-slab-value" x="285.6" y="244.2" text-anchor="middle" style="--fs:8.879999999999999">CPU 61%</text>
+      </g><g class="eu-sm-slab" data-status="ok" data-kind="pod" role="button" tabindex="0" aria-pressed="false" aria-label="QUEUE·88B1, nominal, LAG 40MS"><polygon class="eu-sm-slab-shape" points="132.3,240.9 145.9,227.3 202.7,227.3 216.3,240.9 216.3,261.3 132.3,261.3" />
+        <text class="eu-sm-slab-label" x="174.3" y="242.9" text-anchor="middle" style="--fs:12">QUEUE·88B1</text>
+        <text class="eu-sm-slab-value" x="174.3" y="254.9" text-anchor="middle" style="--fs:8.879999999999999">LAG 40MS</text>
+      </g><g class="eu-sm-slab" data-status="fail" data-kind="node" role="button" tabindex="0" aria-pressed="false" aria-label="NODE-C, failed, 4 PODS"><polygon class="eu-sm-slab-shape" points="-252,118.1 -166.4,118.1 -150,134.5 -150,159.1 -252,159.1" />
+        <text class="eu-sm-slab-label" x="-201" y="137" text-anchor="middle" style="--fs:13">NODE-C</text>
+        <text class="eu-sm-slab-value" x="-201" y="150" text-anchor="middle" style="--fs:9.62">4 PODS</text>
+      </g><g class="eu-sm-slab" data-status="offline" data-kind="pod" role="button" tabindex="0" aria-pressed="false" aria-label="PG·0, offline, PRIMARY"><polygon class="eu-sm-slab-shape" points="-216.3,240.9 -202.7,227.3 -145.9,227.3 -132.3,240.9 -132.3,261.3 -216.3,261.3" />
+        <text class="eu-sm-slab-label" x="-174.3" y="242.9" text-anchor="middle" style="--fs:12">PG·0</text>
+        <text class="eu-sm-slab-value" x="-174.3" y="254.9" text-anchor="middle" style="--fs:8.879999999999999">PRIMARY</text>
+      </g><g class="eu-sm-slab" data-status="offline" data-kind="pod" role="button" tabindex="0" aria-pressed="false" aria-label="CACHE·4C2A, offline, HIT 97%"><polygon class="eu-sm-slab-shape" points="-327.6,216.6 -257.2,216.6 -243.6,230.2 -243.6,250.6 -327.6,250.6" />
+        <text class="eu-sm-slab-label" x="-285.6" y="232.2" text-anchor="middle" style="--fs:12">CACHE·4C2A</text>
+        <text class="eu-sm-slab-value" x="-285.6" y="244.2" text-anchor="middle" style="--fs:8.879999999999999">HIT 97%</text>
+      </g><g class="eu-sm-slab" data-status="offline" data-kind="pod" role="button" tabindex="0" aria-pressed="false" aria-label="WEB·1F7B, offline, CPU 15%"><polygon class="eu-sm-slab-shape" points="-407.4,170.5 -337,170.5 -323.4,184.1 -323.4,190.9 -337,204.5 -407.4,204.5" />
+        <text class="eu-sm-slab-label" x="-365.4" y="186.1" text-anchor="middle" style="--fs:12">WEB·1F7B</text>
+        <text class="eu-sm-slab-value" x="-365.4" y="198" text-anchor="middle" style="--fs:8.879999999999999">CPU 15%</text>
+      </g><g class="eu-sm-slab" data-status="offline" data-kind="pod" role="button" tabindex="0" aria-pressed="false" aria-label="INGEST·E05C, offline, 120/S"><polygon class="eu-sm-slab-shape" points="-426,106.2 -355.6,106.2 -342,119.8 -342,126.6 -355.6,140.2 -426,140.2" />
+        <text class="eu-sm-slab-label" x="-384" y="121.8" text-anchor="middle" style="--fs:12">INGEST·E05C</text>
+        <text class="eu-sm-slab-value" x="-384" y="133.7" text-anchor="middle" style="--fs:8.879999999999999">120/S</text>
+      </g><g class="eu-sm-slab" data-status="ok" data-kind="node" role="button" tabindex="0" aria-pressed="false" aria-label="NODE-D, nominal, 4 PODS"><polygon class="eu-sm-slab-shape" points="-252,-159.1 -150,-159.1 -150,-134.5 -166.4,-118.1 -252,-118.1" />
+        <text class="eu-sm-slab-label" x="-201" y="-140.2" text-anchor="middle" style="--fs:13">NODE-D</text>
+        <text class="eu-sm-slab-value" x="-201" y="-127.2" text-anchor="middle" style="--fs:9.62">4 PODS</text>
+      </g><g class="eu-sm-slab" data-status="ok" data-kind="pod" role="button" tabindex="0" aria-pressed="false" aria-label="PG·1, nominal, REPLICA"><polygon class="eu-sm-slab-shape" points="-426,-140.2 -355.6,-140.2 -342,-126.6 -342,-119.8 -355.6,-106.2 -426,-106.2" />
+        <text class="eu-sm-slab-label" x="-384" y="-124.6" text-anchor="middle" style="--fs:12">PG·1</text>
+        <text class="eu-sm-slab-value" x="-384" y="-112.6" text-anchor="middle" style="--fs:8.879999999999999">REPLICA</text>
+      </g><g class="eu-sm-slab" data-status="ok" data-kind="pod" role="button" tabindex="0" aria-pressed="false" aria-label="CACHE·B7D3, nominal, HIT 95%"><polygon class="eu-sm-slab-shape" points="-407.4,-204.5 -337,-204.5 -323.4,-190.9 -323.4,-184.1 -337,-170.5 -407.4,-170.5" />
+        <text class="eu-sm-slab-label" x="-365.4" y="-188.9" text-anchor="middle" style="--fs:12">CACHE·B7D3</text>
+        <text class="eu-sm-slab-value" x="-365.4" y="-177" text-anchor="middle" style="--fs:8.879999999999999">HIT 95%</text>
+      </g><g class="eu-sm-slab" data-status="ok" data-kind="pod" role="button" tabindex="0" aria-pressed="false" aria-label="METRICS·3A90, nominal, CPU 22%"><polygon class="eu-sm-slab-shape" points="-327.6,-250.6 -243.6,-250.6 -243.6,-230.2 -257.2,-216.6 -327.6,-216.6" />
+        <text class="eu-sm-slab-label" x="-285.6" y="-235" text-anchor="middle" style="--fs:12">METRICS·3A90</text>
+        <text class="eu-sm-slab-value" x="-285.6" y="-223.1" text-anchor="middle" style="--fs:8.879999999999999">CPU 22%</text>
+      </g><g class="eu-sm-slab" data-status="idle" data-kind="pod" role="button" tabindex="0" aria-pressed="false" aria-label="BATCH·6612, standby, PENDING"><polygon class="eu-sm-slab-shape" points="-216.3,-261.3 -132.3,-261.3 -132.3,-240.9 -145.9,-227.3 -202.7,-227.3 -216.3,-240.9" />
+        <text class="eu-sm-slab-label" x="-174.3" y="-245.8" text-anchor="middle" style="--fs:12">BATCH·6612</text>
+        <text class="eu-sm-slab-value" x="-174.3" y="-233.8" text-anchor="middle" style="--fs:8.879999999999999">PENDING</text>
+      </g><g class="eu-sm-core" data-status="ok" role="button" tabindex="0" aria-pressed="false" aria-label="CONTROL PLANE, nominal"><rect class="eu-sm-core-shape" x="-104.5" y="-22" width="209" height="44" />
+        <text class="eu-sm-core-label" x="0" y="7.2" text-anchor="middle" style="--fs:20">CONTROL PLANE</text>
+      </g><g class="eu-sm-file">
+        <text x="-440" y="-388.3" data-strong="" style="--fs:16.675">CODE : K8S-31</text>
+        <text x="-440" y="-368.6" style="--fs:11.5">CLUSTER : KESTREL-PROD</text>
+        <text x="-440" y="-354.5" style="--fs:11.5">NODES : 4 · PODS : 17</text>
+        <text x="-440" y="-340.5" style="--fs:11.5">SCHED : SPREAD</text>
+      </g><g class="eu-sm-title">
+        <text class="eu-sm-title-jp" x="440" y="-358.3" text-anchor="end" style="--fs:38">SYSTEM MAP</text>
+      </g></svg>
+  </div>
+</div>
+
+<!-- Fleet: vehicles by region, a relay lost — Vehicles cluster under regional relays, and failing one relay drops its radio links. -->
+<div style="width:100%">
+  <div class="eu-sysmap" data-layout="clusters">
+    <svg class="eu-sysmap-svg" viewBox="-503.2 -440.9 1006.4 764.1" role="group" aria-label="System map" style="min-width:624px"><g class="eu-sm-group"><polygon class="eu-sm-group-frame" points="119.3,-301.9 469.3,-301.9 479.3,-291.9 479.3,-100 129.3,-100 119.3,-110" />
+        <text class="eu-sm-group-label" x="477.3" y="-306.9" text-anchor="end">NORTH · R1</text>
+      </g><g class="eu-sm-group"><polygon class="eu-sm-group-frame" points="70.1,71.6 475.2,71.6 485.2,81.6 485.2,305.3 80.1,305.3 70.1,295.3" />
+        <text class="eu-sm-group-label" x="483.2" y="66.6" text-anchor="end">EAST · R2</text>
+      </g><g class="eu-sm-group"><polygon class="eu-sm-group-frame" points="-485.2,130.1 -181.5,130.1 -171.5,140.1 -171.5,305.3 -475.2,305.3 -485.2,295.3" />
+        <text class="eu-sm-group-label" x="-483.2" y="125.1" text-anchor="start">SOUTH · R3</text>
+      </g><g class="eu-sm-group"><polygon class="eu-sm-group-frame" points="-479.3,-301.9 -129.3,-301.9 -119.3,-291.9 -119.3,-100 -469.3,-100 -479.3,-110" />
+        <text class="eu-sm-group-label" x="-477.3" y="-306.9" text-anchor="start">WEST · R4</text>
+      </g><polygon class="eu-sm-bar" data-state="ok" points="3.7,5.4 253.9,-167.1 246.4,-178 -3.7,-5.4" /><polygon class="eu-sm-bar" data-state="ok" points="251.9,-174 173,-267.2 169.7,-264.3 248.5,-171.1" /><polygon class="eu-sm-bar" data-state="ok" points="252.3,-171.9 281.8,-274.2 277.6,-275.5 248.1,-173.1" /><polygon class="eu-sm-bar" data-state="ok" points="251.3,-170.6 378.2,-244 376,-247.8 249.1,-174.4" /><polygon class="eu-sm-bar" data-state="ok" points="250.4,-170.3 427.5,-187.4 427.1,-191.8 250,-174.7" /><polygon class="eu-sm-bar" data-state="warn" points="249.6,-170.4 410.9,-124.9 412.1,-129.1 250.8,-174.7" /><g class="eu-sm-bar" data-state="severed"><polygon points="-3.7,5.4 86.5,67.7 101.6,62.1 3.7,-5.4" /><polygon points="156.6,119.7 244.7,180.4 252.2,169.6 156.5,103.6" /></g><g class="eu-sm-bar" data-state="severed"><polygon points="251.2,174.5 308.6,142.7 309.1,137.3 249.1,170.6" /><polygon points="334.2,129.7 385.2,101.4 383.1,97.6 329.4,127.4" /></g><g class="eu-sm-bar" data-state="severed"><polygon points="250.4,174.7 329.8,168 332.5,163.4 250,170.3" /><polygon points="363,166.4 433.5,160.4 433.1,156 359.6,162.2" /></g><g class="eu-sm-bar" data-state="severed"><polygon points="249.5,174.6 322.6,196.4 326.8,193 250.8,170.4" /><polygon points="349.6,205.6 413.7,224.6 414.9,220.4 347.9,200.5" /></g><g class="eu-sm-bar" data-state="severed"><polygon points="248.5,174 282.7,212.3 288,211.7 251.8,171.1" /><polygon points="301.3,234.9 332.4,269.7 335.6,266.8 302.6,229.7" /></g><g class="eu-sm-bar" data-state="severed"><polygon points="248,172 237.6,213.4 241.1,217.5 252.3,173.1" /><polygon points="229.9,239.6 220.3,277.5 224.6,278.5 234.9,237.7" /></g><g class="eu-sm-bar" data-state="severed"><polygon points="249,170.6 194.6,203.4 194.3,208.8 251.3,174.4" /><polygon points="169,217.5 120.4,246.8 122.7,250.6 174,219.7" /></g><polygon class="eu-sm-bar" data-state="ok" points="-3.7,-5.4 -253.9,167.1 -246.4,178 3.7,5.4" /><polygon class="eu-sm-bar" data-state="ok" points="-252.3,173.1 -225.7,278.8 -221.4,277.7 -248,172" /><polygon class="eu-sm-bar" data-state="ok" points="-251.8,171.1 -336.5,266.1 -333.2,269 -248.5,174" /><polygon class="eu-sm-bar" data-state="ok" points="-250.8,170.4 -415.2,219.3 -414,223.6 -249.5,174.6" /><polygon class="eu-sm-bar" data-state="ok" points="-250,170.3 -433,154.9 -433.4,159.3 -250.4,174.7" /><polygon class="eu-sm-bar" data-state="ok" points="3.7,-5.4 -246.4,-178 -253.9,-167.1 -3.7,5.4" /><polygon class="eu-sm-bar" data-state="ok" points="-250.8,-174.7 -412.1,-129.1 -410.9,-124.9 -249.6,-170.4" /><polygon class="eu-sm-bar" data-state="warn" points="-250,-174.7 -427.1,-191.8 -427.5,-187.4 -250.4,-170.3" /><polygon class="eu-sm-bar" data-state="ok" points="-249.1,-174.4 -376,-247.8 -378.2,-244 -251.3,-170.6" /><polygon class="eu-sm-bar" data-state="ok" points="-248.1,-173.1 -277.6,-275.5 -281.8,-274.2 -252.3,-171.9" /><polygon class="eu-sm-bar" data-state="ok" points="-248.5,-171.1 -169.7,-264.3 -173,-267.2 -251.9,-174" /><rect class="eu-sm-packet" data-state="ok" x="160.3" y="-116.7" width="7.3" height="7.3" /><rect class="eu-sm-packet" data-state="warn" x="361.4" y="-142" width="2.4" height="2.4" /><rect class="eu-sm-packet" data-state="ok" x="-239.3" y="219.1" width="2.4" height="2.4" /><rect class="eu-sm-packet" data-state="ok" x="-285" y="209.1" width="2.4" height="2.4" /><rect class="eu-sm-packet" data-state="ok" x="-316.7" y="190.7" width="2.4" height="2.4" /><rect class="eu-sm-packet" data-state="ok" x="-383.4" y="160.2" width="2.4" height="2.4" /><rect class="eu-sm-packet" data-state="ok" x="-54.4" y="-38.6" width="7.3" height="7.3" /><rect class="eu-sm-packet" data-state="ok" x="-336.5" y="-149.7" width="2.4" height="2.4" /><rect class="eu-sm-packet" data-state="warn" x="-319.2" y="-180.3" width="2.4" height="2.4" /><rect class="eu-sm-packet" data-state="ok" x="-305.5" y="-205" width="2.4" height="2.4" /><rect class="eu-sm-packet" data-state="ok" x="-229.3" y="-199.8" width="2.4" height="2.4" /><g class="eu-sm-link-label" data-state="severed"><rect x="108.2" y="80" width="35.9" height="14" />
+        <text x="126.2" y="90.2" text-anchor="middle" style="--fs:9">38 MS</text>
+      </g><g class="eu-sm-slab" data-status="ok" data-kind="relay" role="button" tabindex="0" aria-pressed="false" aria-label="RELAY N·1, nominal, 5 UNITS"><polygon class="eu-sm-slab-shape" points="199.2,-193 301.2,-193 301.2,-152 215.6,-152 199.2,-168.4" />
+        <text class="eu-sm-slab-label" x="250.2" y="-174.1" text-anchor="middle" style="--fs:13">RELAY N·1</text>
+        <text class="eu-sm-slab-value" x="250.2" y="-161.1" text-anchor="middle" style="--fs:9.62">5 UNITS</text>
+      </g><g class="eu-sm-slab" data-status="ok" data-kind="vehicle" role="button" tabindex="0" aria-pressed="false" aria-label="K4-11, nominal, 92 KM/H"><polygon class="eu-sm-slab-shape" points="129.3,-282.7 213.3,-282.7 213.3,-262.3 199.7,-248.7 129.3,-248.7" />
+        <text class="eu-sm-slab-label" x="171.3" y="-267.2" text-anchor="middle" style="--fs:12">K4-11</text>
+        <text class="eu-sm-slab-value" x="171.3" y="-255.2" text-anchor="middle" style="--fs:8.879999999999999">92 KM/H</text>
+      </g><g class="eu-sm-slab" data-status="ok" data-kind="vehicle" role="button" tabindex="0" aria-pressed="false" aria-label="K4-12, nominal, 88 KM/H"><polygon class="eu-sm-slab-shape" points="237.7,-291.9 321.7,-291.9 321.7,-271.5 308.1,-257.9 251.3,-257.9 237.7,-271.5" />
+        <text class="eu-sm-slab-label" x="279.7" y="-276.3" text-anchor="middle" style="--fs:12">K4-12</text>
+        <text class="eu-sm-slab-value" x="279.7" y="-264.3" text-anchor="middle" style="--fs:8.879999999999999">88 KM/H</text>
+      </g><g class="eu-sm-slab" data-status="warn" data-kind="vehicle" role="button" tabindex="0" aria-pressed="false" aria-label="K4-13, degraded, LOW FUEL"><polygon class="eu-sm-slab-shape" points="335.1,-262.9 419.1,-262.9 419.1,-228.9 348.7,-228.9 335.1,-242.5" />
+        <text class="eu-sm-slab-label" x="377.1" y="-247.3" text-anchor="middle" style="--fs:12">K4-13</text>
+        <text class="eu-sm-slab-value" x="377.1" y="-235.3" text-anchor="middle" style="--fs:8.879999999999999">LOW FUEL</text>
+      </g><g class="eu-sm-slab" data-status="ok" data-kind="vehicle" role="button" tabindex="0" aria-pressed="false" aria-label="K4-14, nominal, PARKED"><polygon class="eu-sm-slab-shape" points="385.3,-193 398.9,-206.6 469.3,-206.6 469.3,-172.6 398.9,-172.6 385.3,-186.2" />
+        <text class="eu-sm-slab-label" x="427.3" y="-191.1" text-anchor="middle" style="--fs:12">K4-14</text>
+        <text class="eu-sm-slab-value" x="427.3" y="-179.1" text-anchor="middle" style="--fs:8.879999999999999">PARKED</text>
+      </g><g class="eu-sm-slab" data-status="ok" data-kind="vehicle" role="button" tabindex="0" aria-pressed="false" aria-label="K4-15, nominal, 64 KM/H"><polygon class="eu-sm-slab-shape" points="369.5,-130.4 383.1,-144 453.5,-144 453.5,-110 383.1,-110 369.5,-123.6" />
+        <text class="eu-sm-slab-label" x="411.5" y="-128.4" text-anchor="middle" style="--fs:12">K4-15</text>
+        <text class="eu-sm-slab-value" x="411.5" y="-116.4" text-anchor="middle" style="--fs:8.879999999999999">64 KM/H</text>
+      </g><g class="eu-sm-slab" data-status="fail" data-kind="relay" role="button" tabindex="0" aria-pressed="false" aria-label="RELAY E·2, failed, 6 UNITS"><polygon class="eu-sm-slab-shape" points="199.2,168.4 215.6,152 301.2,152 301.2,193 199.2,193" />
+        <text class="eu-sm-slab-label" x="250.2" y="171" text-anchor="middle" style="--fs:13">RELAY E·2</text>
+        <text class="eu-sm-slab-value" x="250.2" y="184" text-anchor="middle" style="--fs:9.62">6 UNITS</text>
+      </g><g class="eu-sm-slab" data-status="offline" data-kind="vehicle" role="button" tabindex="0" aria-pressed="false" aria-label="K4-21, offline, 71 KM/H"><polygon class="eu-sm-slab-shape" points="341.6,81.6 425.6,81.6 425.6,115.6 355.2,115.6 341.6,102" />
+        <text class="eu-sm-slab-label" x="383.6" y="97.1" text-anchor="middle" style="--fs:12">K4-21</text>
+        <text class="eu-sm-slab-value" x="383.6" y="109.1" text-anchor="middle" style="--fs:8.879999999999999">71 KM/H</text>
+      </g><g class="eu-sm-slab" data-status="offline" data-kind="vehicle" role="button" tabindex="0" aria-pressed="false" aria-label="K4-22, offline, PARKED"><polygon class="eu-sm-slab-shape" points="391.2,153.7 404.8,140.1 475.2,140.1 475.2,174.1 404.8,174.1 391.2,160.5" />
+        <text class="eu-sm-slab-label" x="433.2" y="155.7" text-anchor="middle" style="--fs:12">K4-22</text>
+        <text class="eu-sm-slab-value" x="433.2" y="167.7" text-anchor="middle" style="--fs:8.879999999999999">PARKED</text>
+      </g><g class="eu-sm-slab" data-status="offline" data-kind="vehicle" role="button" tabindex="0" aria-pressed="false" aria-label="K4-23, offline, NO SIGNAL"><polygon class="eu-sm-slab-shape" points="372.6,218 386.2,204.4 456.6,204.4 456.6,238.4 386.2,238.4 372.6,224.8" />
+        <text class="eu-sm-slab-label" x="414.6" y="220" text-anchor="middle" style="--fs:12">K4-23</text>
+        <text class="eu-sm-slab-value" x="414.6" y="232" text-anchor="middle" style="--fs:8.879999999999999">NO SIGNAL</text>
+      </g><g class="eu-sm-slab" data-status="offline" data-kind="vehicle" role="button" tabindex="0" aria-pressed="false" aria-label="K4-24, offline, 58 KM/H"><polygon class="eu-sm-slab-shape" points="292.8,264.1 306.4,250.5 376.8,250.5 376.8,284.5 292.8,284.5" />
+        <text class="eu-sm-slab-label" x="334.8" y="266.1" text-anchor="middle" style="--fs:12">K4-24</text>
+        <text class="eu-sm-slab-value" x="334.8" y="278.1" text-anchor="middle" style="--fs:8.879999999999999">58 KM/H</text>
+      </g><g class="eu-sm-slab" data-status="offline" data-kind="vehicle" role="button" tabindex="0" aria-pressed="false" aria-label="K4-25, offline, 80 KM/H"><polygon class="eu-sm-slab-shape" points="181.5,274.9 195.1,261.3 251.9,261.3 265.5,274.9 265.5,295.3 181.5,295.3" />
+        <text class="eu-sm-slab-label" x="223.5" y="276.8" text-anchor="middle" style="--fs:12">K4-25</text>
+        <text class="eu-sm-slab-value" x="223.5" y="288.8" text-anchor="middle" style="--fs:8.879999999999999">80 KM/H</text>
+      </g><g class="eu-sm-slab" data-status="offline" data-kind="vehicle" role="button" tabindex="0" aria-pressed="false" aria-label="K4-26, offline, 44 KM/H"><polygon class="eu-sm-slab-shape" points="80.1,232.7 150.5,232.7 164.1,246.3 164.1,266.7 80.1,266.7" />
+        <text class="eu-sm-slab-label" x="122.1" y="248.2" text-anchor="middle" style="--fs:12">K4-26</text>
+        <text class="eu-sm-slab-value" x="122.1" y="260.2" text-anchor="middle" style="--fs:8.879999999999999">44 KM/H</text>
+      </g><g class="eu-sm-slab" data-status="ok" data-kind="relay" role="button" tabindex="0" aria-pressed="false" aria-label="RELAY S·3, nominal, 4 UNITS"><polygon class="eu-sm-slab-shape" points="-301.2,152 -215.6,152 -199.2,168.4 -199.2,193 -301.2,193" />
+        <text class="eu-sm-slab-label" x="-250.2" y="171" text-anchor="middle" style="--fs:13">RELAY S·3</text>
+        <text class="eu-sm-slab-value" x="-250.2" y="184" text-anchor="middle" style="--fs:9.62">4 UNITS</text>
+      </g><g class="eu-sm-slab" data-status="ok" data-kind="vehicle" role="button" tabindex="0" aria-pressed="false" aria-label="K4-31, nominal, 77 KM/H"><polygon class="eu-sm-slab-shape" points="-265.5,274.9 -251.9,261.3 -195.1,261.3 -181.5,274.9 -181.5,295.3 -265.5,295.3" />
+        <text class="eu-sm-slab-label" x="-223.5" y="276.8" text-anchor="middle" style="--fs:12">K4-31</text>
+        <text class="eu-sm-slab-value" x="-223.5" y="288.8" text-anchor="middle" style="--fs:8.879999999999999">77 KM/H</text>
+      </g><g class="eu-sm-slab" data-status="ok" data-kind="vehicle" role="button" tabindex="0" aria-pressed="false" aria-label="K4-32, nominal, 93 KM/H"><polygon class="eu-sm-slab-shape" points="-376.8,250.5 -306.4,250.5 -292.8,264.1 -292.8,284.5 -376.8,284.5" />
+        <text class="eu-sm-slab-label" x="-334.8" y="266.1" text-anchor="middle" style="--fs:12">K4-32</text>
+        <text class="eu-sm-slab-value" x="-334.8" y="278.1" text-anchor="middle" style="--fs:8.879999999999999">93 KM/H</text>
+      </g><g class="eu-sm-slab" data-status="ok" data-kind="vehicle" role="button" tabindex="0" aria-pressed="false" aria-label="K4-33, nominal, PARKED"><polygon class="eu-sm-slab-shape" points="-456.6,204.4 -386.2,204.4 -372.6,218 -372.6,224.8 -386.2,238.4 -456.6,238.4" />
+        <text class="eu-sm-slab-label" x="-414.6" y="220" text-anchor="middle" style="--fs:12">K4-33</text>
+        <text class="eu-sm-slab-value" x="-414.6" y="232" text-anchor="middle" style="--fs:8.879999999999999">PARKED</text>
+      </g><g class="eu-sm-slab" data-status="idle" data-kind="vehicle" role="button" tabindex="0" aria-pressed="false" aria-label="K4-34, standby, DOCKED"><polygon class="eu-sm-slab-shape" points="-475.2,140.1 -404.8,140.1 -391.2,153.7 -391.2,160.5 -404.8,174.1 -475.2,174.1" />
+        <text class="eu-sm-slab-label" x="-433.2" y="155.7" text-anchor="middle" style="--fs:12">K4-34</text>
+        <text class="eu-sm-slab-value" x="-433.2" y="167.7" text-anchor="middle" style="--fs:8.879999999999999">DOCKED</text>
+      </g><g class="eu-sm-slab" data-status="ok" data-kind="relay" role="button" tabindex="0" aria-pressed="false" aria-label="RELAY W·4, nominal, 5 UNITS"><polygon class="eu-sm-slab-shape" points="-301.2,-193 -199.2,-193 -199.2,-168.4 -215.6,-152 -301.2,-152" />
+        <text class="eu-sm-slab-label" x="-250.2" y="-174.1" text-anchor="middle" style="--fs:13">RELAY W·4</text>
+        <text class="eu-sm-slab-value" x="-250.2" y="-161.1" text-anchor="middle" style="--fs:9.62">5 UNITS</text>
+      </g><g class="eu-sm-slab" data-status="ok" data-kind="vehicle" role="button" tabindex="0" aria-pressed="false" aria-label="K4-41, nominal, 66 KM/H"><polygon class="eu-sm-slab-shape" points="-453.5,-144 -383.1,-144 -369.5,-130.4 -369.5,-123.6 -383.1,-110 -453.5,-110" />
+        <text class="eu-sm-slab-label" x="-411.5" y="-128.4" text-anchor="middle" style="--fs:12">K4-41</text>
+        <text class="eu-sm-slab-value" x="-411.5" y="-116.4" text-anchor="middle" style="--fs:8.879999999999999">66 KM/H</text>
+      </g><g class="eu-sm-slab" data-status="ok" data-kind="vehicle" role="button" tabindex="0" aria-pressed="false" aria-label="K4-42, nominal, 70 KM/H"><polygon class="eu-sm-slab-shape" points="-469.3,-206.6 -398.9,-206.6 -385.3,-193 -385.3,-186.2 -398.9,-172.6 -469.3,-172.6" />
+        <text class="eu-sm-slab-label" x="-427.3" y="-191.1" text-anchor="middle" style="--fs:12">K4-42</text>
+        <text class="eu-sm-slab-value" x="-427.3" y="-179.1" text-anchor="middle" style="--fs:8.879999999999999">70 KM/H</text>
+      </g><g class="eu-sm-slab" data-status="ok" data-kind="vehicle" role="button" tabindex="0" aria-pressed="false" aria-label="K4-43, nominal, 52 KM/H"><polygon class="eu-sm-slab-shape" points="-419.1,-262.9 -335.1,-262.9 -335.1,-242.5 -348.7,-228.9 -419.1,-228.9" />
+        <text class="eu-sm-slab-label" x="-377.1" y="-247.3" text-anchor="middle" style="--fs:12">K4-43</text>
+        <text class="eu-sm-slab-value" x="-377.1" y="-235.3" text-anchor="middle" style="--fs:8.879999999999999">52 KM/H</text>
+      </g><g class="eu-sm-slab" data-status="ok" data-kind="vehicle" role="button" tabindex="0" aria-pressed="false" aria-label="K4-44, nominal, PARKED"><polygon class="eu-sm-slab-shape" points="-321.7,-291.9 -237.7,-291.9 -237.7,-271.5 -251.3,-257.9 -308.1,-257.9 -321.7,-271.5" />
+        <text class="eu-sm-slab-label" x="-279.7" y="-276.3" text-anchor="middle" style="--fs:12">K4-44</text>
+        <text class="eu-sm-slab-value" x="-279.7" y="-264.3" text-anchor="middle" style="--fs:8.879999999999999">PARKED</text>
+      </g><g class="eu-sm-slab" data-status="ok" data-kind="vehicle" role="button" tabindex="0" aria-pressed="false" aria-label="K4-45, nominal, 81 KM/H"><polygon class="eu-sm-slab-shape" points="-213.3,-282.7 -129.3,-282.7 -129.3,-248.7 -199.7,-248.7 -213.3,-262.3" />
+        <text class="eu-sm-slab-label" x="-171.3" y="-267.2" text-anchor="middle" style="--fs:12">K4-45</text>
+        <text class="eu-sm-slab-value" x="-171.3" y="-255.2" text-anchor="middle" style="--fs:8.879999999999999">81 KM/H</text>
+      </g><g class="eu-sm-core" data-status="ok" role="button" tabindex="0" aria-pressed="false" aria-label="GROUND HUB, nominal"><rect class="eu-sm-core-shape" x="-85" y="-22" width="170" height="44" />
+        <text class="eu-sm-core-label" x="0" y="7.2" text-anchor="middle" style="--fs:20">GROUND HUB</text>
+      </g><g class="eu-sm-file">
+        <text x="-489.2" y="-418.9" data-strong="" style="--fs:16.675">CODE : FLT-20</text>
+        <text x="-489.2" y="-399.1" style="--fs:11.5">FLEET : KESTREL GROUND</text>
+        <text x="-489.2" y="-385" style="--fs:11.5">UNITS : 20 · RELAYS : 4</text>
+        <text x="-489.2" y="-371" style="--fs:11.5">POLL : 1 S</text>
+      </g><g class="eu-sm-title">
+        <text class="eu-sm-title-jp" x="489.2" y="-388.9" text-anchor="end" style="--fs:38">NETWORK</text>
+      </g></svg>
+  </div>
+</div>

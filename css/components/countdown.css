@@ -1,0 +1,154 @@
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 09 · Countdown chassis, lamps, power boxes and 7-segment digits
+   Components: countdown. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* 09 · Countdown Component */
+.eu-countdown-chassis {
+  --cd-col: #ff2218;
+  --cd-dim: #4c1412;
+  --cd-beam: linear-gradient(90deg, #ff281e, #e81912);
+  width: 100%;
+  max-width: 680px;
+  border: 2px solid var(--cd-col);
+  background: #030203;
+}
+.eu-countdown-chassis[data-power="external"] {
+  --cd-col: #f8ee18;
+  --cd-dim: #4c420c;
+  --cd-beam: linear-gradient(90deg, #ff7a14 0%, #f8ee18 50%, #38f078 100%);
+}
+.eu-cd-beam-top {
+  height: 12px;
+  background: var(--cd-beam);
+}
+.eu-cd-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 10px;
+  padding: 12px;
+}
+.eu-cd-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.eu-cd-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--cd-col);
+}
+.eu-cd-jp {
+  font: 800 18px/1 var(--eva-mincho), serif;
+  transform: scaleX(0.75);
+  transform-origin: left;
+}
+.eu-cd-en {
+  font: 500 13px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.08em;
+}
+.eu-cd-svg {
+  width: 100%;
+  height: 108px;
+}
+.eu-7seg-on {
+  fill: var(--cd-col, #ff2218);
+}
+.eu-7seg-off {
+  fill: #150909;
+}
+.eu-cd-lamps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  padding: 5px;
+  background: var(--cd-beam);
+}
+.eu-cd-lamp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 2px;
+  border: 0;
+  background: #060203;
+  color: #7c1c18;
+  font: 700 10px/1 var(--eva-telop), sans-serif;
+  cursor: pointer;
+}
+.eu-cd-lamp-bar {
+  width: 100%;
+  height: 6px;
+  background: #1a0808;
+}
+.eu-cd-lamp[data-selected],
+.eu-cd-lamp[aria-checked="true"] {
+  color: #ff2218;
+}
+.eu-cd-lamp[data-selected] .eu-cd-lamp-bar,
+.eu-cd-lamp[aria-checked="true"] .eu-cd-lamp-bar {
+  background: #ff2218;
+}
+.eu-cd-right {
+  display: grid;
+  grid-template-rows: auto auto auto;
+  align-content: center;
+  gap: 6px;
+}
+.eu-cd-power-box {
+  display: grid;
+  grid-template-columns: 1fr 34%;
+  padding: 0;
+  border: 1.5px solid var(--cd-dim);
+  background: #050203;
+  color: var(--cd-dim);
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+}
+.eu-cd-power-box > span {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 10px;
+}
+.eu-cd-power-box strong {
+  font: 800 32px/0.9 var(--eva-mincho), serif;
+}
+.eu-cd-power-box small {
+  font: 500 13px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.12em;
+}
+.eu-cd-stripes {
+  opacity: 0;
+  background: repeating-linear-gradient(-48deg, #ff2218 0 10px, #050203 10px 20px);
+}
+.eu-cd-power-box[data-lit="true"] {
+  border-color: var(--cd-col);
+  color: var(--cd-col);
+}
+.eu-cd-power-box[data-lit="true"] .eu-cd-stripes {
+  opacity: 1;
+}
+.eu-cd-mid-plate {
+  display: flex;
+  flex-direction: column;
+  padding: 5px 8px;
+  border: 1px solid var(--cd-col);
+  color: var(--cd-col);
+}
+.eu-cd-mid-plate strong {
+  font: 800 14px/1 var(--eva-mincho), serif;
+}
+.eu-cd-mid-plate small {
+  font: 500 9px/1.2 var(--eva-telop), sans-serif;
+  letter-spacing: 0.08em;
+}
+@media (max-width: 1023px) {
+  .eu-cd-grid {
+    grid-template-columns: 1fr;
+  }
+}

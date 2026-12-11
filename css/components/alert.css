@@ -1,0 +1,64 @@
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 02 · Alert
+   Components: alert. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* 02 · Alert */
+.eu-alert {
+  display: grid;
+  grid-template-columns: 10px 1fr;
+  border: 2px solid var(--eu-accent);
+  background: var(--eu-surface);
+}
+.eu-alert[data-variant="nominal"] {
+  border-color: var(--eu-mint);
+}
+.eu-alert[data-variant="emergency"] {
+  grid-template-columns: 22px 1fr;
+  border-color: var(--eu-alert);
+  box-shadow: var(--eu-alert-glow);
+}
+.eu-alert-rail {
+  background: var(--eu-accent);
+}
+.eu-alert[data-variant="nominal"] .eu-alert-rail {
+  background: var(--eu-mint);
+}
+.eu-alert-hazard {
+  background: repeating-linear-gradient(-45deg, var(--eu-alert) 0 8px, #060405 8px 16px);
+}
+.eu-alert-body {
+  padding: 11px 14px;
+}
+.eu-alert-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+.eu-alert-jp {
+  display: inline-block;
+  font: 800 18px/1 var(--eva-mincho), serif;
+  color: var(--eu-accent);
+  transform: scaleX(0.76);
+  transform-origin: left center;
+}
+.eu-alert[data-variant="nominal"] .eu-alert-jp,
+.eu-alert[data-variant="nominal"] .eu-alert-title {
+  color: var(--eu-mint);
+}
+.eu-alert[data-variant="emergency"] .eu-alert-jp,
+.eu-alert[data-variant="emergency"] .eu-alert-title {
+  color: var(--eu-alert);
+}
+.eu-alert-title {
+  font: 700 15px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.06em;
+  color: var(--eu-accent);
+}
+.eu-alert-desc {
+  margin: 0;
+  font: 400 12px/1.45 var(--eva-mono), monospace;
+  color: var(--eu-muted);
+}

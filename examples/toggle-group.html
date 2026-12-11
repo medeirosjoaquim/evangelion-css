@@ -1,0 +1,34 @@
+<!--
+  EVA-UI · 40 Toggle Group
+  Multi-select toggle buttons.
+
+  Paste inside a themed shell:
+
+    <link rel="stylesheet" href="dist/fonts.css">
+    <link rel="stylesheet" href="dist/evangelion.css">
+    <div class="eu-shell" data-theme="amber"> … </div>
+
+  Or import only what this component needs (in this order):
+    css/reset.css
+    css/tokens.css
+    css/base.css
+    css/utilities.css
+    css/components/toggle-group.css
+
+  Markup captured from the live docs (React-primitive internals removed; the primitives' popover="manual"
+  toggle is dropped too — show/hide is up to you, the CSS only reads the state attributes).
+  Canvas elements are left empty: the upstream React components draw them in JS.
+-->
+
+<!-- Default -->
+<div class="eu-stack-sm eu-center">
+  <div class="eu-toggle-group" aria-label="Active cortical nerve channels" role="group">
+    <button class="eu-toggle" type="button" tabindex="0" aria-pressed="true" data-pressed="">01 AMYGDALA</button>
+    <button class="eu-toggle" type="button" tabindex="-1" aria-pressed="true" data-pressed="">02 HIPPOCAMPUS</button>
+    <button class="eu-toggle" type="button" tabindex="-1" aria-pressed="false">03 PARIETAL</button>
+    <button class="eu-toggle" type="button" tabindex="-1" aria-pressed="false">04 MOTOR</button>
+    <button class="eu-toggle" type="button" tabindex="-1" aria-pressed="true" data-pressed="">05 A10 SYNAPSE</button>
+  </div>
+  <div class="eu-inline-meta">ACTIVE CHANNELS:
+    <strong>01 · 02 · 05</strong></div>
+</div>

@@ -1,0 +1,118 @@
+<!--
+  EVA-UI · 20 Waveform
+  Live dual-phase waveform with optional axis, header, readout and legend.
+
+  Paste inside a themed shell:
+
+    <link rel="stylesheet" href="dist/fonts.css">
+    <link rel="stylesheet" href="dist/evangelion.css">
+    <div class="eu-shell" data-theme="amber"> … </div>
+
+  Or import only what this component needs (in this order):
+    css/reset.css
+    css/tokens.css
+    css/base.css
+    css/utilities.css
+    css/components/slider.css
+    css/components/toggle-group.css
+    css/blocks/waveform.css
+
+  Markup captured from the live docs (React-primitive internals removed; the primitives' popover="manual"
+  toggle is dropped too — show/hide is up to you, the CSS only reads the state attributes).
+  Canvas elements are left empty: the upstream React components draw them in JS.
+-->
+
+<!-- Default -->
+<div class="eu-stack-md" style="width:100%;max-width:620px">
+  <div class="eu-harmonics-frame">
+    <div class="eu-wf">
+      <div class="eu-wf-plot">
+        <!-- canvas: draw with your own code — the upstream React component does this in JS -->
+<canvas class="eu-wf-canvas" role="img" aria-label="KESTREL-04 phase waveform" width="1138" height="412"></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="eu-ctrl-row">
+    <span class="eu-ctrl-lbl">PHASE</span>
+    <div aria-label="Phase offset" class="eu-slider" role="group">
+      <div class="eu-slider-ctrl" style="touch-action:none">
+        <div class="eu-slider-track" style="position:relative">
+          <div class="eu-slider-fill" style="position:absolute;inset-inline-start:0%;width:64%;top:0;bottom:0"></div>
+          <div class="eu-slider-thumb" style="position:absolute;inset-inline:calc(64% - 50%) calc(50% - 64%);margin-inline:auto;justify-self:center;top:50%;translate:0 -50%"></div>
+        </div>
+      </div>
+    </div>
+    <span class="eu-ctrl-val">+14</span>
+    <button class="eu-toggle" type="button" aria-pressed="false">REFERENCE</button>
+    <button class="eu-toggle" type="button" aria-pressed="true" data-pressed="">AXIS</button>
+  </div>
+</div>
+
+<!-- Bare — With no header and axis and grid off, the plot fills its parent. -->
+<div style="width:100%;max-width:520px">
+  <div class="eu-wf">
+    <div class="eu-wf-plot" style="height:140px;flex:none">
+      <!-- canvas: draw with your own code — the upstream React component does this in JS -->
+<canvas class="eu-wf-canvas" role="img" aria-label="Live dual-phase waveform" width="1040" height="280"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- Header, readout and legend — A title, subtitle, offset readout and legend turn the plot into a labelled card. -->
+<div style="width:100%;max-width:560px">
+  <div class="eu-wf" data-chrome="true" data-alert="true">
+    <div class="eu-wf-head">
+      <div class="eu-wf-titles">
+        <div class="eu-wf-title">KESTREL-04</div>
+        <div class="eu-wf-sub">Phase alignment · out of tolerance</div>
+      </div>
+      <div class="eu-wf-readout" aria-live="polite">
+        <span class="eu-wf-readout-lbl">OFFSET</span>
+        <span class="eu-wf-readout-val">+31<small>°</small></span>
+      </div>
+    </div>
+    <div class="eu-wf-plot">
+      <!-- canvas: draw with your own code — the upstream React component does this in JS -->
+<canvas class="eu-wf-canvas" role="img" aria-label="KESTREL-04: live waveform" width="1050" height="400"></canvas>
+    </div>
+    <div class="eu-wf-legend">
+      <span>
+        <i style="background:var(--wf-main-2, rgba(216, 78, 180, 0.9))" aria-hidden="true"></i>
+        SIGNAL
+      </span>
+      <span>
+        <i style="background:var(--wf-offset-alert, rgba(227, 28, 24, 0.92))" aria-hidden="true"></i>
+        OFFSET
+      </span>
+      <span>
+        <i style="background:var(--wf-back, rgba(175, 22, 16, 0.42))" aria-hidden="true"></i>
+        CARRIER
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- Custom colours (theme tokens) and axis — The reference traces take theme tokens through colors, and ticks sets the y axis. -->
+<div style="width:100%;max-width:560px">
+  <div class="eu-wf" data-chrome="true" style="--wf-back:var(--eu-border-soft);--wf-ref-1:var(--eu-accent);--wf-ref-2:var(--eu-ink)">
+    <div class="eu-wf-head">
+      <div class="eu-wf-titles">
+        <div class="eu-wf-title">Reference carrier</div>
+      </div>
+    </div>
+    <div class="eu-wf-plot">
+      <!-- canvas: draw with your own code — the upstream React component does this in JS -->
+<canvas class="eu-wf-canvas" role="img" aria-label="Reference carrier: live waveform" width="1050" height="400"></canvas>
+    </div>
+    <div class="eu-wf-legend">
+      <span>
+        <i style="background:var(--wf-ref-1, rgba(94, 227, 155, 0.92))" aria-hidden="true"></i>
+        REFERENCE
+      </span>
+      <span>
+        <i style="background:var(--wf-back, rgba(175, 22, 16, 0.42))" aria-hidden="true"></i>
+        CARRIER
+      </span>
+    </div>
+  </div>
+</div>

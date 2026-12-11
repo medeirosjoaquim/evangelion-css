@@ -1,0 +1,33 @@
+<!--
+  EVA-UI · 25 Popover
+  Anchored floating panel.
+
+  Paste inside a themed shell:
+
+    <link rel="stylesheet" href="dist/fonts.css">
+    <link rel="stylesheet" href="dist/evangelion.css">
+    <div class="eu-shell" data-theme="amber"> … </div>
+
+  Or import only what this component needs (in this order):
+    css/reset.css
+    css/tokens.css
+    css/base.css
+    css/utilities.css
+    css/components/button.css
+    css/components/popover-tooltip.css
+
+  Markup captured from the live docs (React-primitive internals removed; the primitives' popover="manual"
+  toggle is dropped too — show/hide is up to you, the CSS only reads the state attributes).
+  Canvas elements are left empty: the upstream React components draw them in JS.
+-->
+
+<!-- Default -->
+<button class="eu-btn" data-variant="secondary" id="popover-hero-1" aria-haspopup="dialog" aria-expanded="false" data-closed="" type="button">
+  INSPECT SECTOR K4-05 ▾
+</button>
+
+<!-- Open states (portals rendered in place, as upstream does — keep them inside .eu-shell) -->
+<div class="eu-popover" role="dialog" id="popover-open-1-1" tabindex="-1" data-open="" aria-labelledby="popover-open-1-2" data-side="bottom" data-align="center" aria-describedby="popover-open-1-3">
+  <h2 class="eu-pop-title" id="popover-open-1-2">K4-05 · STERNAL BIO-CORE</h2>
+  <p class="eu-pop-desc" id="popover-open-1-3">Core containment integrity at 41%. Thermal load 138.4°C. Recommend immediate coolant flood.</p>
+</div>

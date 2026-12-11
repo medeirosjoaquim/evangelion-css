@@ -1,0 +1,5 @@
+# package.json "files" already whitelists what ships; this is only a safety net
+upstream/
+tools/
+scripts/
+.*

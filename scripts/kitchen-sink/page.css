@@ -1,0 +1,313 @@
+/* ── kitchen-sink page chrome ──────────────────────────────────────────────────────────────────
+   This file is inlined into examples/kitchen-sink.html by scripts/kitchen-sink.mjs.
+   It positions and labels the page only: every component inside the stages is styled by
+   the library alone. Selectors are .sink-* (page) or w-* (the recipes' own hooks). */
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+}
+
+/* a state chip stays with its values when the row wraps */
+.sink-state {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  max-width: 100%;
+}
+.sink-state code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* the sticky console bar */
+.sink-bar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+.sink-bar .eu-seg-item {
+  cursor: pointer;
+}
+.sink-halation {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.sink-halation .eu-inline-meta {
+  cursor: pointer;
+}
+
+/* sidebar + main */
+.sink-layout {
+  display: grid;
+  grid-template-columns: 252px minmax(0, 1fr);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.sink-nav {
+  position: sticky;
+  top: 58px;
+  align-self: start;
+  max-height: calc(100dvh - 58px);
+  overflow-y: auto;
+  padding: 14px 12px 32px;
+  border-right: 1.5px solid var(--eu-border-soft);
+  background: var(--eu-surface);
+  scrollbar-width: thin;
+  scrollbar-color: var(--eu-border) transparent;
+}
+.sink-nav h2 {
+  margin: 18px 0 6px;
+  font: 700 11px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.14em;
+  color: var(--eu-accent);
+}
+.sink-nav a {
+  display: block;
+  padding: 4px 8px;
+  color: var(--eu-muted);
+  font: 400 12px/1.3 var(--eva-mono), monospace;
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sink-nav a:hover {
+  color: var(--eu-ink);
+  background: var(--eu-surface-2);
+}
+.sink-nav a.is-active {
+  color: var(--eu-accent);
+  border-left-color: var(--eu-accent);
+  background: var(--eu-surface-2);
+}
+.sink-main {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  padding: 20px 24px 80px;
+}
+.sink-section {
+  scroll-margin-top: 70px;
+}
+
+/* the intro */
+.sink-intro {
+  max-width: 78ch;
+}
+.sink-intro p {
+  font: 400 13px/1.65 var(--eva-mono), monospace;
+  color: var(--eu-muted);
+}
+
+/* the state contract, as chips */
+.sink-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  align-items: center;
+}
+.sink-chips .eu-badge {
+  flex: none;
+}
+.sink-chips code {
+  font: 400 11px/1.4 var(--eva-mono), monospace;
+  color: var(--eu-muted);
+}
+.sink-chips code b {
+  color: var(--eu-ink);
+  font-weight: 400;
+}
+
+/* one example or live block */
+.sink-block {
+  border: 1.5px solid var(--eu-border-soft);
+  background: var(--eu-bg);
+}
+.sink-block-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--eu-border-soft);
+  background: var(--eu-surface-2);
+}
+.sink-block-head .eu-inline-meta {
+  flex: 1 1 auto;
+}
+.sink-stage {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 18px 28px;
+  padding: 28px 20px;
+  background: radial-gradient(circle at 50% 45%, rgba(240, 135, 36, 0.04), transparent 70%), var(--eu-bg);
+  overflow: hidden;
+}
+.eu-shell[data-fui] .sink-stage {
+  background: transparent;
+}
+.sink-stage > * {
+  flex: none;
+  min-width: 0;
+}
+.sink-stage[data-sink-align="start"] {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+.sink-stage[data-sink-align="stretch"] {
+  display: block;
+}
+.sink-stage[data-sink-align="stretch"] > * {
+  flex: initial;
+}
+.sink-more {
+  font: 400 12px/1.5 var(--eva-mono), monospace;
+  color: var(--eu-muted);
+  padding: 10px 12px;
+  border-top: 1px solid var(--eu-border-soft);
+}
+.sink-more a {
+  color: var(--eu-accent);
+}
+
+/* tokens */
+.sink-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+  padding: 16px;
+}
+.sink-swatch {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 8px;
+  border: 1.5px solid var(--eu-border-soft);
+  background: var(--eu-surface);
+}
+.sink-swatch i {
+  display: block;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--eu-border);
+}
+.sink-swatch i[data-none] {
+  background: repeating-linear-gradient(-45deg, var(--eu-border-soft) 0 4px, transparent 4px 8px);
+}
+.sink-swatch code {
+  display: block;
+  font: 400 11px/1.3 var(--eva-mono), monospace;
+  color: var(--eu-ink);
+  overflow-wrap: anywhere;
+}
+.sink-swatch span {
+  display: block;
+  font: 400 10.5px/1.3 var(--eva-mono), monospace;
+  color: var(--eu-muted);
+  overflow-wrap: anywhere;
+}
+
+/* type specimens */
+.sink-type {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--eu-border-soft);
+}
+.sink-type:last-child {
+  border-bottom: 0;
+}
+.sink-type code {
+  font: 400 11px/1.4 var(--eva-mono), monospace;
+  color: var(--eu-muted);
+}
+.sink-type div {
+  font-size: 22px;
+  line-height: 1.25;
+  color: var(--eu-ink);
+}
+
+/* the toast demo */
+.sink-toast-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 520px;
+}
+.sink-toast-demo .eu-toast-stack {
+  min-height: 60px;
+}
+
+/* the live A.T. field and waveform blocks fill their stage */
+.sink-canvas {
+  width: 100%;
+  max-width: 620px;
+}
+
+.sink-footer {
+  font: 400 12px/1.6 var(--eva-mono), monospace;
+  color: var(--eu-muted);
+  border-top: 1px solid var(--eu-border-soft);
+  padding-top: 14px;
+}
+.sink-footer a {
+  color: var(--eu-accent);
+}
+
+/* phones: the sidebar folds into a row of links */
+@media (max-width: 980px) {
+  .sink-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sink-nav {
+    position: static;
+    max-height: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 4px;
+    padding: 10px 12px;
+    border-right: 0;
+    border-bottom: 1.5px solid var(--eu-border-soft);
+  }
+  .sink-nav h2 {
+    flex-basis: 100%;
+    margin: 8px 0 2px;
+  }
+  .sink-nav a {
+    border-left: 0;
+    padding: 3px 8px;
+    border: 1.5px solid var(--eu-border-soft);
+  }
+  .sink-main {
+    padding: 16px 12px 60px;
+  }
+  .sink-bar .eu-dash-jp {
+    font-size: 16px;
+  }
+}
+@media (max-width: 640px) {
+  .sink-type {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  /* keep the sticky bar to a single row: the tagline goes, the title shrinks */
+  .sink-bar .eu-dash-unit {
+    display: none;
+  }
+  .sink-bar {
+    padding-block: 8px;
+  }
+}

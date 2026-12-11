@@ -1,0 +1,62 @@
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 05 · Button
+   Components: button. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* 05 · Button */
+.eu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 2px solid var(--eu-accent);
+  background: var(--eu-surface);
+  color: var(--eu-accent);
+  font: 700 13px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 100ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.eu-btn[data-variant="primary"] {
+  background: var(--eu-accent);
+  color: var(--eu-accent-ink);
+  box-shadow: var(--eu-glow);
+}
+.eu-btn[data-variant="nominal"] {
+  border-color: var(--eu-mint);
+  color: var(--eu-mint);
+}
+.eu-btn[data-variant="emergency"] {
+  border-color: var(--eu-alert);
+  background: var(--eu-alert);
+  color: var(--eu-alert-lift);
+  box-shadow: var(--eu-alert-glow);
+}
+.eu-btn[data-variant="monolith"] {
+  border-color: #f4f1ea;
+  background: #050505;
+  color: #f4f1ea;
+  font-family: var(--eva-serif), Georgia, serif;
+}
+.eu-btn:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+.eu-btn:not(:disabled):active {
+  transform: scale(0.97);
+}
+/* Fine-pointer hover states + Focus visible */
+@media (hover: hover) and (pointer: fine) {
+  .eu-btn:not(:disabled):hover {
+    filter: brightness(1.12);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eu-btn {
+    transition: none;
+  }
+}

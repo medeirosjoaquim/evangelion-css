@@ -1,0 +1,82 @@
+<!--
+  EVA-UI · 31 Stat Tile
+  One labelled readout: a key, a large value with its unit and a caption under it. The tone colours the value. Every piece is optional, and it is not tied to any model.
+
+  Paste inside a themed shell:
+
+    <link rel="stylesheet" href="dist/fonts.css">
+    <link rel="stylesheet" href="dist/evangelion.css">
+    <div class="eu-shell" data-theme="amber"> … </div>
+
+  Or import only what this component needs (in this order):
+    css/reset.css
+    css/tokens.css
+    css/base.css
+    css/utilities.css
+    css/blocks/sync.css
+
+  Markup captured from the live docs (React-primitive internals removed; the primitives' popover="manual"
+  toggle is dropped too — show/hide is up to you, the CSS only reads the state attributes).
+  Canvas elements are left empty: the upstream React components draw them in JS.
+-->
+
+<!-- Default -->
+<div class="eu-wrap-row" style="gap:28px">
+  <div class="eu-sync-ro eu-sync-part" data-tone="default">
+    <span class="eu-sync-ro-k">QUEUE DEPTH</span>
+    <span class="eu-sync-ro-v">
+      <b>1,284</b>
+      <small>jobs</small>
+    </span>
+    <span class="eu-sync-ro-sub">KESTREL-04 · INGEST</span>
+  </div>
+  <div class="eu-sync-ro eu-sync-part" data-tone="warn">
+    <span class="eu-sync-ro-k">P99 LATENCY</span>
+    <span class="eu-sync-ro-v">
+      <b>482</b>
+      <small>ms</small>
+    </span>
+    <span class="eu-sync-ro-sub">BUDGET 400 ms</span>
+  </div>
+  <div class="eu-sync-ro eu-sync-part" data-tone="alert">
+    <span class="eu-sync-ro-k">ERROR RATE</span>
+    <span class="eu-sync-ro-v">
+      <b>2.4</b>
+      <small>%</small>
+    </span>
+    <span class="eu-sync-ro-sub">LIMIT 1.0 %</span>
+  </div>
+  <div class="eu-sync-ro eu-sync-part" data-tone="ok">
+    <span class="eu-sync-ro-k">UPTIME</span>
+    <span class="eu-sync-ro-v">
+      <b>99.98</b>
+      <small>%</small>
+    </span>
+  </div>
+</div>
+
+<!-- Bare: value only — A tile with only a value and a unit, no key line or caption. -->
+<div class="eu-sync-ro eu-sync-part" data-tone="default">
+  <span class="eu-sync-ro-v">
+    <b>99.98</b>
+    <small>%</small>
+  </span>
+</div>
+
+<!-- Key and value — label adds the key line above the value. -->
+<div class="eu-sync-ro eu-sync-part" data-tone="default">
+  <span class="eu-sync-ro-k">REPLICAS</span>
+  <span class="eu-sync-ro-v">
+    <b>4/4</b>
+  </span>
+</div>
+
+<!-- Alert, fully labelled — The alert tone colours the value, with a Japanese key, a unit and a caption for the limit. -->
+<div class="eu-sync-ro eu-sync-part" data-tone="alert">
+  <span class="eu-sync-ro-k">ERROR RATE</span>
+  <span class="eu-sync-ro-v">
+    <b>2.4</b>
+    <small>%</small>
+  </span>
+  <span class="eu-sync-ro-sub">LIMIT 1.0 %</span>
+</div>

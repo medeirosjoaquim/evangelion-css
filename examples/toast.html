@@ -1,0 +1,57 @@
+<!--
+  EVA-UI · 39 Toast
+  Dismissible notification banners.
+
+  Paste inside a themed shell:
+
+    <link rel="stylesheet" href="dist/fonts.css">
+    <link rel="stylesheet" href="dist/evangelion.css">
+    <div class="eu-shell" data-theme="amber"> … </div>
+
+  Or import only what this component needs (in this order):
+    css/reset.css
+    css/tokens.css
+    css/base.css
+    css/utilities.css
+    css/components/button.css
+    css/components/toast.css
+
+  Markup captured from the live docs (React-primitive internals removed; the primitives' popover="manual"
+  toggle is dropped too — show/hide is up to you, the CSS only reads the state attributes).
+  Canvas elements are left empty: the upstream React components draw them in JS.
+-->
+
+<!-- Default -->
+<div class="eu-stack-md" style="width:100%;max-width:500px">
+  <div class="eu-wrap-row">
+    <button class="eu-btn" data-variant="nominal" type="button">
+      NOMINAL TELOP
+    </button>
+    <button class="eu-btn" data-variant="primary" type="button">
+      WARNING TELOP
+    </button>
+    <button class="eu-btn" data-variant="emergency" type="button">
+      EMERGENCY TELOP
+    </button>
+  </div>
+  <div class="eu-toast-stack" aria-live="polite" style="min-height:172px">
+    <div class="eu-toast" data-variant="amber">
+      <span class="eu-toast-msg">BLOOD TYPE CONFIRMED: PATTERN BLUE</span>
+      <button type="button" class="eu-toast-x" aria-label="Dismiss notification">×</button>
+    </div>
+  </div>
+</div>
+
+<!-- Open states (portals rendered in place, as upstream does — keep them inside .eu-shell) -->
+<div class="eu-toast" data-variant="mint">
+  <span class="eu-toast-msg">COOLANT FLOOD COMPLETE (96%)</span>
+  <button type="button" class="eu-toast-x" aria-label="Dismiss notification">×</button>
+</div>
+<div class="eu-toast" data-variant="amber">
+  <span class="eu-toast-msg">TARGET CLOSING · RANGE 280M</span>
+  <button type="button" class="eu-toast-x" aria-label="Dismiss notification">×</button>
+</div>
+<div class="eu-toast" data-variant="emergency">
+  <span class="eu-toast-msg">SYNC EXCEEDS 400% · BERSERK</span>
+  <button type="button" class="eu-toast-x" aria-label="Dismiss notification">×</button>
+</div>

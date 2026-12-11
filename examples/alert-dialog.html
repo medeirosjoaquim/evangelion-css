@@ -1,0 +1,49 @@
+<!--
+  EVA-UI · 03 Alert Dialog
+  Confirmation modal for destructive actions.
+
+  Paste inside a themed shell:
+
+    <link rel="stylesheet" href="dist/fonts.css">
+    <link rel="stylesheet" href="dist/evangelion.css">
+    <div class="eu-shell" data-theme="amber"> … </div>
+
+  Or import only what this component needs (in this order):
+    css/reset.css
+    css/tokens.css
+    css/base.css
+    css/utilities.css
+    css/components/button.css
+    css/components/dialog.css
+
+  Markup captured from the live docs (React-primitive internals removed; the primitives' popover="manual"
+  toggle is dropped too — show/hide is up to you, the CSS only reads the state attributes).
+  Canvas elements are left empty: the upstream React components draw them in JS.
+-->
+
+<!-- Default -->
+<div class="eu-stack-md eu-center">
+  <div class="eu-inline-meta">CABLE STATE:
+    <strong class="eu-txt-mint">EXTERNAL UMBILICAL LINKED</strong></div>
+  <button class="eu-btn" data-variant="emergency" id="alert-dialog-hero-1" aria-haspopup="dialog" data-closed="" type="button">
+    SEVER UMBILICAL CABLE
+  </button>
+</div>
+
+<!-- Open states (portals rendered in place, as upstream does — keep them inside .eu-shell) -->
+<div class="eu-dialog-backdrop" role="presentation" data-open=""></div>
+<div class="eu-dialog" data-variant="emergency" role="alertdialog" id="alert-dialog-open-2-1" tabindex="-1" data-open="" aria-labelledby="alert-dialog-open-2-2" aria-modal="true" aria-describedby="alert-dialog-open-2-3">
+  <div class="eu-dialog-hazard" aria-hidden="true"></div>
+  <div class="eu-dialog-inner">
+    <h2 class="eu-dialog-title" id="alert-dialog-open-2-2">CONFIRM UMBILICAL CABLE SEVERANCE?</h2>
+    <p class="eu-dialog-desc" id="alert-dialog-open-2-3">Unit KESTREL-04 will drop immediately to internal battery reserve (05:00 standard / 01:00 max output).</p>
+    <div class="eu-dialog-actions">
+      <button class="eu-btn" data-variant="secondary" type="button">
+        ABORT
+      </button>
+      <button class="eu-btn" data-variant="emergency" type="button">
+        CONFIRM SEVER
+      </button>
+    </div>
+  </div>
+</div>

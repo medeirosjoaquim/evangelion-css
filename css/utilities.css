@@ -1,0 +1,81 @@
+/*   ──────────────────────────────────────────────────────────────────────
+   Utilities — stacks, rows, meta text and control rows
+   Small layout helpers the components and the docs demos are built with.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* ============================================================================
+   24 EVANGELION COMPONENT PRIMITIVES
+   ============================================================================ */
+.eu-stack-xs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.eu-stack-sm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.eu-stack-md {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.eu-center {
+  align-items: center;
+}
+.eu-wrap-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.eu-inline-meta {
+  font: 400 12px/1.3 var(--eva-mono), monospace;
+  color: var(--eu-muted);
+}
+.eu-inline-meta strong {
+  color: var(--eu-accent);
+  font-weight: 400;
+}
+.eu-txt-alert {
+  color: var(--eu-alert) !important;
+}
+.eu-txt-mint {
+  color: var(--eu-mint) !important;
+}
+/* 11 · Harmonics */
+.eu-harmonics-frame {
+  width: 100%;
+  height: 210px;
+  border: 2px solid var(--eu-border);
+  overflow: hidden;
+}
+.eu-ctrl-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+.eu-ctrl-lbl {
+  min-width: 72px;
+  font: 700 12px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.08em;
+  color: var(--eu-accent);
+}
+.eu-ctrl-val {
+  min-width: 40px;
+  text-align: right;
+  font: 400 12px/1 var(--eva-mono), monospace;
+  color: var(--eu-ink);
+  font-variant-numeric: tabular-nums;
+}
+/* ── addition (not in the upstream file) ─────────────────────────────────────
+   .eu-shell fills the viewport (min-height: 100dvh), as the upstream shell does, because
+   upstream is a full-page app. For a panel that should only be as tall as its content: */
+.eu-shell.eu-embed {
+  min-height: 0;
+}

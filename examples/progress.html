@@ -1,0 +1,111 @@
+<!--
+  EVA-UI · 22 Progress
+  How far a task has come: an upload, a migration, a build. Determinate or indeterminate, in four tones. Label, value and box are all optional.
+
+  Paste inside a themed shell:
+
+    <link rel="stylesheet" href="dist/fonts.css">
+    <link rel="stylesheet" href="dist/evangelion.css">
+    <div class="eu-shell" data-theme="amber"> … </div>
+
+  Or import only what this component needs (in this order):
+    css/reset.css
+    css/tokens.css
+    css/base.css
+    css/utilities.css
+    css/components/input.css
+    css/components/life-columns.css
+    css/components/progress.css
+    css/components/segmented-control.css
+    css/components/slider.css
+    css/components/toggle-group.css
+    css/blocks/connectors.css
+    css/blocks/meter.css
+
+  Markup captured from the live docs (React-primitive internals removed; the primitives' popover="manual"
+  toggle is dropped too — show/hide is up to you, the CSS only reads the state attributes).
+  Canvas elements are left empty: the upstream React components draw them in JS.
+-->
+
+<!-- Default -->
+<div class="eu-stack-md" style="width:100%;max-width:480px">
+  <div class="eu-progress eu-mtr eu-life-box eu-mtr-box" data-tone="mint" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62" aria-valuetext="62%" aria-labelledby="progress-hero-1">
+    <div class="eu-prog-head">
+      <span class="eu-field-label" id="progress-hero-1">UPLOAD</span>
+      <span class="eu-ctrl-val eu-mtr-val" aria-hidden="true">62%</span>
+    </div>
+    <div class="eu-prog-track" data-size="md">
+      <div class="eu-prog-fill eu-mtr-fill" style="inset-inline-start:0;width:62%"></div>
+    </div>
+  </div>
+  <div class="eu-ctrl-row">
+    <div aria-label="Progress value" class="eu-slider" role="group">
+      <div class="eu-slider-ctrl" style="touch-action:none">
+        <div class="eu-slider-track" style="position:relative">
+          <div class="eu-slider-fill" style="position:absolute;inset-inline-start:0%;width:62%;top:0;bottom:0"></div>
+          <div class="eu-slider-thumb" style="position:absolute;inset-inline:calc(62% - 50%) calc(50% - 62%);margin-inline:auto;justify-self:center;top:50%;translate:0 -50%"></div>
+        </div>
+      </div>
+    </div>
+    <span class="eu-ctrl-val">62</span>
+  </div>
+  <div class="eu-wrap-row">
+    <div aria-label="Tone" class="eu-seg" role="radiogroup" aria-orientation="horizontal">
+      <button class="eu-seg-item" role="radio" type="button" aria-checked="true" tabindex="0" data-checked="">MINT</button>
+      <button class="eu-seg-item" role="radio" type="button" aria-checked="false" tabindex="-1">AMBER</button>
+      <button class="eu-seg-item" data-tone="alert" role="radio" type="button" aria-checked="false" tabindex="-1">RED</button>
+      <button class="eu-seg-item" role="radio" type="button" aria-checked="false" tabindex="-1">GREY</button>
+    </div>
+    <button class="eu-toggle" type="button" aria-pressed="true" data-pressed="">LABEL</button>
+    <button class="eu-toggle" type="button" aria-pressed="true" data-pressed="">VALUE</button>
+    <button class="eu-toggle" type="button" aria-pressed="true" data-pressed="">BOX</button>
+    <button class="eu-toggle" type="button" aria-pressed="false">INDETERMINATE</button>
+  </div>
+</div>
+
+<!-- Bare — A determinate progress bar needs only a value and an accessible name. -->
+<div style="width:100%;max-width:360px">
+  <div aria-label="Upload" class="eu-progress eu-mtr" data-tone="mint" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40" aria-valuetext="40%">
+    <div class="eu-prog-track" data-size="md">
+      <div class="eu-prog-fill eu-mtr-fill" style="inset-inline-start:0;width:40%"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Indeterminate, small — indeterminate sweeps a bar of unknown length, and the sm size shrinks it. -->
+<div style="width:100%;max-width:360px">
+  <div class="eu-progress eu-mtr" data-tone="mint" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-labelledby="progress-ex1-1" data-indeterminate="">
+    <div class="eu-prog-head">
+      <span class="eu-field-label" id="progress-ex1-1" data-indeterminate="">SYNCING</span>
+    </div>
+    <div class="eu-prog-track" data-size="sm" data-indeterminate="">
+      <div class="eu-prog-fill eu-mtr-fill" data-indeterminate=""></div>
+    </div>
+  </div>
+</div>
+
+<!-- Custom readout — formatValue rewrites the readout, here as a count of files out of 12. -->
+<div style="width:100%;max-width:360px">
+  <div class="eu-progress eu-mtr" data-tone="amber" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="3" aria-valuetext="3 OF 12" aria-labelledby="progress-ex2-1">
+    <div class="eu-prog-head">
+      <span class="eu-field-label" id="progress-ex2-1">FILES</span>
+      <span class="eu-ctrl-val eu-mtr-val" aria-hidden="true">3 OF 12</span>
+    </div>
+    <div class="eu-prog-track" data-size="md">
+      <div class="eu-prog-fill eu-mtr-fill" style="inset-inline-start:0;width:25%"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Fully dressed — A label, a readout, a large size and the frame box together. -->
+<div style="width:100%;max-width:360px">
+  <div class="eu-progress eu-mtr eu-life-box eu-mtr-box" data-tone="mint" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="78" aria-valuetext="78%" aria-labelledby="progress-ex3-1">
+    <div class="eu-prog-head">
+      <span class="eu-field-label" id="progress-ex3-1">KESTREL-04 // UPLOAD</span>
+      <span class="eu-ctrl-val eu-mtr-val" aria-hidden="true">78%</span>
+    </div>
+    <div class="eu-prog-track" data-size="lg">
+      <div class="eu-prog-fill eu-mtr-fill" style="inset-inline-start:0;width:78%"></div>
+    </div>
+  </div>
+</div>

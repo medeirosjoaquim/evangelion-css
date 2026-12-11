@@ -1,0 +1,155 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   EVA-UI · reset.css — a preflight scoped to .eu-shell
+   ─────────────────────────────────────────────────────────────────────────────
+   The components were authored on top of Tailwind v4's preflight (box-sizing,
+   zero margins, bare buttons, block-level SVG/canvas…). Outside such an app
+   they would drift, so this file reproduces exactly those assumptions — and
+   nothing else — for the shell's subtree only. Nothing outside .eu-shell is
+   touched.
+
+   Load order: first, before tokens.css. Every rule here has a specificity of
+   (0,1,0) (the .eu-shell class; the :where() lists add nothing), so any rule
+   in css/components, css/themes or your own class-based styles that follows
+   wins over it, while bare element styles from a host stylesheet do not leak
+   in. Delete this file if your project already ships an equivalent preflight.
+
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────────── */
+
+/* the universal part */
+:where(.eu-shell),
+.eu-shell :where(*),
+.eu-shell :where(*)::before,
+.eu-shell :where(*)::after {
+  box-sizing: border-box;
+  border: 0 solid;
+  margin: 0;
+  padding: 0;
+}
+
+/* root-level text settings Tailwind puts on <html> */
+.eu-shell {
+  -webkit-text-size-adjust: 100%;
+  tab-size: 4;
+}
+
+/* elements */
+.eu-shell :where(abbr[title]) {
+  text-decoration: underline dotted;
+}
+
+.eu-shell :where(h1, h2, h3, h4, h5, h6) {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.eu-shell :where(a) {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+.eu-shell :where(b, strong) {
+  font-weight: bolder;
+}
+
+.eu-shell :where(code, kbd, samp, pre) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-feature-settings: inherit;
+  font-variation-settings: inherit;
+  font-size: 1em;
+}
+
+.eu-shell :where(small) {
+  font-size: 80%;
+}
+
+.eu-shell :where(sub, sup) {
+  vertical-align: baseline;
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+}
+
+.eu-shell :where(sub) {
+  bottom: -0.25em;
+}
+
+.eu-shell :where(sup) {
+  top: -0.5em;
+}
+
+.eu-shell :where(table) {
+  text-indent: 0;
+  border-color: inherit;
+  border-collapse: collapse;
+}
+
+.eu-shell :where(progress) {
+  vertical-align: baseline;
+}
+
+.eu-shell :where(summary) {
+  display: list-item;
+}
+
+.eu-shell :where(ol, ul, menu) {
+  list-style: none;
+}
+
+.eu-shell :where(img, svg, video, canvas, audio, iframe, embed, object) {
+  vertical-align: middle;
+  display: block;
+}
+
+.eu-shell :where(img, video) {
+  max-width: 100%;
+  height: auto;
+}
+
+/* form controls: inherit type, drop the platform chrome */
+.eu-shell :where(button, input, select, optgroup, textarea) {
+  font: inherit;
+  font-feature-settings: inherit;
+  font-variation-settings: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  opacity: 1;
+  background-color: transparent;
+  border-radius: 0;
+}
+
+.eu-shell :where(select:is([multiple], [size])) optgroup {
+  font-weight: bolder;
+}
+
+.eu-shell :where(select:is([multiple], [size])) optgroup option {
+  padding-inline-start: 20px;
+}
+
+.eu-shell :where(textarea) {
+  resize: vertical;
+}
+
+.eu-shell :where(button, input:where([type="button"], [type="reset"], [type="submit"])) {
+  appearance: button;
+}
+
+.eu-shell :where(:-moz-ui-invalid) {
+  box-shadow: none;
+}
+
+.eu-shell :where(input, textarea)::placeholder {
+  opacity: 1;
+  color: currentColor;
+}
+
+@supports (color: color-mix(in lab, red, red)) {
+  .eu-shell :where(input, textarea)::placeholder {
+    color: color-mix(in oklab, currentColor 50%, transparent);
+  }
+}
+
+/* a hidden element stays hidden even if a component sets display */
+.eu-shell :where([hidden]:not([hidden="until-found"])) {
+  display: none !important;
+}

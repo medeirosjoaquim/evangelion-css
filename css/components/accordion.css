@@ -1,0 +1,71 @@
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 01 · Accordion
+   Components: accordion. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* 01 · Accordion */
+.eu-accordion {
+  width: 100%;
+  max-width: 540px;
+  border: 2px solid var(--eu-border);
+  background: var(--eu-surface);
+}
+.eu-acc-item {
+  border-bottom: 1px solid var(--eu-border-soft);
+}
+.eu-acc-item:last-child {
+  border-bottom: 0;
+}
+.eu-acc-header {
+  margin: 0;
+}
+.eu-acc-trigger {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 28px 1fr auto 16px;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 0;
+  background: transparent;
+  color: var(--eu-ink);
+  font: 700 16px/1.1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+}
+.eu-acc-num {
+  font: 400 12px/1 var(--eva-mono), monospace;
+  color: var(--eu-accent);
+}
+.eu-acc-jp {
+  font: 800 15px/1 var(--eva-mincho), serif;
+  color: var(--eu-accent);
+  transform: scaleX(0.78);
+  transform-origin: right center;
+}
+.eu-acc-chevron {
+  color: var(--eu-accent);
+  font-size: 13px;
+  transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.eu-acc-trigger[aria-expanded="true"] {
+  background: var(--eu-surface-2);
+  color: var(--eu-accent);
+}
+.eu-acc-trigger[aria-expanded="true"] .eu-acc-chevron {
+  transform: rotate(90deg);
+}
+.eu-acc-panel {
+  padding: 12px 14px 14px 52px;
+  font: 400 12.5px/1.55 var(--eva-mono), monospace;
+  color: var(--eu-muted);
+  border-top: 1px solid var(--eu-border-soft);
+}
+@media (prefers-reduced-motion: reduce) {
+  .eu-acc-chevron {
+    transition: none;
+  }
+}

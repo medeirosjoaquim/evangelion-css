@@ -1,0 +1,53 @@
+<!--
+  EVA-UI · 16 Dialog
+  Modal dialog window.
+
+  Paste inside a themed shell:
+
+    <link rel="stylesheet" href="dist/fonts.css">
+    <link rel="stylesheet" href="dist/evangelion.css">
+    <div class="eu-shell" data-theme="amber"> … </div>
+
+  Or import only what this component needs (in this order):
+    css/reset.css
+    css/tokens.css
+    css/base.css
+    css/utilities.css
+    css/components/button.css
+    css/components/dialog.css
+    css/components/input.css
+
+  Markup captured from the live docs (React-primitive internals removed; the primitives' popover="manual"
+  toggle is dropped too — show/hide is up to you, the CSS only reads the state attributes).
+  Canvas elements are left empty: the upstream React components draw them in JS.
+-->
+
+<!-- Default -->
+<div class="eu-stack-md eu-center">
+  <div class="eu-inline-meta">ACTIVE DESIGNATION:
+    <strong>KESTREL-04</strong></div>
+  <button class="eu-btn" data-variant="primary" id="dialog-hero-1" aria-haspopup="dialog" data-closed="" type="button">
+    OPEN PLUG CONFIG
+  </button>
+</div>
+
+<!-- Open states (portals rendered in place, as upstream does — keep them inside .eu-shell) -->
+<div class="eu-dialog-backdrop" role="presentation" data-open=""></div>
+<div class="eu-dialog" role="dialog" id="dialog-open-2-1" tabindex="-1" data-open="" aria-labelledby="dialog-open-2-2" aria-modal="true" aria-describedby="dialog-open-2-3">
+  <div class="eu-dialog-inner">
+    <h2 class="eu-dialog-title" id="dialog-open-2-2">ENTRY PLUG CONFIGURATION</h2>
+    <p class="eu-dialog-desc" id="dialog-open-2-3">Update unit callsign and neural dampening offset before launch confirmation.</p>
+    <div class="eu-stack-sm" style="margin-bottom: 18px">
+      <label class="eu-field-label" for="eva-dlg-unit">UNIT DESIGNATION</label>
+      <input id="eva-dlg-unit" class="eu-input" value="KESTREL-04">
+    </div>
+    <div class="eu-dialog-actions">
+      <button class="eu-btn" data-variant="secondary" type="button">
+        CLOSE
+      </button>
+      <button class="eu-btn" data-variant="primary" type="button">
+        COMMIT
+      </button>
+    </div>
+  </div>
+</div>

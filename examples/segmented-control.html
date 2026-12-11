@@ -1,0 +1,44 @@
+<!--
+  EVA-UI · 27 Segmented Control
+  Segmented mode switch.
+
+  Paste inside a themed shell:
+
+    <link rel="stylesheet" href="dist/fonts.css">
+    <link rel="stylesheet" href="dist/evangelion.css">
+    <div class="eu-shell" data-theme="amber"> … </div>
+
+  Or import only what this component needs (in this order):
+    css/reset.css
+    css/tokens.css
+    css/base.css
+    css/utilities.css
+    css/components/input.css
+    css/components/segmented-control.css
+    css/blocks/connectors.css
+
+  Markup captured from the live docs (React-primitive internals removed; the primitives' popover="manual"
+  toggle is dropped too — show/hide is up to you, the CSS only reads the state attributes).
+  Canvas elements are left empty: the upstream React components draw them in JS.
+-->
+
+<!-- Default -->
+<div class="eu-stack-md eu-center">
+  <div class="eu-stack-xs eu-center">
+    <span class="eu-field-label">ALERT CONDITION</span>
+    <div aria-label="Alert condition" class="eu-seg" role="radiogroup" aria-orientation="horizontal">
+      <button class="eu-seg-item" data-tone="mint" role="radio" type="button" aria-checked="false" tabindex="-1">STANDBY</button>
+      <button class="eu-seg-item" role="radio" type="button" aria-checked="false" tabindex="-1">PATTERN BLUE</button>
+      <button class="eu-seg-item" data-tone="alert" role="radio" type="button" aria-checked="true" tabindex="0" data-checked="">CRITICAL</button>
+      <button class="eu-seg-item" data-tone="alert" role="radio" type="button" aria-checked="false" tabindex="-1">BERSERK 400%</button>
+    </div>
+  </div>
+  <div class="eu-stack-xs eu-center">
+    <span class="eu-field-label">TRIAD CONSENSUS ORDER</span>
+    <div aria-label="Triad consensus order" class="eu-seg" role="radiogroup" aria-orientation="horizontal">
+      <button class="eu-seg-item" role="radio" type="button" aria-checked="true" tabindex="0" data-checked="">LOCK</button>
+      <button class="eu-seg-item" role="radio" type="button" aria-checked="false" tabindex="-1">RELEASE</button>
+      <button class="eu-seg-item" data-tone="alert" role="radio" type="button" aria-checked="false" tabindex="-1">PURGE</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,275 @@
+<!--
+  EVA-UI · 24 Level Bars
+  Several levels side by side as segmented columns, with an optional threshold line. Columns below the threshold turn red.
+
+  Paste inside a themed shell:
+
+    <link rel="stylesheet" href="dist/fonts.css">
+    <link rel="stylesheet" href="dist/evangelion.css">
+    <div class="eu-shell" data-theme="amber"> … </div>
+
+  Or import only what this component needs (in this order):
+    css/reset.css
+    css/tokens.css
+    css/base.css
+    css/utilities.css
+    css/components/life-columns.css
+    css/components/slider.css
+    css/components/toggle-group.css
+    css/blocks/meter.css
+
+  Markup captured from the live docs (React-primitive internals removed; the primitives' popover="manual"
+  toggle is dropped too — show/hide is up to you, the CSS only reads the state attributes).
+  Canvas elements are left empty: the upstream React components draw them in JS.
+-->
+
+<!-- Default -->
+<div class="eu-stack-md" style="width:100%;max-width:480px">
+  <div role="group" aria-label="KESTREL-04 // FREE SPACE" class="eu-mtr eu-mtr-lb eu-life-box eu-mtr-box">
+    <div class="eu-life-head" aria-hidden="true">
+      <span>KESTREL-04 // FREE SPACE</span>
+      <span class="eu-txt-alert">MIN 55%</span>
+    </div>
+    <div class="eu-mtr-lb-plot">
+      <div class="eu-safety-line" style="bottom:55.000%" aria-hidden="true"></div>
+      <div role="meter" aria-label="DISK 1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="86" aria-valuetext="86%" class="eu-life-segs">
+        <span class="eu-life-seg" data-lit="false" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+      </div>
+      <div role="meter" aria-label="DISK 2" aria-valuemin="0" aria-valuemax="100" aria-valuenow="34" aria-valuetext="34%, below threshold" class="eu-life-segs">
+        <span class="eu-life-seg" data-lit="false" data-bad="true"></span>
+        <span class="eu-life-seg" data-lit="false" data-bad="true"></span>
+        <span class="eu-life-seg" data-lit="false" data-bad="true"></span>
+        <span class="eu-life-seg" data-lit="false" data-bad="true"></span>
+        <span class="eu-life-seg" data-lit="false" data-bad="true"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="true"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="true"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="true"></span>
+      </div>
+      <div role="meter" aria-label="DISK 3" aria-valuemin="0" aria-valuemax="100" aria-valuenow="44" aria-valuetext="44%, below threshold" class="eu-life-segs">
+        <span class="eu-life-seg" data-lit="false" data-bad="true"></span>
+        <span class="eu-life-seg" data-lit="false" data-bad="true"></span>
+        <span class="eu-life-seg" data-lit="false" data-bad="true"></span>
+        <span class="eu-life-seg" data-lit="false" data-bad="true"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="true"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="true"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="true"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="true"></span>
+      </div>
+      <div role="meter" aria-label="DISK 4" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" aria-valuetext="72%" class="eu-life-segs">
+        <span class="eu-life-seg" data-lit="false" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="false" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+      </div>
+      <div role="meter" aria-label="DISK 5" aria-valuemin="0" aria-valuemax="100" aria-valuenow="92" aria-valuetext="92%" class="eu-life-segs">
+        <span class="eu-life-seg" data-lit="false" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+      </div>
+    </div>
+    <div class="eu-mtr-lb-labels" aria-hidden="true">
+      <span class="eu-life-lbl" data-bad="false">DISK 1</span>
+      <span class="eu-life-lbl" data-bad="true">DISK 2</span>
+      <span class="eu-life-lbl" data-bad="true">DISK 3</span>
+      <span class="eu-life-lbl" data-bad="false">DISK 4</span>
+      <span class="eu-life-lbl" data-bad="false">DISK 5</span>
+    </div>
+  </div>
+  <div class="eu-ctrl-row">
+    <div aria-label="Threshold" class="eu-slider" role="group">
+      <div class="eu-slider-ctrl" style="touch-action:none">
+        <div class="eu-slider-track" style="position:relative">
+          <div class="eu-slider-fill" style="position:absolute;inset-inline-start:0%;width:55%;top:0;bottom:0"></div>
+          <div class="eu-slider-thumb" style="position:absolute;inset-inline:calc(55% - 50%) calc(50% - 55%);margin-inline:auto;justify-self:center;top:50%;translate:0 -50%"></div>
+        </div>
+      </div>
+    </div>
+    <span class="eu-ctrl-val">55</span>
+  </div>
+  <div class="eu-wrap-row">
+    <button class="eu-toggle" type="button" aria-pressed="true" data-pressed="">LINE</button>
+    <button class="eu-toggle" type="button" aria-pressed="true" data-pressed="">LABELS</button>
+    <button class="eu-toggle" type="button" aria-pressed="true" data-pressed="">HEADING</button>
+    <button class="eu-toggle" type="button" aria-pressed="true" data-pressed="">BOX</button>
+  </div>
+</div>
+
+<!-- Bare — Four columns with only values and an accessible name. -->
+<div style="width:100%;max-width:240px">
+  <div role="group" aria-label="Queue depth" class="eu-mtr eu-mtr-lb">
+    <div class="eu-mtr-lb-plot">
+      <div role="meter" aria-label="q1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70" aria-valuetext="70%" class="eu-life-segs">
+        <span class="eu-life-seg" data-lit="false" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="false" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+      </div>
+      <div role="meter" aria-label="q2" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45" aria-valuetext="45%" class="eu-life-segs">
+        <span class="eu-life-seg" data-lit="false" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="false" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="false" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="false" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+      </div>
+      <div role="meter" aria-label="q3" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90" aria-valuetext="90%" class="eu-life-segs">
+        <span class="eu-life-seg" data-lit="false" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+      </div>
+      <div role="meter" aria-label="q4" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20" aria-valuetext="20%" class="eu-life-segs">
+        <span class="eu-life-seg" data-lit="false" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="false" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="false" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="false" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="false" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="false" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Threshold without the line, custom tones — threshold turns low columns red without a line, and tone overrides a single column. -->
+<div style="width:100%;max-width:320px">
+  <div role="group" class="eu-mtr eu-mtr-lb">
+    <div class="eu-mtr-lb-plot">
+      <div role="meter" aria-label="NORTH" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80" aria-valuetext="80%" class="eu-life-segs">
+        <span class="eu-life-seg" data-lit="false" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+      </div>
+      <div role="meter" aria-label="EAST" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52" aria-valuetext="52%" class="eu-life-segs" data-tone="amber">
+        <span class="eu-life-seg" data-lit="false" data-bad="false" data-tone="amber"></span>
+        <span class="eu-life-seg" data-lit="false" data-bad="false" data-tone="amber"></span>
+        <span class="eu-life-seg" data-lit="false" data-bad="false" data-tone="amber"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false" data-tone="amber"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false" data-tone="amber"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false" data-tone="amber"></span>
+      </div>
+      <div role="meter" aria-label="SOUTH" aria-valuemin="0" aria-valuemax="100" aria-valuenow="30" aria-valuetext="30%, below threshold" class="eu-life-segs">
+        <span class="eu-life-seg" data-lit="false" data-bad="true"></span>
+        <span class="eu-life-seg" data-lit="false" data-bad="true"></span>
+        <span class="eu-life-seg" data-lit="false" data-bad="true"></span>
+        <span class="eu-life-seg" data-lit="false" data-bad="true"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="true"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="true"></span>
+      </div>
+      <div role="meter" aria-label="WEST" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64" aria-valuetext="64%" class="eu-life-segs" data-tone="grey">
+        <span class="eu-life-seg" data-lit="false" data-bad="false" data-tone="grey"></span>
+        <span class="eu-life-seg" data-lit="false" data-bad="false" data-tone="grey"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false" data-tone="grey"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false" data-tone="grey"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false" data-tone="grey"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false" data-tone="grey"></span>
+      </div>
+    </div>
+    <div class="eu-mtr-lb-labels" aria-hidden="true">
+      <span class="eu-life-lbl" data-bad="false">NORTH</span>
+      <span class="eu-life-lbl" data-bad="false" data-tone="amber">EAST</span>
+      <span class="eu-life-lbl" data-bad="true">SOUTH</span>
+      <span class="eu-life-lbl" data-bad="false" data-tone="grey">WEST</span>
+    </div>
+  </div>
+</div>
+
+<!-- Fully dressed — A heading, a threshold line with its label, and the frame box around five disks. -->
+<div style="width:100%;max-width:360px">
+  <div role="group" aria-label="KESTREL-04 // FREE SPACE" class="eu-mtr eu-mtr-lb eu-life-box eu-mtr-box">
+    <div class="eu-life-head" aria-hidden="true">
+      <span>KESTREL-04 // FREE SPACE</span>
+      <span class="eu-txt-alert">MIN 55%</span>
+    </div>
+    <div class="eu-mtr-lb-plot">
+      <div class="eu-safety-line" style="bottom:55.000%" aria-hidden="true"></div>
+      <div role="meter" aria-label="DISK 1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="86" aria-valuetext="86%" class="eu-life-segs">
+        <span class="eu-life-seg" data-lit="false" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+      </div>
+      <div role="meter" aria-label="DISK 2" aria-valuemin="0" aria-valuemax="100" aria-valuenow="34" aria-valuetext="34%, below threshold" class="eu-life-segs">
+        <span class="eu-life-seg" data-lit="false" data-bad="true"></span>
+        <span class="eu-life-seg" data-lit="false" data-bad="true"></span>
+        <span class="eu-life-seg" data-lit="false" data-bad="true"></span>
+        <span class="eu-life-seg" data-lit="false" data-bad="true"></span>
+        <span class="eu-life-seg" data-lit="false" data-bad="true"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="true"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="true"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="true"></span>
+      </div>
+      <div role="meter" aria-label="DISK 3" aria-valuemin="0" aria-valuemax="100" aria-valuenow="44" aria-valuetext="44%, below threshold" class="eu-life-segs">
+        <span class="eu-life-seg" data-lit="false" data-bad="true"></span>
+        <span class="eu-life-seg" data-lit="false" data-bad="true"></span>
+        <span class="eu-life-seg" data-lit="false" data-bad="true"></span>
+        <span class="eu-life-seg" data-lit="false" data-bad="true"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="true"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="true"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="true"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="true"></span>
+      </div>
+      <div role="meter" aria-label="DISK 4" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" aria-valuetext="72%" class="eu-life-segs">
+        <span class="eu-life-seg" data-lit="false" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="false" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+      </div>
+      <div role="meter" aria-label="DISK 5" aria-valuemin="0" aria-valuemax="100" aria-valuenow="92" aria-valuetext="92%" class="eu-life-segs">
+        <span class="eu-life-seg" data-lit="false" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+        <span class="eu-life-seg" data-lit="true" data-bad="false"></span>
+      </div>
+    </div>
+    <div class="eu-mtr-lb-labels" aria-hidden="true">
+      <span class="eu-life-lbl" data-bad="false">DISK 1</span>
+      <span class="eu-life-lbl" data-bad="true">DISK 2</span>
+      <span class="eu-life-lbl" data-bad="true">DISK 3</span>
+      <span class="eu-life-lbl" data-bad="false">DISK 4</span>
+      <span class="eu-life-lbl" data-bad="false">DISK 5</span>
+    </div>
+  </div>
+</div>

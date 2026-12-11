@@ -1,0 +1,41 @@
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 18 · Slider
+   Components: slider. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* 18 · Slider */
+.eu-slider {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+}
+.eu-slider-ctrl {
+  width: 100%;
+  padding: 8px 0;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.eu-slider-track {
+  position: relative;
+  width: 100%;
+  height: 5px;
+  background: var(--eu-border-soft);
+}
+.eu-slider-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--eu-accent);
+  box-shadow: var(--eu-glow);
+}
+.eu-slider-thumb {
+  position: absolute;
+  top: 50%;
+  width: 11px;
+  height: 18px;
+  transform: translate(-50%, -50%);
+  background: var(--eu-ink);
+  border: 2px solid var(--eu-accent);
+  cursor: ew-resize;
+}

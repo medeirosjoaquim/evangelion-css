@@ -1,0 +1,86 @@
+{
+  "newsreader-200-800-italic-latin.woff2": {
+    "family": "Newsreader",
+    "style": "italic",
+    "weight": "200 800",
+    "stretch": "",
+    "sha256": "19a83cc7ce02aab990c0f5fb8bd8f12f2f8e4f56430d5a3459521cabd852a51c"
+  },
+  "newsreader-200-800-latin.woff2": {
+    "family": "Newsreader",
+    "style": "normal",
+    "weight": "200 800",
+    "stretch": "",
+    "sha256": "2a69ec1c0fb79a464de0e19957cdb3a65b5f626d85fffd164f9de557d3a64878"
+  },
+  "shippori-mincho-b1-800-subset.woff2": {
+    "family": "mincho",
+    "style": "normal",
+    "weight": "800",
+    "stretch": "",
+    "sha256": "cdcd168ba5a14513166247464e66b57f9faac70563150880d92316bae60f471f"
+  },
+  "barlow-condensed-500-latin.woff2": {
+    "family": "Barlow Condensed",
+    "style": "normal",
+    "weight": "500",
+    "stretch": "",
+    "sha256": "31ff5e6e96a096fde4d78bc838719e69b093db2d0b062b96e423c065a6d1b2b1"
+  },
+  "barlow-condensed-700-latin.woff2": {
+    "family": "Barlow Condensed",
+    "style": "normal",
+    "weight": "700",
+    "stretch": "",
+    "sha256": "e3e520cb7468f2efd60bc2ce96694567c3312f4ef414fffbe605e3ad146b24e6"
+  },
+  "league-gothic-400-latin.woff2": {
+    "family": "League Gothic",
+    "style": "normal",
+    "weight": "400",
+    "stretch": "100%",
+    "sha256": "de6db2df2237534ae778f3190ba54de0adfc498bdf603cf7c4452ddff62c5390"
+  },
+  "share-tech-mono-400-latin.woff2": {
+    "family": "Share Tech Mono",
+    "style": "normal",
+    "weight": "400",
+    "stretch": "",
+    "sha256": "73b87eb7b02dfec4cb1ddfabad6e625d9c77b3c81015064420de88d8dd04816c"
+  },
+  "archivo-100-900-latin.woff2": {
+    "family": "Archivo",
+    "style": "normal",
+    "weight": "100 900",
+    "stretch": "62% 125%",
+    "sha256": "4c98b9d490d1698ec95f2ff17a6c7d0e72691864c0c5d7bc2a2c161b45afe5ad"
+  },
+  "courier-prime-400-latin.woff2": {
+    "family": "Courier Prime",
+    "style": "normal",
+    "weight": "400",
+    "stretch": "",
+    "sha256": "21bf7ff8d9e067443a3fe0832ee8e4364faee9ace1fb0ec3e625cd09d231802f"
+  },
+  "courier-prime-700-latin.woff2": {
+    "family": "Courier Prime",
+    "style": "normal",
+    "weight": "700",
+    "stretch": "",
+    "sha256": "06622415713b4150c18f4489db7c8850300d9f3e55051fc78ed33dca88c5ff08"
+  },
+  "geist-100-900-latin.woff2": {
+    "family": "Geist",
+    "style": "normal",
+    "weight": "100 900",
+    "stretch": "",
+    "sha256": "9b6f5ff45b278c744b5f379a2c4ecbaf858a842b8eaf82ac8d21b699ca16c608"
+  },
+  "geist-mono-100-900-latin.woff2": {
+    "family": "Geist Mono",
+    "style": "normal",
+    "weight": "100 900",
+    "stretch": "",
+    "sha256": "5f3d6ad60f29d6cb708414ec6887163d63bf197377ef5417d2483ff31ace6c3b"
+  }
+}

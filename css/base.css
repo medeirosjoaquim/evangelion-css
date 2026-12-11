@@ -1,0 +1,96 @@
+/*   ──────────────────────────────────────────────────────────────────────
+   Base — the shell, full-page mode, selection, focus ring and micro-interactions
+   Load after css/reset.css and css/tokens.css, before any component.
+   The body:has(.eva-root) rules are full-page mode: they only apply if you opt in by wrapping
+   your page in <div class="eva-root">. For an embedded panel, use .eu-shell on its own.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+body:has(.eva-root) {
+  background-color: #060405;
+  color: #f4e8dc;
+  overflow-x: hidden;
+}
+body:has(.eva-root) ::selection {
+  background-color: #f08724;
+  color: #060405;
+  text-shadow: none;
+}
+.eu-shell ::selection {
+  background-color: var(--eu-accent);
+  color: var(--eu-accent-ink);
+  text-shadow: none;
+}
+.eva-root {
+  min-height: 100dvh;
+  width: 100%;
+  background: #060405;
+  color: #f4e8dc;
+  font-family: var(--eva-telop), "Barlow Condensed", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+/* ============================================================================
+   FOUR AUTHENTIC EVANGELION THEMES
+   1. amber      — MAGI Amber (#f08724 + #5ee39b + #e31c18 on #060405 void)
+   2. red        — Emergency Red (#ff2218 + #4a0700 lifted ink on #050203)
+   3. episode-bw — Episode Title Card B&W (Fonts In Use #28760 stark monochrome)
+   4. sound-only — Monolith Obsidian (outlined numerals + stark white rules)
+   ============================================================================ */
+.eu-shell {
+  min-height: 100dvh;
+  background: var(--eu-bg);
+  color: var(--eu-ink);
+  display: flex;
+  flex-direction: column;
+}
+.eu-shell button:focus-visible,
+.eu-shell a:focus-visible,
+.eu-shell input:focus-visible,
+.eu-shell textarea:focus-visible,
+.eu-shell [tabindex="0"]:focus-visible {
+  outline: 2px solid var(--eu-ink);
+  outline-offset: 2px;
+}
+/* ============================================================================
+   MICRO-INTERACTIONS
+   Anything pressable answers the press at once: a 120 ms colour ease on
+   hover and a slight scale on press (scale, not transform, so it composes
+   with any transform a control already has). Wide rows press less than
+   small controls. No 300 ms tap delay and no grey tap flash on phones.
+   ============================================================================ */
+.eu-shell :is(button, [role="button"], [role="tab"], [role="radio"], [role="switch"], [role="checkbox"], label) {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.eu-shell :is(.eu-seg-item, .eu-crumb-btn, .eu-cd-power-box, .eu-cd-lamp, .eu-tab, .eu-toggle, .eu-acc-trigger, .eu-select-trigger, .eu-check-box, .eu-switch) {
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease,
+    scale 120ms var(--eu-ease-out);
+}
+.eu-shell :is(.eu-seg-item, .eu-crumb-btn, .eu-cd-power-box, .eu-cd-lamp, .eu-tab, .eu-toggle, .eu-select-trigger, .eu-check-box, .eu-switch):not(:disabled, [data-disabled]):active {
+  scale: 0.97;
+}
+.eu-shell .eu-acc-trigger:not(:disabled, [data-disabled]):active {
+  scale: 0.99;
+}
+/* reduced motion keeps the colour fades and drops the press movement */
+@media (prefers-reduced-motion: reduce) {
+  .eu-shell :is(button, [role="button"], [role="tab"]):active {
+    scale: none;
+  }
+}
+/* ── addition (not in the upstream file) ─────────────────────────────────────
+   Upstream fills a few grid cells with a kanji sub-label (.eu-acc-jp, .eu-toast-jp). The slots
+   are optional: these rules keep the remaining cells in their columns when they are left out.
+   They match only the slot-less markup, so with the slot present nothing changes at all. */
+.eu-acc-trigger > .eu-acc-chevron:nth-child(3) {   /* number, title, chevron */
+  grid-column: 4;
+}
+.eu-toast > .eu-toast-msg:nth-child(1) {              /* message, dismiss */
+  grid-column: 2;
+}
+.eu-toast > .eu-toast-x:nth-child(2) {
+  grid-column: 3;
+}

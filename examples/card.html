@@ -1,0 +1,44 @@
+<!--
+  EVA-UI · 11 Card
+  Episode title, monolith, and vote cards.
+
+  Paste inside a themed shell:
+
+    <link rel="stylesheet" href="dist/fonts.css">
+    <link rel="stylesheet" href="dist/evangelion.css">
+    <div class="eu-shell" data-theme="amber"> … </div>
+
+  Or import only what this component needs (in this order):
+    css/reset.css
+    css/tokens.css
+    css/base.css
+    css/utilities.css
+    css/components/card.css
+    css/layouts/dashboard.css
+
+  Markup captured from the live docs (React-primitive internals removed; the primitives' popover="manual"
+  toggle is dropped too — show/hide is up to you, the CSS only reads the state attributes).
+  Canvas elements are left empty: the upstream React components draw them in JS.
+-->
+
+<!-- Default -->
+<div class="eu-card-grid">
+  <article class="eu-episode-card">
+    <div class="eu-ep-kicker">EPISODE: 01</div>
+    <div class="eu-ep-jp">
+      <span>ANGEL</span>
+      <span>ATTACK</span>
+    </div>
+    <div class="eu-ep-sub">ANGEL ATTACK // MATISSE EB 800</div>
+  </article>
+  <article class="eu-monolith-card">
+    <div class="eu-mono-top">COUNCIL // 01</div>
+    <div class="eu-mono-num" aria-hidden="true">01</div>
+    <div class="eu-mono-label">SOUND ONLY</div>
+  </article>
+  <article class="eu-chamber-card" data-vote="approved" role="button" tabindex="0">
+    <div class="eu-chamber-code">NODE-02 · CLICK TO CYCLE</div>
+    <div class="eu-chamber-name">CORTEX·2</div>
+    <div class="eu-chamber-verdict">APPROVED</div>
+  </article>
+</div>

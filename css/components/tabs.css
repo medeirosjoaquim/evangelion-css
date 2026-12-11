@@ -1,0 +1,37 @@
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 20 · Tabs
+   Components: tabs. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* 20 · Tabs */
+.eu-tabs {
+  border: 1.5px solid var(--eu-border);
+  background: var(--eu-surface);
+}
+.eu-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 1.5px solid var(--eu-border);
+  background: var(--eu-surface-2);
+}
+.eu-tab {
+  padding: 8px 12px;
+  border: 0;
+  border-right: 1px solid var(--eu-border-soft);
+  background: transparent;
+  color: var(--eu-muted);
+  font: 700 13px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+.eu-tab[data-selected],
+.eu-tab[aria-selected="true"] {
+  background: var(--eu-accent);
+  color: var(--eu-accent-ink);
+}
+.eu-tabpanel {
+  padding: 16px;
+  font: 400 12.5px/1.6 var(--eva-mono), monospace;
+  color: var(--eu-ink);
+}

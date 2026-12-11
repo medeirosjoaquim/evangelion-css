@@ -1,0 +1,46 @@
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 08 · Collapsible
+   Components: collapsible. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* 08 · Collapsible */
+.eu-collapsible {
+  width: 100%;
+  max-width: 460px;
+  border: 2px solid var(--eu-border);
+  background: var(--eu-surface);
+}
+.eu-coll-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+}
+.eu-coll-jp {
+  font: 800 12px/1 var(--eva-mincho), serif;
+  color: var(--eu-accent);
+}
+.eu-coll-title {
+  margin-top: 3px;
+  font: 700 17px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.06em;
+}
+.eu-coll-panel {
+  border-top: 1px solid var(--eu-border-soft);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.eu-kv-row {
+  display: flex;
+  justify-content: space-between;
+  font: 400 12px/1.3 var(--eva-mono), monospace;
+  color: var(--eu-muted);
+}
+.eu-kv-row strong {
+  color: var(--eu-ink);
+  font-weight: 400;
+}

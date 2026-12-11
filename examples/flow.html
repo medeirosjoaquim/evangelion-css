@@ -1,0 +1,1407 @@
+<!--
+  EVA-UI · 19 Logic Flow
+  Pannable register-stack graph whose cells fall to a stepped red intrusion.
+
+  Paste inside a themed shell:
+
+    <link rel="stylesheet" href="dist/fonts.css">
+    <link rel="stylesheet" href="dist/evangelion.css">
+    <div class="eu-shell" data-theme="amber"> … </div>
+
+  Or import only what this component needs (in this order):
+    css/reset.css
+    css/tokens.css
+    css/base.css
+    css/utilities.css
+    css/components/button.css
+    css/blocks/flow.css
+
+  Markup captured from the live docs (React-primitive internals removed; the primitives' popover="manual"
+  toggle is dropped too — show/hide is up to you, the CSS only reads the state attributes).
+  Canvas elements are left empty: the upstream React components draw them in JS.
+-->
+
+<!-- Default -->
+<div class="eu-flow-demo">
+  <div class="eu-wrap-row" style="gap: 6px">
+    <button class="eu-btn" data-variant="emergency" type="button">
+      INTRUDE
+    </button>
+    <button class="eu-btn" data-variant="nominal" type="button" disabled data-disabled="">
+      PURGE
+    </button>
+    <button class="eu-btn" data-variant="secondary" type="button">
+      FIT
+    </button>
+    <span class="eu-flow-demo-meta">LOGIC NOMINAL</span>
+  </div>
+  <div class="eu-flow" style="height: 600px">
+    <div class="react-flow" role="application" style="width: 100%; height: 100%; overflow: hidden; position: relative; z-index: 0">
+      <div class="react-flow__renderer" style="position: absolute; width: 100%; height: 100%; top: 0px; left: 0px">
+        <div class="react-flow__pane draggable" style="position: absolute; width: 100%; height: 100%; top: 0px; left: 0px">
+          <div class="react-flow__viewport xyflow__viewport react-flow__container" style="transform: translate(-119.351px, 37.4396px) scale(0.693902)">
+            <div class="react-flow__edges">
+              <svg style="z-index: 0"><g class="react-flow__edge react-flow__edge-evaLink nopan selectable" role="img" aria-roledescription="edge" aria-label="Edge from main to dma"><path class="react-flow__edge-path eu-flow-edge" data-state="ok" data-weight="1" d="M 62.5 5.75 L 236 18.5" fill="none" /><path d="M 62.5 5.75 L 236 18.5" fill="none" stroke-opacity="0" stroke-width="12" class="react-flow__edge-interaction" /></g></svg>
+              <svg style="z-index: 0"><g class="react-flow__edge react-flow__edge-evaLink nopan selectable" role="img" aria-roledescription="edge" aria-label="Edge from main to dma"><path class="react-flow__edge-path eu-flow-edge" data-state="ok" data-weight="1" d="M 110.375 -13.25 L 236 226.5" fill="none" /><path d="M 110.375 -13.25 L 236 226.5" fill="none" stroke-opacity="0" stroke-width="12" class="react-flow__edge-interaction" /></g></svg>
+              <svg style="z-index: 0"><g class="react-flow__edge react-flow__edge-evaLink nopan selectable" role="img" aria-roledescription="edge" aria-label="Edge from main to sync"><path class="react-flow__edge-path eu-flow-edge" data-state="ok" data-weight="1" d="M 104.6796875 347.75 L 172 306.5" fill="none" /><path d="M 104.6796875 347.75 L 172 306.5" fill="none" stroke-opacity="0" stroke-width="12" class="react-flow__edge-interaction" /></g></svg>
+              <svg style="z-index: 0"><g class="react-flow__edge react-flow__edge-evaLink nopan selectable" role="img" aria-roledescription="edge" aria-label="Edge from dma to kr"><path class="react-flow__edge-path eu-flow-edge" data-state="ok" data-weight="1" d="M 379.5625 130.5 L 448 172.5" fill="none" /><path d="M 379.5625 130.5 L 448 172.5" fill="none" stroke-opacity="0" stroke-width="12" class="react-flow__edge-interaction" /></g></svg>
+              <svg style="z-index: 0"><g class="react-flow__edge react-flow__edge-evaLink nopan selectable" role="img" aria-roledescription="edge" aria-label="Edge from sync to kr"><path class="react-flow__edge-path eu-flow-edge" data-state="ok" data-weight="1" d="M 311.5625 338.5 L 448 316.5" fill="none" /><path d="M 311.5625 338.5 L 448 316.5" fill="none" stroke-opacity="0" stroke-width="12" class="react-flow__edge-interaction" /></g></svg>
+              <svg style="z-index: 0"><g class="react-flow__edge react-flow__edge-evaLink nopan selectable" role="img" aria-roledescription="edge" aria-label="Edge from kr to qprog"><path class="react-flow__edge-path eu-flow-edge" data-state="ok" data-weight="2" d="M 596.6749484802968 159.6864840603744 L 770.2061984802968 175.6864840603744" fill="none" /><path d="M 596.6749484802968 159.6864840603744 L 770.2061984802968 175.6864840603744" fill="none" stroke-opacity="0" stroke-width="12" class="react-flow__edge-interaction" /><path d="M 597.2625515197032 153.3135159396256 L 770.7938015197032 169.3135159396256" class="react-flow__edge-path eu-flow-edge" fill="none" data-state="ok" data-weight="2" /></g></svg>
+              <svg style="z-index: 0"><g class="react-flow__edge react-flow__edge-evaLink nopan selectable" role="img" aria-roledescription="edge" aria-label="Edge from kr to qprog"><path class="react-flow__edge-path eu-flow-edge" data-state="ok" data-weight="3" d="M 618.6171875 220.5 L 770.5 452.5" fill="none" /><path d="M 618.6171875 220.5 L 770.5 452.5" fill="none" stroke-opacity="0" stroke-width="12" class="react-flow__edge-interaction" /></g></svg>
+            </div>
+            <div class="react-flow__edgelabel-renderer"></div>
+            <div class="react-flow__nodes" style="position: absolute; width: 100%; height: 100%; top: 0px; left: 0px">
+              <div class="react-flow__node react-flow__node-evaStack nopan selectable draggable" tabindex="0" role="group" aria-roledescription="node" aria-describedby="react-flow__node-desc-1" style="z-index: 0; transform: translate(-60px, -40px); pointer-events: all; visibility: visible">
+                <div class="eu-flow-stack" data-size="lg" data-hot="none" style="--eu-flow-pitch: 19px; --eu-flow-gap: 3.5px; --eu-flow-gutter: 36px; --eu-flow-cellw: 82px">
+                  <div class="eu-flow-body">
+                    <div class="eu-flow-gutter" aria-hidden="true">
+                      <span class="eu-flow-tag" style="top: 0px">
+                        A-4
+                      </span>
+                      <span class="eu-flow-tag" style="top: 114px">
+                        B-4
+                      </span>
+                      <span class="eu-flow-tag" style="top: 285px">
+                        C-4
+                      </span>
+                      <span class="eu-flow-tag" style="top: 323px">
+                        D-4
+                      </span>
+                      <span class="eu-flow-tag" style="top: 361px">
+                        E-4
+                      </span>
+                    </div>
+                    <div class="eu-flow-column" aria-hidden="true"></div>
+                    <div class="eu-flow-rows">
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">pushq<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">pushq 2<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label-anchor"><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">clrw 0<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">rdblk<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label-anchor"><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label-anchor"><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label-anchor"><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label-anchor"><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">fetch 1<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">pushq<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">mskint<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">lpcnt 3<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label-anchor"><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label-anchor"><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label-anchor"><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">shfl<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">trap 2<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label-anchor"><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label-anchor"><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">ptr, q<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">movq<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">kbrk<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="eu-flow-banner">
+                    <div class="eu-flow-banner-word">
+                      <span>M</span>
+                      <span>A</span>
+                      <span>I</span>
+                      <span>N</span>
+                    </div>
+                    <div class="eu-flow-banner-sub">
+                      <span>kmain</span>
+                      <span>rv 4</span>
+                      <span>op 1.3</span>
+                      <span>k4 sys</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="react-flow__node react-flow__node-evaStack nopan selectable draggable" tabindex="0" role="group" aria-roledescription="node" aria-describedby="react-flow__node-desc-1" style="z-index: 0; transform: translate(236px, -34px); pointer-events: all; visibility: visible">
+                <div class="eu-flow-stack" data-size="md" data-hot="none" style="--eu-flow-pitch: 16px; --eu-flow-gap: 3px; --eu-flow-gutter: 34px; --eu-flow-cellw: 70px">
+                  <div class="eu-flow-name">DMAsys</div>
+                  <div class="eu-flow-body">
+                    <div class="eu-flow-gutter" aria-hidden="true">
+                      <span class="eu-flow-tag" style="top: 0px">
+                        A-2
+                      </span>
+                      <span class="eu-flow-tag" style="top: 48px">
+                        B-2
+                      </span>
+                      <span class="eu-flow-tag" style="top: 208px">
+                        D-2
+                      </span>
+                      <span class="eu-flow-tag" style="top: 240px">
+                        E-2
+                      </span>
+                    </div>
+                    <div class="eu-flow-column" aria-hidden="true"></div>
+                    <div class="eu-flow-rows">
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">ldwrd<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">bkslot<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label-anchor"><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">rdwr word<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">bkslot<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">dmaxfr<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">hndler<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">data<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">close<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label-anchor"><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label-anchor"><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">stbyte<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">header<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label-anchor"><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">xchg word<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">dmapr<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="react-flow__node react-flow__node-evaStack nopan selectable draggable" tabindex="0" role="group" aria-roledescription="node" aria-describedby="react-flow__node-desc-1" style="z-index: 0; transform: translate(172px, 300px); pointer-events: all; visibility: visible">
+                <div class="eu-flow-stack" data-size="md" data-hot="none" style="--eu-flow-pitch: 16px; --eu-flow-gap: 3px; --eu-flow-gutter: 40px; --eu-flow-cellw: 60px">
+                  <div class="eu-flow-body">
+                    <div class="eu-flow-gutter" aria-hidden="true">
+                      <span class="eu-flow-tag" style="top: 0px">
+                        A-3
+                      </span>
+                      <span class="eu-flow-tag" style="top: 96px">
+                        B-3
+                      </span>
+                      <span class="eu-flow-tag" style="top: 144px">
+                        C-3
+                      </span>
+                    </div>
+                    <div class="eu-flow-column" aria-hidden="true"></div>
+                    <div class="eu-flow-rows">
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">popq<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">popl<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">popdq<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label-anchor"><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">wrblk<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">flags<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">wrt-xchg<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">ofs write<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">wrtfl<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label-anchor"><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label-anchor"><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">flags<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">end of blk<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label-anchor"><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label-anchor"><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">pushq<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">write<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">jcnt_2<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">popcs<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label-anchor"><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label-anchor"><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">jzerr09<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">rts<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">wrt close<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">flags<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">close<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label-anchor"><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="eu-flow-name">SYNCsys</div>
+                </div>
+              </div>
+              <div class="react-flow__node react-flow__node-evaStack nopan selectable draggable" tabindex="0" role="group" aria-roledescription="node" aria-describedby="react-flow__node-desc-1" style="z-index: 0; transform: translate(448px, 150px); pointer-events: all; visibility: visible">
+                <div class="eu-flow-stack" data-size="md" data-hot="none" style="--eu-flow-pitch: 16px; --eu-flow-gap: 3px; --eu-flow-gutter: 34px; --eu-flow-cellw: 70px">
+                  <div class="eu-flow-body">
+                    <div class="eu-flow-gutter" aria-hidden="true">
+                      <span class="eu-flow-tag" style="top: 0px">
+                        A-1
+                      </span>
+                      <span class="eu-flow-tag" style="top: 96px">
+                        B-1
+                      </span>
+                      <span class="eu-flow-tag" style="top: 112px">
+                        C-1
+                      </span>
+                      <span class="eu-flow-tag" style="top: 160px">
+                        D-1
+                      </span>
+                      <span class="eu-flow-tag" style="top: 192px">
+                        E-1
+                      </span>
+                    </div>
+                    <div class="eu-flow-column" aria-hidden="true"></div>
+                    <div class="eu-flow-rows">
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">cmpwrd<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label-anchor"><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label-anchor"><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">movl ofs<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">fetch time<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label-anchor"><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label-anchor"><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label-anchor"><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label-anchor"><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">loadq<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">movxa<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">ldxw<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">movkey<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">movbmp<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">int2b<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">close 1<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">close 2<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">movkey<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">movb 1<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">int2b<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">close 1<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">cmpwrd<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">restore<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">divq 2<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="eu-flow-name">KRsys</div>
+                </div>
+              </div>
+              <div class="react-flow__node react-flow__node-evaListing nopan selectable draggable" tabindex="0" role="group" aria-roledescription="node" aria-describedby="react-flow__node-desc-1" style="z-index: 0; transform: translate(650px, 40px); pointer-events: all; visibility: visible">
+                <div class="eu-flow-listing" data-state="ok" style="--eu-flow-line: 10px; --eu-flow-side: 120px">
+                  <div class="eu-flow-listing-title">Q-prog</div>
+                  <div class="eu-flow-listing-main">
+                    <div class="eu-flow-listing-side" style="width: 120px; height: 700px">
+                      <div class="eu-flow-section" style="top: 0px"><span class="eu-flow-section-label">regbl_0a</span><span class="eu-flow-section-row">jzpara_k_c</span><span class="eu-flow-section-row">rmbal. 'c'</span><span class="eu-flow-section-row">jzpara_wsp</span><span class="eu-flow-section-row"></span><span class="eu-flow-section-row">jzerr_11</span><span class="eu-flow-section-row">lochl. 1:</span><span class="eu-flow-section-row">rmbal. 'q'</span></div>
+                      <div class="eu-flow-section" style="top: 100px"><span class="eu-flow-section-label">intsrv_ii</span><span class="eu-flow-section-row">rmbal. 'p'</span><span class="eu-flow-section-row">jzpara_rs</span><span class="eu-flow-section-row">lochl</span><span class="eu-flow-section-row">rmbal. 'f'</span><span class="eu-flow-section-row"></span><span class="eu-flow-section-row"></span><span class="eu-flow-section-row">lochl</span><span class="eu-flow-section-row">rmbal. 's'</span></div>
+                      <div class="eu-flow-section" style="top: 200px"><span class="eu-flow-section-label">dmatx_pts</span><span class="eu-flow-section-row">lochl</span><span class="eu-flow-section-row">lochl</span><span class="eu-flow-section-row">rmbal. 'k'</span><span class="eu-flow-section-row">jzpara_rs</span><span class="eu-flow-section-row">lochl</span><span class="eu-flow-section-row"></span><span class="eu-flow-section-row"></span><span class="eu-flow-section-row">jzpara_rs</span><span class="eu-flow-section-row">rmbal. 't'</span><span class="eu-flow-section-row">jzpara_1</span><span class="eu-flow-section-row">'n'</span><span class="eu-flow-section-row">w_s</span></div>
+                      <div class="eu-flow-section" style="top: 390px"><span class="eu-flow-section-label">vectr_1</span><span class="eu-flow-section-row">rmbal. 'r'</span><span class="eu-flow-section-row">jzpara_i</span><span class="eu-flow-section-row"></span><span class="eu-flow-section-row">jzpara_tag</span><span class="eu-flow-section-row"></span><span class="eu-flow-section-row"></span><span class="eu-flow-section-row">jzerr_01</span><span class="eu-flow-section-row">callrd_spare</span><span class="eu-flow-section-row">callget_ntw</span></div>
+                    </div>
+                    <div class="eu-flow-listing-box" style="width: 222px">
+                      <div class="eu-flow-lines" style="height: 700px; --eu-flow-count: 70">
+                        <div class="eu-flow-lines-roll">
+                          <div class="eu-flow-line" style="--l: 0">dmactl:</div>
+                          <div class="eu-flow-line" style="--l: 1">
+                            cmp/hs @(64,mach),r0</div>
+                          <div class="eu-flow-line" style="--l: 2">
+                            .data.l dmactl, fc46</div>
+                          <div class="eu-flow-line" style="--l: 3">
+                            rts @(56,r12),r3</div>
+                          <div class="eu-flow-line" style="--l: 4">
+                            .data.l sync_tab, c879</div>
+                          <div class="eu-flow-line" style="--l: 5">sem_wait:</div>
+                          <div class="eu-flow-line" style="--l: 6">
+                            lds gbr,r12</div>
+                          <div class="eu-flow-line" style="--l: 7">
+                            sub gbr,pr</div>
+                          <div class="eu-flow-line" style="--l: 8">
+                            ; cfg_word save 39</div>
+                          <div class="eu-flow-line" style="--l: 9">
+                            add r15,frm_ofs</div>
+                          <div class="eu-flow-line" style="--l: 10">
+                            bt #3,rdbuf</div>
+                          <div class="eu-flow-line" style="--l: 11">frm_ofs:</div>
+                          <div class="eu-flow-line" style="--l: 12">
+                            xor #11,r8</div>
+                          <div class="eu-flow-line" style="--l: 13">
+                          </div>
+                          <div class="eu-flow-line" style="--l: 14">
+                            tst r0,r12</div>
+                          <div class="eu-flow-line" style="--l: 15">
+                            .data.l lp_cnt, 3d71</div>
+                          <div class="eu-flow-line" style="--l: 16">
+                            .data.l frm_ofs, fea9</div>
+                          <div class="eu-flow-line" style="--l: 17">
+                          </div>
+                          <div class="eu-flow-line" style="--l: 18">
+                            lds #61,r14</div>
+                          <div class="eu-flow-line" style="--l: 19">
+                            mova #3,r12</div>
+                          <div class="eu-flow-line" style="--l: 20">
+                            xor r3,r3</div>
+                          <div class="eu-flow-line" style="--l: 21">
+                            ldq #59,r6 irq_mask</div>
+                          <div class="eu-flow-line" style="--l: 22">
+                          </div>
+                          <div class="eu-flow-line" style="--l: 23">
+                            sts.l #37,r2</div>
+                          <div class="eu-flow-line" style="--l: 24">
+                            ldq @(76,r6),dmactl</div>
+                          <div class="eu-flow-line" style="--l: 25">
+                            lds @(104,gbr),r15</div>
+                          <div class="eu-flow-line" style="--l: 26">
+                            cmp/eq @(68,r2),sync_tab</div>
+                          <div class="eu-flow-line" style="--l: 27">
+                            ; sem_wait wait 76</div>
+                          <div class="eu-flow-line" style="--l: 28">kio_req:</div>
+                          <div class="eu-flow-line" style="--l: 29">
+                            or @(92,r2),pr</div>
+                          <div class="eu-flow-line" style="--l: 30">
+                            and r4,dmactl</div>
+                          <div class="eu-flow-line" style="--l: 31">
+                            dt #10,r4 sync_tab</div>
+                          <div class="eu-flow-line" style="--l: 32">
+                            mov.l @(116,r5),rdbuf</div>
+                          <div class="eu-flow-line" style="--l: 33">
+                            stq @(40,r5),r5</div>
+                          <div class="eu-flow-line" style="--l: 34">
+                            bra @(108,r3),r1</div>
+                          <div class="eu-flow-line" style="--l: 35">
+                            ; page_lo chk 36</div>
+                          <div class="eu-flow-line" style="--l: 36">
+                          </div>
+                          <div class="eu-flow-line" style="--l: 37">
+                            bt mach,gbr</div>
+                          <div class="eu-flow-line" style="--l: 38">
+                          </div>
+                          <div class="eu-flow-line" style="--l: 39">
+                            cmp/hs #1,r7</div>
+                          <div class="eu-flow-line" style="--l: 40">
+                            add r6,gbr</div>
+                          <div class="eu-flow-line" style="--l: 41">
+                            sub #50,r8 vbr_base</div>
+                          <div class="eu-flow-line" style="--l: 42">
+                            sts.l #21,r8</div>
+                          <div class="eu-flow-line" style="--l: 43">
+                            nop @(84,r4),r7 frm_ofs</div>
+                          <div class="eu-flow-line" style="--l: 44">
+                            lds #40,r0</div>
+                          <div class="eu-flow-line" style="--l: 45">
+                            ldq @(16,mach),r2</div>
+                          <div class="eu-flow-line" style="--l: 46">
+                            stq r4,r4</div>
+                          <div class="eu-flow-line" style="--l: 47">
+                          </div>
+                          <div class="eu-flow-line" style="--l: 48">
+                            .data.l cfg_word, 9097</div>
+                          <div class="eu-flow-line" style="--l: 49">
+                            bf r14,r4 vbr_base</div>
+                          <div class="eu-flow-line" style="--l: 50">
+                          </div>
+                          <div class="eu-flow-line" style="--l: 51">
+                            tst #13,r0</div>
+                          <div class="eu-flow-line" style="--l: 52">
+                            ; sem_wait save 18</div>
+                          <div class="eu-flow-line" style="--l: 53">
+                            bf #58,rdbuf</div>
+                          <div class="eu-flow-line" style="--l: 54">
+                            shll2 #60,vbr_base</div>
+                          <div class="eu-flow-line" style="--l: 55">
+                            add r8,mach</div>
+                          <div class="eu-flow-line" style="--l: 56">kst_hdr:</div>
+                          <div class="eu-flow-line" style="--l: 57">
+                            nop @(96,r5),r4</div>
+                          <div class="eu-flow-line" style="--l: 58">
+                            mova @(52,r4),r7</div>
+                          <div class="eu-flow-line" style="--l: 59">
+                            tst #45,gbr</div>
+                          <div class="eu-flow-line" style="--l: 60">
+                            cmp/eq @(76,pr),gbr</div>
+                          <div class="eu-flow-line" style="--l: 61">
+                          </div>
+                          <div class="eu-flow-line" style="--l: 62">
+                            ; kq_vect chk 38</div>
+                          <div class="eu-flow-line" style="--l: 63">
+                            stq r6,r5</div>
+                          <div class="eu-flow-line" style="--l: 64">
+                            extu.b #49,r3</div>
+                          <div class="eu-flow-line" style="--l: 65">
+                            lds mach,r0</div>
+                          <div class="eu-flow-line" style="--l: 66">
+                            sts.l mach,r8</div>
+                          <div class="eu-flow-line" style="--l: 67">sync_tab:</div>
+                          <div class="eu-flow-line" style="--l: 68">
+                            and #27,gbr</div>
+                          <div class="eu-flow-line" style="--l: 69">
+                            .data.l trc_ptr, 862f</div>
+                          <div class="eu-flow-line" style="--l: 70">
+                            stq @(92,gbr),r6</div>
+                          <div class="eu-flow-line" style="--l: 70">
+                            cmp/eq @(32,r7),cfg_word rdbuf</div>
+                          <div class="eu-flow-line" style="--l: 70">
+                            bt r0,r3 page_lo</div>
+                          <div class="eu-flow-line" style="--l: 70">page_lo:</div>
+                          <div class="eu-flow-line" style="--l: 70">
+                            .data.l kio_req, 73cd</div>
+                          <div class="eu-flow-line" style="--l: 70">sync_tab:</div>
+                          <div class="eu-flow-line" style="--l: 70">
+                            sub #0,kio_req</div>
+                          <div class="eu-flow-line" style="--l: 70">
+                            ldq r7,mach</div>
+                          <div class="eu-flow-line" style="--l: 70">
+                            nop r15,lp_cnt</div>
+                          <div class="eu-flow-line" style="--l: 70">
+                            xor #24,r6</div>
+                          <div class="eu-flow-line" style="--l: 70">dmactl:</div>
+                          <div class="eu-flow-line" style="--l: 70">
+                            and r5,r0 lp_cnt</div>
+                        </div>
+                      </div>
+                      <span class="eu-flow-port" data-state="ok" style="top: 90px">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                      </span>
+                      <span class="eu-flow-port" data-state="ok" style="top: 100px">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                      </span>
+                      <span class="eu-flow-port" data-state="ok" style="top: 370px">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="react-flow__node react-flow__node-evaListing nopan selectable draggable" tabindex="0" role="group" aria-roledescription="node" aria-describedby="react-flow__node-desc-1" style="z-index: 0; transform: translate(990px, -60px); pointer-events: all; visibility: visible">
+                <div class="eu-flow-listing" data-state="breach" style="--eu-flow-line: 10px; --eu-flow-side: 0px">
+                  <div class="eu-flow-listing-main">
+                    <div class="eu-flow-listing-box" style="width: 250px">
+                      <div class="eu-flow-lines" style="height: 960px; --eu-flow-count: 96">
+                        <div class="eu-flow-lines-roll">
+                          <div class="eu-flow-line" style="--l: 0">
+                            mov.l @(36,r15),r2</div>
+                          <div class="eu-flow-line" style="--l: 1">
+                            ; page_lo save 48</div>
+                          <div class="eu-flow-line" style="--l: 2">
+                          </div>
+                          <div class="eu-flow-line" style="--l: 3">
+                            bra #22,pr</div>
+                          <div class="eu-flow-line" style="--l: 4">
+                          </div>
+                          <div class="eu-flow-line" style="--l: 5">
+                            cmp/hs r1,mach</div>
+                          <div class="eu-flow-line" style="--l: 6">sem_wait:</div>
+                          <div class="eu-flow-line" style="--l: 7">
+                            trapa r14,r4</div>
+                          <div class="eu-flow-line" style="--l: 8">
+                            jsr @(120,r7),gbr</div>
+                          <div class="eu-flow-line" style="--l: 9">
+                            nop mach,r5 trc_ptr</div>
+                          <div class="eu-flow-line" style="--l: 10">kio_req:</div>
+                          <div class="eu-flow-line" style="--l: 11">
+                            mov.l r15,dmactl</div>
+                          <div class="eu-flow-line" style="--l: 12">
+                            bf @(60,r15),r14</div>
+                          <div class="eu-flow-line" style="--l: 13">
+                            rts r5,vbr_base</div>
+                          <div class="eu-flow-line" style="--l: 14">
+                            lds @(52,r5),vbr_base rdbuf</div>
+                          <div class="eu-flow-line" style="--l: 15">
+                            sts.l @(28,r2),r2</div>
+                          <div class="eu-flow-line" style="--l: 16">
+                            and @(68,mach),r12</div>
+                          <div class="eu-flow-line" style="--l: 17">
+                            mov.w r15,r8</div>
+                          <div class="eu-flow-line" style="--l: 18">
+                            or @(100,r1),mach</div>
+                          <div class="eu-flow-line" style="--l: 19">
+                            ldq @(20,r3),r4</div>
+                          <div class="eu-flow-line" style="--l: 20">cfg_word:</div>
+                          <div class="eu-flow-line" style="--l: 21">
+                            mova #35,r12</div>
+                          <div class="eu-flow-line" style="--l: 22">page_lo:</div>
+                          <div class="eu-flow-line" style="--l: 23">
+                            jsr #15,r3 irq_mask</div>
+                          <div class="eu-flow-line" style="--l: 24">
+                          </div>
+                          <div class="eu-flow-line" style="--l: 25">
+                            mova r3,vbr_base</div>
+                          <div class="eu-flow-line" style="--l: 26">
+                            dt @(68,r5),kst_hdr blk_tbl</div>
+                          <div class="eu-flow-line" style="--l: 27">
+                            sub r8,pr</div>
+                          <div class="eu-flow-line" style="--l: 28">cfg_word:</div>
+                          <div class="eu-flow-line" style="--l: 29">
+                            .data.l trc_ptr, 7932</div>
+                          <div class="eu-flow-line" style="--l: 30">
+                            and @(24,r2),r4</div>
+                          <div class="eu-flow-line" style="--l: 31">kst_hdr:</div>
+                          <div class="eu-flow-line" style="--l: 32">vbr_base:</div>
+                          <div class="eu-flow-line" style="--l: 33">
+                            dt #49,mach</div>
+                          <div class="eu-flow-line" style="--l: 34">
+                            mova @(96,gbr),r3</div>
+                          <div class="eu-flow-line" style="--l: 35">cfg_word:</div>
+                          <div class="eu-flow-line" style="--l: 36">
+                            .data.l frm_ofs, 7881</div>
+                          <div class="eu-flow-line" style="--l: 37">
+                            cmp/hs @(92,r8),r6</div>
+                          <div class="eu-flow-line" style="--l: 38">
+                            ; trc_ptr wait 23</div>
+                          <div class="eu-flow-line" style="--l: 39">
+                            add #4,r14 kio_req</div>
+                          <div class="eu-flow-line" style="--l: 40">
+                            sts.l @(0,r2),r15</div>
+                          <div class="eu-flow-line" style="--l: 41">
+                          </div>
+                          <div class="eu-flow-line" style="--l: 42">
+                            bra mach,r6</div>
+                          <div class="eu-flow-line" style="--l: 43">
+                            ; page_lo init 25</div>
+                          <div class="eu-flow-line" style="--l: 44">
+                          </div>
+                          <div class="eu-flow-line" style="--l: 45">
+                            and pr,r12 sync_tab</div>
+                          <div class="eu-flow-line" style="--l: 46">
+                            ; trc_ptr save 38</div>
+                          <div class="eu-flow-line" style="--l: 47">
+                            ldq #27,lp_cnt</div>
+                          <div class="eu-flow-line" style="--l: 48">
+                            .data.l cfg_word, d5cc</div>
+                          <div class="eu-flow-line" style="--l: 49">
+                            bra #12,r12 vbr_base</div>
+                          <div class="eu-flow-line" style="--l: 50">
+                            lds @(28,r6),kst_hdr irq_mask</div>
+                          <div class="eu-flow-line" style="--l: 51">
+                            nop @(56,r7),r7</div>
+                          <div class="eu-flow-line" style="--l: 52">
+                            cmp/eq #57,r2</div>
+                          <div class="eu-flow-line" style="--l: 53">
+                            bra r14,r15</div>
+                          <div class="eu-flow-line" style="--l: 54">
+                            extu.b #28,r4</div>
+                          <div class="eu-flow-line" style="--l: 55">
+                            sub r14,pr</div>
+                          <div class="eu-flow-line" style="--l: 56">
+                            tst @(36,r2),r4</div>
+                          <div class="eu-flow-line" style="--l: 57">
+                            shll2 r7,r4</div>
+                          <div class="eu-flow-line" style="--l: 58">
+                            dt @(16,r8),kq_vect</div>
+                          <div class="eu-flow-line" style="--l: 59">
+                            mov.l r2,r5</div>
+                          <div class="eu-flow-line" style="--l: 60">
+                            ; blk_tbl wait 8</div>
+                          <div class="eu-flow-line" style="--l: 61">
+                            .data.l lp_cnt, a15c</div>
+                          <div class="eu-flow-line" style="--l: 62">
+                            stq @(64,r6),r1</div>
+                          <div class="eu-flow-line" style="--l: 63">
+                            mov.l r4,r2</div>
+                          <div class="eu-flow-line" style="--l: 64">dmactl:</div>
+                          <div class="eu-flow-line" style="--l: 65">
+                            trapa r15,r3</div>
+                          <div class="eu-flow-line" style="--l: 66">
+                            ; dmactl wait 89</div>
+                          <div class="eu-flow-line" style="--l: 67">
+                            jsr r7,trc_ptr</div>
+                          <div class="eu-flow-line" style="--l: 68">
+                            .data.l trc_ptr, 13c9</div>
+                          <div class="eu-flow-line" style="--l: 69">
+                            .data.l frm_ofs, 828f</div>
+                          <div class="eu-flow-line" style="--l: 70">
+                            dt @(68,r4),r4</div>
+                          <div class="eu-flow-line" style="--l: 71">
+                            .data.l sem_wait, b16c</div>
+                          <div class="eu-flow-line" style="--l: 72">
+                          </div>
+                          <div class="eu-flow-line" style="--l: 73">
+                            mov.l #39,r3 trc_ptr</div>
+                          <div class="eu-flow-line" style="--l: 74">
+                            lds @(4,r5),trc_ptr</div>
+                          <div class="eu-flow-line" style="--l: 75">
+                            or r6,r7</div>
+                          <div class="eu-flow-line" style="--l: 76">
+                            ; rdbuf flush 29</div>
+                          <div class="eu-flow-line" style="--l: 77">
+                            jsr @(16,r3),r1</div>
+                          <div class="eu-flow-line" style="--l: 78">
+                            lds r3,r14</div>
+                          <div class="eu-flow-line" style="--l: 79">
+                            cmp/eq @(52,pr),r7</div>
+                          <div class="eu-flow-line" style="--l: 80">
+                          </div>
+                          <div class="eu-flow-line" style="--l: 81">
+                            extu.b #54,r0</div>
+                          <div class="eu-flow-line" style="--l: 82">
+                          </div>
+                          <div class="eu-flow-line" style="--l: 83">
+                            ; kio_req wait 69</div>
+                          <div class="eu-flow-line" style="--l: 84">
+                            bt @(52,r2),r2</div>
+                          <div class="eu-flow-line" style="--l: 85">
+                            stq #63,r12</div>
+                          <div class="eu-flow-line" style="--l: 86">
+                            mov.w r7,r5</div>
+                          <div class="eu-flow-line" style="--l: 87">
+                            shll2 #42,pr sem_wait</div>
+                          <div class="eu-flow-line" style="--l: 88">
+                            ldq r8,r7</div>
+                          <div class="eu-flow-line" style="--l: 89">
+                            add pr,gbr kq_vect</div>
+                          <div class="eu-flow-line" style="--l: 90">
+                            ; dmactl chk 28</div>
+                          <div class="eu-flow-line" style="--l: 91">
+                            bt r1,r14</div>
+                          <div class="eu-flow-line" style="--l: 92">
+                            .data.l rdbuf, f118</div>
+                          <div class="eu-flow-line" style="--l: 93">
+                            cmp/hs pr,gbr lp_cnt</div>
+                          <div class="eu-flow-line" style="--l: 94">
+                            mov.l pr,r8</div>
+                          <div class="eu-flow-line" style="--l: 95">
+                            .data.l dmactl, a1a3</div>
+                          <div class="eu-flow-line" style="--l: 96">
+                            jsr #12,r15 kq_vect</div>
+                          <div class="eu-flow-line" style="--l: 96">
+                          </div>
+                          <div class="eu-flow-line" style="--l: 96">
+                          </div>
+                          <div class="eu-flow-line" style="--l: 96">
+                            mova #46,r4</div>
+                          <div class="eu-flow-line" style="--l: 96">
+                            cmp/hs #52,r2</div>
+                          <div class="eu-flow-line" style="--l: 96">
+                            or #36,lp_cnt</div>
+                          <div class="eu-flow-line" style="--l: 96">
+                            trapa pr,r12 vbr_base</div>
+                          <div class="eu-flow-line" style="--l: 96">
+                            .data.l lp_cnt, d176</div>
+                          <div class="eu-flow-line" style="--l: 96">
+                            .data.l kio_req, 1f04</div>
+                          <div class="eu-flow-line" style="--l: 96">
+                            mov.l @(104,r12),r14</div>
+                          <div class="eu-flow-line" style="--l: 96">
+                          </div>
+                          <div class="eu-flow-line" style="--l: 96">
+                            and r0,r4</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="react-flow__viewport-portal"></div>
+          </div>
+        </div>
+      </div>
+      <div class="react-flow__panel react-flow__controls vertical eu-flow-controls top right" aria-label="Control Panel">
+        <button type="button" class="react-flow__controls-button react-flow__controls-zoomin" title="Zoom In" aria-label="Zoom In">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M32 18.133H18.133V32h-4.266V18.133H0v-4.266h13.867V0h4.266v13.867H32z" /></svg>
+        </button>
+        <button type="button" class="react-flow__controls-button react-flow__controls-zoomout" title="Zoom Out" aria-label="Zoom Out">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 5"><path d="M0 0h32v4.2H0z" /></svg>
+        </button>
+        <button type="button" class="react-flow__controls-button react-flow__controls-fitview" title="Fit View" aria-label="Fit View">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 30"><path d="M3.692 4.63c0-.53.4-.938.939-.938h5.215V0H4.708C2.13 0 0 2.054 0 4.63v5.216h3.692V4.631zM27.354 0h-5.2v3.692h5.17c.53 0 .984.4.984.939v5.215H32V4.631A4.624 4.624 0 0027.354 0zm.954 24.83c0 .532-.4.94-.939.94h-5.215v3.768h5.215c2.577 0 4.631-2.13 4.631-4.707v-5.139h-3.692v5.139zm-23.677.94c-.531 0-.939-.4-.939-.94v-5.138H0v5.139c0 2.577 2.13 4.707 4.708 4.707h5.138V25.77H4.631z" /></svg>
+        </button>
+      </div>
+      <div class="react-flow__panel react-flow__attribution bottom right"><a href="https://reactflow.dev?utm_source=attribution" target="_blank" rel="noopener noreferrer" aria-label="React Flow attribution">React Flow</a></div>
+      <div id="react-flow__node-desc-1" style="display: none">Press enter or space to select a node. You can then use the arrow keys to move the node around. Press delete to remove it and escape to cancel.</div>
+      <div id="react-flow__edge-desc-1" style="display: none">Press enter or space to select an edge. You can then press delete to remove it or escape to cancel.</div>
+      <div id="react-flow__aria-live-1" aria-live="assertive" aria-atomic="true" style="position: absolute; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); clip-path: inset(100%)"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Two stacks, one line taken — Breached cell ids turn the lines that touch them red, and interactive off keeps the graph still. -->
+<div style="width:100%;max-width:560px">
+  <div class="eu-flow" style="height: 300px">
+    <div class="react-flow" role="application" style="width: 100%; height: 100%; overflow: hidden; position: relative; z-index: 0">
+      <div class="react-flow__renderer" style="position: absolute; width: 100%; height: 100%; top: 0px; left: 0px">
+        <div class="react-flow__pane" style="position: absolute; width: 100%; height: 100%; top: 0px; left: 0px">
+          <div class="react-flow__viewport xyflow__viewport react-flow__container" style="transform: translate(0px, 13.5533px) scale(1.42132)">
+            <div class="react-flow__edges">
+              <svg style="z-index: 0"><g class="react-flow__edge react-flow__edge-evaLink nopan inactive" role="img" aria-roledescription="edge" aria-label="Edge from a to b"><path class="react-flow__edge-path eu-flow-edge" data-state="breach" data-weight="2" d="M 143.5625 54.5 L 250 36.5" fill="none" /><path d="M 143.5625 54.5 L 250 36.5" fill="none" stroke-opacity="0" stroke-width="12" class="react-flow__edge-interaction" /></g></svg>
+              <svg style="z-index: 0"><g class="react-flow__edge react-flow__edge-evaLink nopan inactive" role="img" aria-roledescription="edge" aria-label="Edge from a to b"><path class="react-flow__edge-path eu-flow-edge" data-state="ok" data-weight="1" d="M 149.53003212723158 121.6503908287148 L 250.56128212723158 103.6503908287148" fill="none" /><path d="M 149.53003212723158 121.6503908287148 L 250.56128212723158 103.6503908287148" fill="none" stroke-opacity="0" stroke-width="12" class="react-flow__edge-interaction" /><path d="M 148.40746787276842 115.3496091712852 L 249.43871787276842 97.3496091712852" class="react-flow__edge-path eu-flow-edge" fill="none" data-state="ok" data-weight="1" /></g></svg>
+            </div>
+            <div class="react-flow__edgelabel-renderer"></div>
+            <div class="react-flow__nodes" style="position: absolute; width: 100%; height: 100%; top: 0px; left: 0px">
+              <div class="react-flow__node react-flow__node-evaStack" tabindex="0" role="group" aria-roledescription="node" aria-describedby="react-flow__node-desc-1" style="z-index: 0; transform: translate(0px, 0px); pointer-events: none; visibility: visible">
+                <div class="eu-flow-stack" data-size="md" data-hot="some" style="--eu-flow-pitch: 16px; --eu-flow-gap: 3px; --eu-flow-gutter: 34px; --eu-flow-cellw: 70px">
+                  <div class="eu-flow-body">
+                    <div class="eu-flow-gutter" aria-hidden="true">
+                      <span class="eu-flow-tag" style="top: 0px">
+                        A-1
+                      </span>
+                      <span class="eu-flow-tag" style="top: 96px">
+                        B-1
+                      </span>
+                    </div>
+                    <div class="eu-flow-column" aria-hidden="true"></div>
+                    <div class="eu-flow-rows">
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">ldwrd<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label-anchor"><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">rdblk<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="breach">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">close<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label-anchor"><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label-anchor"><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">stbyte<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">header<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label-anchor"><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">xchg<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="eu-flow-name">IOQsys</div>
+                </div>
+              </div>
+              <div class="react-flow__node react-flow__node-evaStack" tabindex="0" role="group" aria-roledescription="node" aria-describedby="react-flow__node-desc-1" style="z-index: 0; transform: translate(250px, 30px); pointer-events: none; visibility: visible">
+                <div class="eu-flow-stack" data-size="md" data-hot="some" style="--eu-flow-pitch: 16px; --eu-flow-gap: 3px; --eu-flow-gutter: 34px; --eu-flow-cellw: 70px">
+                  <div class="eu-flow-body">
+                    <div class="eu-flow-gutter" aria-hidden="true">
+                      <span class="eu-flow-tag" style="top: 0px">
+                        A-2
+                      </span>
+                    </div>
+                    <div class="eu-flow-column" aria-hidden="true"></div>
+                    <div class="eu-flow-rows">
+                      <div class="eu-flow-row" data-state="breach">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">popq<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="breach">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">popl<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label-anchor"><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">flags<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">rts<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label-anchor"><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                      <div class="eu-flow-row" data-state="ok">
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle source connectablestart connectableend"></div>
+                        <div class="react-flow__handle react-flow__handle-left nodrag nopan eu-flow-handle target connectablestart connectableend"></div>
+                        <span class="eu-flow-row-gutter" aria-hidden="true"></span>
+                        <span class="eu-flow-cell"></span>
+                        <span class="eu-flow-label">close<div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle source connectablestart connectableend"></div><div class="react-flow__handle react-flow__handle-right nodrag nopan eu-flow-handle target connectablestart connectableend"></div></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="eu-flow-name">RXsys</div>
+                </div>
+              </div>
+            </div>
+            <div class="react-flow__viewport-portal"></div>
+          </div>
+        </div>
+      </div>
+      <div class="react-flow__panel react-flow__attribution bottom right"><a href="https://reactflow.dev?utm_source=attribution" target="_blank" rel="noopener noreferrer" aria-label="React Flow attribution">React Flow</a></div>
+      <div id="react-flow__node-desc-1" style="display: none">Press enter or space to select a node. You can then use the arrow keys to move the node around. Press delete to remove it and escape to cancel.</div>
+      <div id="react-flow__edge-desc-1" style="display: none">Press enter or space to select an edge. You can then press delete to remove it or escape to cancel.</div>
+      <div id="react-flow__aria-live-1" aria-live="assertive" aria-atomic="true" style="position: absolute; width: 1px; height: 1px; margin: -1px; border: 0px; padding: 0px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); clip-path: inset(100%)"></div>
+    </div>
+  </div>
+</div>

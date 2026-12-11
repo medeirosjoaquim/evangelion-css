@@ -1,0 +1,48 @@
+<!--
+  EVA-UI · 32 Status Plate
+  A state badge: an outlined plate whose colour follows its tone, filled on alert. It announces changes politely, so it can sit in a header and say what the system is doing.
+
+  Paste inside a themed shell:
+
+    <link rel="stylesheet" href="dist/fonts.css">
+    <link rel="stylesheet" href="dist/evangelion.css">
+    <div class="eu-shell" data-theme="amber"> … </div>
+
+  Or import only what this component needs (in this order):
+    css/reset.css
+    css/tokens.css
+    css/base.css
+    css/utilities.css
+    css/components/segmented-control.css
+    css/blocks/connectors.css
+    css/blocks/sync.css
+
+  Markup captured from the live docs (React-primitive internals removed; the primitives' popover="manual"
+  toggle is dropped too — show/hide is up to you, the CSS only reads the state attributes).
+  Canvas elements are left empty: the upstream React components draw them in JS.
+-->
+
+<!-- Default -->
+<div class="eu-stack-md eu-center">
+  <div class="eu-wrap-row">
+    <div class="eu-sync-plate eu-sync-part" data-tone="neutral">STANDBY</div>
+    <div class="eu-sync-plate eu-sync-part" data-tone="ok">NOMINAL</div>
+    <div class="eu-sync-plate eu-sync-part" data-tone="warn">WARNING</div>
+    <div class="eu-sync-plate eu-sync-part" data-tone="alert">ALERT</div>
+  </div>
+  <div class="eu-wrap-row">
+    <div aria-label="Plate tone" class="eu-seg" role="radiogroup" aria-orientation="horizontal">
+      <button class="eu-seg-item" role="radio" type="button" aria-checked="false" tabindex="-1">NEUTRAL</button>
+      <button class="eu-seg-item" role="radio" type="button" aria-checked="true" tabindex="0" data-checked="">OK</button>
+      <button class="eu-seg-item" role="radio" type="button" aria-checked="false" tabindex="-1">WARN</button>
+      <button class="eu-seg-item" data-tone="alert" role="radio" type="button" aria-checked="false" tabindex="-1">ALERT</button>
+    </div>
+    <div role="status" aria-live="polite" class="eu-sync-plate eu-sync-part" data-tone="ok">IN STEP</div>
+  </div>
+</div>
+
+<!-- Bare: tone only — A plate with just a tone shows its default wording; live off keeps it still. -->
+<div class="eu-sync-plate eu-sync-part" data-tone="ok">NOMINAL</div>
+
+<!-- With secondary text — label and labelJp add the main and secondary wording to a plate. -->
+<div class="eu-sync-plate eu-sync-part" data-tone="alert">REPLICA BEHIND</div>

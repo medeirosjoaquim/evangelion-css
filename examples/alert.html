@@ -1,0 +1,74 @@
+<!--
+  EVA-UI · 02 Alert
+  Status and emergency banners.
+
+  Paste inside a themed shell:
+
+    <link rel="stylesheet" href="dist/fonts.css">
+    <link rel="stylesheet" href="dist/evangelion.css">
+    <div class="eu-shell" data-theme="amber"> … </div>
+
+  Or import only what this component needs (in this order):
+    css/reset.css
+    css/tokens.css
+    css/base.css
+    css/utilities.css
+    css/components/alert.css
+
+  Markup captured from the live docs (React-primitive internals removed; the primitives' popover="manual"
+  toggle is dropped too — show/hide is up to you, the CSS only reads the state attributes).
+  Canvas elements are left empty: the upstream React components draw them in JS.
+-->
+
+<!-- Default -->
+<div class="eu-stack-md" style="width:100%;max-width:560px">
+  <div class="eu-alert" data-variant="nominal" role="status">
+    <div class="eu-alert-rail" aria-hidden="true"></div>
+    <div class="eu-alert-body">
+      <div class="eu-alert-head">
+        <span class="eu-alert-title">EXTERNAL UMBILICAL NOMINAL</span>
+      </div>
+      <p class="eu-alert-desc">Main energy supply grid synchronized at 99.998% LCL purity. All restraint pylons locked.</p>
+    </div>
+  </div>
+  <div class="eu-alert" data-variant="warning" role="alert">
+    <div class="eu-alert-rail" aria-hidden="true"></div>
+    <div class="eu-alert-body">
+      <div class="eu-alert-head">
+        <span class="eu-alert-title">BLOOD TYPE: PATTERN BLUE DETECTED</span>
+      </div>
+      <p class="eu-alert-desc">Unidentified airborne entity approaching Sector 07. Elevate A.T. Field phase scanners.</p>
+    </div>
+  </div>
+  <div class="eu-alert" data-variant="emergency" role="alert">
+    <div class="eu-alert-hazard" aria-hidden="true"></div>
+    <div class="eu-alert-body">
+      <div class="eu-alert-head">
+        <span class="eu-alert-title">EMERGENCY · INTERNAL BATTERY ONLY</span>
+      </div>
+      <p class="eu-alert-desc">Umbilical conduit severed. Active operational limit 04:58 remaining.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Nominal — The nominal variant with role="status" reports a healthy condition without interrupting. -->
+<div class="eu-alert" data-variant="nominal" role="status" style="width:100%;max-width:460px">
+  <div class="eu-alert-rail" aria-hidden="true"></div>
+  <div class="eu-alert-body">
+    <div class="eu-alert-head">
+      <span class="eu-alert-title">UMBILICAL NOMINAL</span>
+    </div>
+    <p class="eu-alert-desc">External power grid synchronized.</p>
+  </div>
+</div>
+
+<!-- Emergency — The emergency variant swaps the rail for a hazard stripe and announces itself as an alert. -->
+<div class="eu-alert" data-variant="emergency" role="alert" style="width:100%;max-width:460px">
+  <div class="eu-alert-hazard" aria-hidden="true"></div>
+  <div class="eu-alert-body">
+    <div class="eu-alert-head">
+      <span class="eu-alert-title">INTERNAL BATTERY ONLY</span>
+    </div>
+    <p class="eu-alert-desc">Active limit 04:58 remaining.</p>
+  </div>
+</div>

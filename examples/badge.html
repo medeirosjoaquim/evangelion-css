@@ -1,0 +1,62 @@
+<!--
+  EVA-UI · 09 Badge
+  Status labels.
+
+  Paste inside a themed shell:
+
+    <link rel="stylesheet" href="dist/fonts.css">
+    <link rel="stylesheet" href="dist/evangelion.css">
+    <div class="eu-shell" data-theme="amber"> … </div>
+
+  Or import only what this component needs (in this order):
+    css/reset.css
+    css/tokens.css
+    css/base.css
+    css/utilities.css
+    css/components/badge.css
+
+  Markup captured from the live docs (React-primitive internals removed; the primitives' popover="manual"
+  toggle is dropped too — show/hide is up to you, the CSS only reads the state attributes).
+  Canvas elements are left empty: the upstream React components draw them in JS.
+-->
+
+<!-- Default -->
+<div class="eu-wrap-row">
+  <span class="eu-badge" data-variant="amber">
+    PRIORITY: AAA
+  </span>
+  <span class="eu-badge" data-variant="blue">
+    PATTERN: BLUE
+  </span>
+  <span class="eu-badge" data-variant="mint">
+    SYNC 74.2% · NOMINAL
+  </span>
+  <span class="eu-badge" data-variant="emergency">
+    APPROACHING LIMITS
+  </span>
+  <span class="eu-badge" data-variant="red-plate">
+    REFUSED
+  </span>
+  <span class="eu-badge" data-variant="monolith">
+    SOUND ONLY
+  </span>
+</div>
+
+<!-- Status variants — Five data-variant values cover priority, pattern, nominal, critical and refused states. -->
+<div class="eu-wrap-row">
+  <span class="eu-badge" data-variant="amber">
+    PRIORITY: AAA
+  </span>
+  <span class="eu-badge" data-variant="blue">
+    PATTERN: BLUE
+  </span>
+  <span class="eu-badge" data-variant="mint">
+    NOMINAL
+  </span>
+  <span class="eu-badge" data-variant="emergency">
+    CRITICAL
+  </span>
+  <span class="eu-badge" data-variant="red-plate">
+    REFUSED
+  </span>
+</div>

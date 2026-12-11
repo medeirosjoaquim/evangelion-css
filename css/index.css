@@ -1,0 +1,49 @@
+/*   ──────────────────────────────────────────────────────────────────────
+   EVA-UI · full stylesheet (everything)
+   Import this one file, or link dist/evangelion.css, to get tokens, reset, every component,
+   the dashboard layout, both modern themes and all blocks. For a smaller build import only
+   the layers you need, in this order:
+     1. reset.css   2. tokens.css   3. base.css   4. utilities.css
+     5. components/*.css   6. layouts/dashboard.css (optional)   7. themes.css   8. blocks/*.css (optional)
+   Fonts are not included: add css/fonts.css (self-hosted) or a Google Fonts <link> — see README.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+@import url("./reset.css");
+@import url("./tokens.css");
+@import url("./base.css");
+@import url("./utilities.css");
+@import url("./components/accordion.css");
+@import url("./components/alert.css");
+@import url("./components/badge.css");
+@import url("./components/button.css");
+@import url("./components/card.css");
+@import url("./components/checkbox-radio.css");
+@import url("./components/collapsible.css");
+@import url("./components/countdown.css");
+@import url("./components/input.css");
+@import url("./components/life-columns.css");
+@import url("./components/progress.css");
+@import url("./components/popover-tooltip.css");
+@import url("./components/segmented-control.css");
+@import url("./components/select.css");
+@import url("./components/slider.css");
+@import url("./components/switch.css");
+@import url("./components/tabs.css");
+@import url("./components/table.css");
+@import url("./components/toast.css");
+@import url("./components/toggle-group.css");
+@import url("./components/dialog.css");
+@import url("./layouts/dashboard.css");
+@import url("./themes.css");
+@import url("./blocks/alert-flash.css");
+@import url("./blocks/area-chart.css");
+@import url("./blocks/charts.css");
+@import url("./blocks/hex-field.css");
+@import url("./blocks/meter.css");
+@import url("./blocks/connectors.css");
+@import url("./blocks/emergency.css");
+@import url("./blocks/flow.css");
+@import url("./blocks/waveform.css");
+@import url("./blocks/sync.css");
+@import url("./blocks/system-map.css");

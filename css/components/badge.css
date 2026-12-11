@@ -1,0 +1,43 @@
+/*   ──────────────────────────────────────────────────────────────────────
+   Component · 04 · Badge
+   Components: badge. Load after css/reset.css, css/tokens.css, css/base.css and css/utilities.css.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+/* 04 · Badge */
+.eu-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border: 1.5px solid var(--eu-accent);
+  background: var(--eu-surface);
+  color: var(--eu-accent);
+  font: 700 12px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.eu-badge[data-variant="blue"] {
+  border-color: var(--eu-blue);
+  color: #7cc0ff;
+  background: rgba(58, 114, 216, 0.16);
+}
+.eu-badge[data-variant="mint"] {
+  border-color: var(--eu-mint);
+  color: var(--eu-mint);
+}
+.eu-badge[data-variant="emergency"] {
+  border-color: var(--eu-alert);
+  color: var(--eu-alert);
+  box-shadow: var(--eu-alert-glow);
+}
+.eu-badge[data-variant="red-plate"] {
+  border-color: var(--eu-alert);
+  background: var(--eu-alert);
+  color: var(--eu-alert-lift);
+}
+.eu-badge[data-variant="monolith"] {
+  border-color: #e6e4de;
+  background: #050505;
+  color: #e6e4de;
+}

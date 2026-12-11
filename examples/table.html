@@ -1,0 +1,85 @@
+<!--
+  EVA-UI · 38 Table
+  Tabular telemetry data.
+
+  Paste inside a themed shell:
+
+    <link rel="stylesheet" href="dist/fonts.css">
+    <link rel="stylesheet" href="dist/evangelion.css">
+    <div class="eu-shell" data-theme="amber"> … </div>
+
+  Or import only what this component needs (in this order):
+    css/reset.css
+    css/tokens.css
+    css/base.css
+    css/utilities.css
+    css/components/badge.css
+    css/components/table.css
+    css/blocks/connectors.css
+
+  Markup captured from the live docs (React-primitive internals removed; the primitives' popover="manual"
+  toggle is dropped too — show/hide is up to you, the CSS only reads the state attributes).
+  Canvas elements are left empty: the upstream React components draw them in JS.
+-->
+
+<!-- Default -->
+<div class="eu-table-wrap">
+  <table class="eu-table">
+    <thead>
+      <tr>
+        <th>CODE</th>
+        <th>SECTOR</th>
+        <th>TEMP</th>
+        <th>INT</th>
+        <th>STATUS</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="eu-td-mono">K4-01</td>
+        <td>CRANIAL / A10 LINK</td>
+        <td class="eu-td-mono">46.2°C</td>
+        <td class="eu-td-mono">86%</td>
+        <td><span class="eu-badge" data-variant="mint">
+            NOMINAL
+          </span></td>
+      </tr>
+      <tr>
+        <td class="eu-td-mono">K4-03</td>
+        <td>PORT RESTRAINT PYLON</td>
+        <td class="eu-td-mono">118.4°C</td>
+        <td class="eu-td-mono">34%</td>
+        <td><span class="eu-badge" data-variant="emergency">
+            CRITICAL
+          </span></td>
+      </tr>
+      <tr>
+        <td class="eu-td-mono">K4-05</td>
+        <td>STERNAL BIO-CORE</td>
+        <td class="eu-td-mono">139.6°C</td>
+        <td class="eu-td-mono">41%</td>
+        <td><span class="eu-badge" data-variant="emergency">
+            CRITICAL
+          </span></td>
+      </tr>
+      <tr>
+        <td class="eu-td-mono">K4-06</td>
+        <td>THORACIC LCL DUCT</td>
+        <td class="eu-td-mono">74.1°C</td>
+        <td class="eu-td-mono">68%</td>
+        <td><span class="eu-badge" data-variant="amber">
+            ALERT
+          </span></td>
+      </tr>
+      <tr>
+        <td class="eu-td-mono">K4-08</td>
+        <td>PELVIC GIMBAL SERVO</td>
+        <td class="eu-td-mono">42.0°C</td>
+        <td class="eu-td-mono">90%</td>
+        <td><span class="eu-badge" data-variant="mint">
+            NOMINAL
+          </span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>

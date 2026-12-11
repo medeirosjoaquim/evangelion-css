@@ -1,0 +1,297 @@
+/*   ──────────────────────────────────────────────────────────────────────
+   Layout · Dashboard composites — 12-column board, KPI tiles, cards, panels, console frames
+   These classes build the showcase dashboard out of the components:
+     .eu-dash         12-column grid board; children span all 12 unless data-span="6"
+     .eu-dash-bar     title bar  ·  .eu-dash-jp  ·  .eu-dash-unit
+     .eu-kpi-grid / .eu-kpi-card / .eu-kpi-top / .eu-kpi-jp / .eu-kpi-val[data-tone] / .eu-kpi-sub
+     .eu-dash-card / .eu-dash-card-head / .eu-dash-card-title / .eu-dash-card-body / .eu-dash-controls
+     .eu-panel / .eu-panel-head      head strip panels
+     .eu-showcase-frame / .eu-showcase-chrome  a framed console with a status bar
+     .eu-triad-mini  the small MAGI verdict plate  ·  .eu-kbd  ·  .eu-copy-btn  ·  .eu-crumb-btn (card-header action button)
+   They were only ever shipped inside the docs site (not in the shadcn registry); they are
+   rescued here from the published stylesheet. Optional: nothing in css/components needs them.
+   Load after css/components/* and before css/themes.css (themes.css restyles them).
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+.eu-kbd {
+  border: 1px solid var(--eu-border);
+  color: var(--eu-accent);
+  font: 400 11px/1 var(--eva-mono), monospace;
+  padding: 2px 5px;
+}
+.eu-showcase-frame {
+  border: 2px solid var(--eu-accent);
+  background: var(--eu-bg);
+  box-shadow: var(--eu-glow);
+}
+.eu-showcase-chrome {
+  background: var(--eu-surface-2);
+  border-bottom: 1.5px solid var(--eu-border);
+  font: 700 12px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.1em;
+  color: var(--eu-accent);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 9px 16px;
+  display: flex;
+}
+.eu-showcase-chrome-left {
+  align-items: center;
+  gap: 8px;
+  display: inline-flex;
+}
+.eu-showcase-dot {
+  background: var(--eu-mint);
+  width: 8px;
+  height: 8px;
+  box-shadow: 0 0 8px #5ee39bbf;
+}
+.eu-showcase-chrome-right {
+  font: 400 11px/1 var(--eva-mono), monospace;
+  color: var(--eu-muted);
+}
+.eu-dash {
+  --dash-gap: 14px;
+  gap: var(--dash-gap);
+  background: var(--eu-bg);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: stretch;
+  padding: 16px;
+  display: grid;
+}
+.eu-dash > * {
+  grid-column: 1/-1;
+  min-width: 0;
+}
+.eu-dash > [data-span="6"] {
+  grid-column: span 6;
+}
+.eu-dash-chart {
+  flex-direction: column;
+  display: flex;
+}
+.eu-dash-chart > * {
+  flex: 1;
+}
+.eu-dash-bar {
+  background: var(--eu-surface);
+  border: 1.5px solid var(--eu-border);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 10px 14px;
+  display: flex;
+}
+.eu-dash-bar-left, .eu-dash-bar-right {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  display: flex;
+}
+.eu-dash-jp {
+  font: 800 22px/1 var(--eva-mincho), serif;
+  color: var(--eu-accent);
+  transform-origin: 0;
+  margin-right: -8px;
+  display: inline-block;
+  transform: scaleX(0.76);
+}
+.eu-dash > .eu-dash-cd {
+  flex-direction: column;
+  max-width: none;
+  height: 100%;
+  display: flex;
+}
+.eu-dash-cd .eu-cd-grid {
+  flex: auto;
+  grid-template-columns: minmax(0, 1fr) minmax(156px, 0.3fr);
+  align-items: center;
+}
+.eu-dash-cd .eu-cd-svg {
+  aspect-ratio: 338/104;
+  height: auto;
+  max-height: 170px;
+}
+.eu-kpi-grid {
+  grid-template-columns: subgrid;
+  gap: var(--dash-gap);
+  display: grid;
+}
+.eu-kpi-grid > .eu-kpi-card {
+  grid-column: span 3;
+}
+.eu-kpi-card {
+  background: var(--eu-surface);
+  border: 1.5px solid var(--eu-border);
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px;
+  display: flex;
+}
+.eu-kpi-top {
+  font: 700 12px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.08em;
+  color: var(--eu-muted);
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  display: flex;
+}
+.eu-kpi-jp {
+  font: 800 13px/1 var(--eva-mincho), serif;
+  color: var(--eu-accent);
+  transform-origin: 100%;
+  transform: scaleX(0.78);
+}
+.eu-kpi-val {
+  font: 700 38px/.95 var(--eva-telop), sans-serif;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--eu-ink);
+}
+.eu-kpi-val[data-tone=mint] {
+  color: var(--eu-mint);
+}
+.eu-kpi-val[data-tone=amber] {
+  color: var(--eu-accent);
+  text-shadow: var(--eu-glow);
+}
+.eu-kpi-val[data-tone=alert] {
+  color: var(--eu-alert);
+  text-shadow: var(--eu-alert-glow);
+}
+.eu-kpi-val[data-tone=blue] {
+  color: #7cc0ff;
+}
+.eu-kpi-sub {
+  font: 400 11px/1.2 var(--eva-mono), monospace;
+  color: var(--eu-muted);
+  font-variant-numeric: tabular-nums;
+}
+.eu-dash-atf-wrap {
+  flex: auto;
+  padding: 12px;
+  display: flex;
+}
+.eu-dash-atf-wrap .eu-atf {
+  flex: auto;
+}
+.eu-dash-atf-wrap .eu-atf-stage {
+  aspect-ratio: auto;
+  min-height: 300px;
+}
+.eu-dash-card {
+  background: var(--eu-surface);
+  border: 1.5px solid var(--eu-border);
+  flex-direction: column;
+  min-width: 0;
+  display: flex;
+}
+.eu-dash-card-head {
+  background: var(--eu-surface-2);
+  border-bottom: 1.5px solid var(--eu-border);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  display: flex;
+}
+.eu-dash-card-title {
+  font: 700 12px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.1em;
+  color: var(--eu-accent);
+}
+.eu-dash-card-body {
+  padding: 14px;
+}
+.eu-dash-card-body .eu-check-group {
+  max-width: none;
+}
+.eu-dash-harmonics {
+  border-bottom: 1.5px solid var(--eu-border-soft);
+  width: 100%;
+  height: 232px;
+  overflow: hidden;
+}
+.eu-dash > .eu-dash-stack {
+  gap: var(--dash-gap);
+}
+.eu-dash > .eu-dash-stack > .eu-dash-card:last-child {
+  flex: auto;
+}
+.eu-dash-controls {
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  display: flex;
+}
+.eu-dash-switch-bar {
+  border-top: 1px solid var(--eu-border-soft);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 4px;
+  padding-top: 12px;
+  display: flex;
+}
+.eu-panel {
+  background: var(--eu-surface);
+  border: 1.5px solid var(--eu-border);
+}
+.eu-panel-head {
+  background: var(--eu-surface-2);
+  border-bottom: 1.5px solid var(--eu-border);
+  font: 700 12px/1 var(--eva-telop), sans-serif;
+  letter-spacing: 0.1em;
+  color: var(--eu-accent);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  display: flex;
+}
+.eu-crumb-btn {
+  color: var(--eu-accent);
+  font: inherit;
+  cursor: pointer;
+  background: 0 0;
+  border: 0;
+  padding: 0;
+}
+.eu-copy-btn {
+  border: 1.5px solid var(--eu-border);
+  background: var(--eu-surface);
+  color: var(--eu-accent);
+  font: 400 11px/1 var(--eva-mono), monospace;
+  cursor: pointer;
+  padding: 5px 10px;
+}
+@media (max-width:1120px) {
+  .eu-dash > [data-span] {
+    grid-column: 1/-1;
+  }
+}
+.eu-shell[data-fui] :is(.eu-triad-mini,.eu-chamber-card):before {
+  content: "";
+  z-index: -1;
+  background: var(--fx-ink);
+  clip-path: polygon(0 0, 100% 0, 100% 78%, 84% 100%, 16% 100%, 0 78%);
+  position: absolute;
+  inset: -1px;
+}
+.eu-shell[data-fui] :is(.eu-triad-mini,.eu-chamber-card)[data-vote=rejected]:before {
+  background: color-mix(in srgb, var(--fx-red-fill) 30%, var(--fx-ink));
+}
+.eu-shell[data-fui] .eu-dash-unit {
+  font: 600 10px/1 var(--eva-wide), sans-serif;
+  letter-spacing: 0.03em;
+  color: var(--fx-white);
+}

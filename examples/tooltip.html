@@ -1,0 +1,43 @@
+<!--
+  EVA-UI · 41 Tooltip
+  Hover and focus label.
+
+  Paste inside a themed shell:
+
+    <link rel="stylesheet" href="dist/fonts.css">
+    <link rel="stylesheet" href="dist/evangelion.css">
+    <div class="eu-shell" data-theme="amber"> … </div>
+
+  Or import only what this component needs (in this order):
+    css/reset.css
+    css/tokens.css
+    css/base.css
+    css/utilities.css
+    css/components/button.css
+    css/components/popover-tooltip.css
+
+  Markup captured from the live docs (React-primitive internals removed; the primitives' popover="manual"
+  toggle is dropped too — show/hide is up to you, the CSS only reads the state attributes).
+  Canvas elements are left empty: the upstream React components draw them in JS.
+-->
+
+<!-- Default -->
+<div class="eu-wrap-row">
+  <button class="eu-btn" data-variant="secondary" type="button" aria-describedby="tooltip-hero-1">
+    A10 NERVE
+  </button>
+  <div class="eu-tooltip" role="tooltip" id="tooltip-hero-1" hidden data-closed="">Mesolimbic neural pathway linking pilot psyche to biomechanical core.</div>
+  <button class="eu-btn" data-variant="nominal" type="button" aria-describedby="tooltip-hero-2">
+    A.T. FIELD
+  </button>
+  <div class="eu-tooltip" role="tooltip" id="tooltip-hero-2" hidden data-closed="">Absolute Terror Field — octagonal phase barrier neutralizing hostile force.</div>
+  <button class="eu-btn" data-variant="emergency" type="button" aria-describedby="tooltip-hero-3">
+    S² ENGINE
+  </button>
+  <div class="eu-tooltip" role="tooltip" id="tooltip-hero-3" hidden data-closed="">Super Solenoid perpetual organ removing the 05:00 internal battery limit.</div>
+</div>
+
+<!-- Open states (portals rendered in place, as upstream does — keep them inside .eu-shell) -->
+<div class="eu-tooltip" role="tooltip" id="tooltip-open-1-1" data-side="top" data-align="center" data-open="">Mesolimbic neural pathway linking pilot psyche to biomechanical core.</div>
+<div class="eu-tooltip" role="tooltip" id="tooltip-open-2-1" data-side="top" data-align="center" data-open="">Absolute Terror Field — octagonal phase barrier neutralizing hostile force.</div>
+<div class="eu-tooltip" role="tooltip" id="tooltip-open-3-1" data-side="top" data-align="center" data-open="">Super Solenoid perpetual organ removing the 05:00 internal battery limit.</div>

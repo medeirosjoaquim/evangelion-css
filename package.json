@@ -1,0 +1,72 @@
+{
+  "name": "evangelion-css",
+  "version": "1.0.0",
+  "description": "CSS-only version of Evangelion UI (https://www.ff.bio/ui/evangelion), the shadcn library — all credits go to the original. 41 components for alarms, telemetry and control rooms, three themes, self-hosted fonts. No shadcn, no Tailwind, no build step.",
+  "license": "MIT",
+  "author": "Evangelion UI by @spaces_sc (https://www.ff.bio); packaging by this repository",
+  "homepage": "https://github.com/medeirosjoaquim/evangelion-css#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/medeirosjoaquim/evangelion-css.git"
+  },
+  "bugs": {
+    "url": "https://github.com/medeirosjoaquim/evangelion-css/issues"
+  },
+  "keywords": [
+    "evangelion",
+    "eva",
+    "nerv",
+    "css",
+    "ui",
+    "components",
+    "dashboard",
+    "telemetry",
+    "alarm",
+    "retro",
+    "90s",
+    "terminal",
+    "no-tailwind",
+    "framework-agnostic"
+  ],
+  "style": "dist/evangelion.min.css",
+  "main": "dist/evangelion.css",
+  "exports": {
+    ".": "./dist/evangelion.css",
+    "./evangelion.css": "./dist/evangelion.css",
+    "./evangelion.min.css": "./dist/evangelion.min.css",
+    "./core.css": "./dist/evangelion-core.css",
+    "./core.min.css": "./dist/evangelion-core.min.css",
+    "./blocks.css": "./dist/evangelion-blocks.css",
+    "./blocks.min.css": "./dist/evangelion-blocks.min.css",
+    "./fonts.css": "./dist/fonts.css",
+    "./index.css": "./css/index.css",
+    "./core": "./css/core.css",
+    "./blocks": "./css/blocks.css",
+    "./css/*": "./css/*",
+    "./fonts/*": "./fonts/*",
+    "./examples/*": "./examples/*",
+    "./demo/*": "./demo/*",
+    "./docs/*": "./docs/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "css",
+    "fonts",
+    "examples",
+    "demo",
+    "docs",
+    "AGENTS.md",
+    "README.md",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "fonts": "python3 tools/fetch_fonts.py",
+    "generate": "node scripts/generate.mjs && node scripts/agents-doc.mjs",
+    "verify": "node scripts/verify.mjs",
+    "drift": "node tools/drift.mjs prep",
+    "demo": "python3 -m http.server 8080"
+  }
+}

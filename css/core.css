@@ -1,0 +1,34 @@
+/*   ──────────────────────────────────────────────────────────────────────
+   EVA-UI · core (no blocks)
+   Reset, tokens, base, utilities, every control/component, dashboard layout and themes.
+   Add css/blocks/*.css on top for the telemetry blocks.
+   Source: Evangelion UI — https://www.ff.bio/ui/evangelion — MIT licensed
+   ────────────────────────────────────────────────────────────────────── */
+
+@import url("./reset.css");
+@import url("./tokens.css");
+@import url("./base.css");
+@import url("./utilities.css");
+@import url("./components/accordion.css");
+@import url("./components/alert.css");
+@import url("./components/badge.css");
+@import url("./components/button.css");
+@import url("./components/card.css");
+@import url("./components/checkbox-radio.css");
+@import url("./components/collapsible.css");
+@import url("./components/countdown.css");
+@import url("./components/input.css");
+@import url("./components/life-columns.css");
+@import url("./components/progress.css");
+@import url("./components/popover-tooltip.css");
+@import url("./components/segmented-control.css");
+@import url("./components/select.css");
+@import url("./components/slider.css");
+@import url("./components/switch.css");
+@import url("./components/tabs.css");
+@import url("./components/table.css");
+@import url("./components/toast.css");
+@import url("./components/toggle-group.css");
+@import url("./components/dialog.css");
+@import url("./layouts/dashboard.css");
+@import url("./themes.css");
