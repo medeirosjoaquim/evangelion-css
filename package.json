@@ -32,6 +32,7 @@
   "main": "dist/evangelion.css",
   "exports": {
     ".": "./dist/evangelion.css",
+    "./dist/*": "./dist/*",
     "./evangelion.css": "./dist/evangelion.css",
     "./evangelion.min.css": "./dist/evangelion.min.css",
     "./core.css": "./dist/evangelion-core.css",
